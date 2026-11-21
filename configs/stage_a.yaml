@@ -37,6 +37,9 @@ train:                         # thesis budget and hyperparameters (matched reru
   epsilon_start: 0.40
   epsilon_end: 0.05
   expert_ratio: 0.30           # A3, A4, A5
+  expert_fill: false           # DECISION AT M2. false = thesis sampler (without replacement: a pool
+                               # smaller than 19 caps the expert share, as for A3/A5); true = such a
+                               # pool is drawn with replacement so every persistent arm gets 19/64
   pre_seed_n_states: 3
   pre_seed_k_paths: 3
   oracle_pool: classical_only  # A* per-iteration refresh; Yen k-shortest inside the pre-seed

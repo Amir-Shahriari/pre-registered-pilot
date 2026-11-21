@@ -83,16 +83,19 @@ def test_a3_a5_nested_in_a4_and_count_matched_on_a_real_library():
     assert len(bufs["full"].expert_pool) == sum(len(e["transitions"]) for e in lib)
 
 
-def test_every_arm_gets_the_same_conditions(monkeypatch):
+@pytest.mark.parametrize("fill", [False, True])
+def test_every_arm_gets_the_same_conditions(monkeypatch, fill):
     """Structural: mask on, no adjacency goal-adjacent block, trainer pre-seed off, HER only in
-    A1, ratio 0.30 only for the persistent arms, same seed, query, budget."""
+    A1, ratio 0.30 and the expert_fill setting only for the persistent arms, same seed, query,
+    budget."""
     cfg = _tiny_cfg()
+    cfg["train"]["expert_fill"] = fill
     inst = _inst(cfg)
     seen = {}
 
     def fake_train(g, env_class, agent, buf, oracles, queries, **kw):
         seen[cur] = dict(kw, ratio=buf.expert_ratio, n_oracles=len(oracles), queries=queries,
-                         pool=len(buf.expert_pool), selection=buf.selection)
+                         pool=len(buf.expert_pool), selection=buf.selection, fill=buf.expert_fill)
         return {"goal_reach_rate": [0.0] * kw["n_iterations"]}
 
     monkeypatch.setattr(arms, "train_gnn_dqn", fake_train)
@@ -109,6 +112,7 @@ def test_every_arm_gets_the_same_conditions(monkeypatch):
         assert kw["ratio"] == (0.30 if persistent else 0.0)
         assert kw["re_seed_experts_each_iteration"] is persistent and (kw["n_oracles"] > 0) == persistent
         assert (kw["pool"] > 0) == persistent                  # A2's pool is emptied before RL
+        assert kw["fill"] == (fill and persistent)
     assert {seen[a]["selection"] for a in arms.SELECTION} == {"goal_entering", "full", "random_nonfinal"}
 
 

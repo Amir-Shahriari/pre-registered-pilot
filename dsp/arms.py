@@ -77,6 +77,7 @@ def run_arm(arm: str, inst: dict, cfg: dict, device: torch.device) -> dict:
     ratio = T["expert_ratio"] if arm in SELECTION else 0.0
     buf = DemoBuffer(SELECTION.get(arm, "full" if arm == "A2_pretrain_once" else None),
                      select_seed=seed + SELECT_SEED_OFFSET, expert_ratio=ratio,
+                     expert_fill=bool(T["expert_fill"]) and arm in SELECTION,
                      rng=np.random.default_rng(seed))
     log: list[int] = []
     extra: dict = {}

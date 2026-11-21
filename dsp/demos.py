@@ -47,13 +47,21 @@ def select_route(trans: list[Transition], mode: str, rng: np.random.Generator) -
 class DemoBuffer(ExpertReplayBuffer):
     """ExpertReplayBuffer that applies one selection rule per solver route and counts what it
     keeps and what batches draw from the expert pool. With selection=None it is a plain
-    thesis buffer (A0, A1, A2) that only counts."""
+    thesis buffer (A0, A1, A2) that only counts.
 
-    def __init__(self, selection: str | None, select_seed: int, **kw) -> None:
+    The thesis sampler draws expert transitions without replacement, so a pool smaller than
+    round(batch_size * ratio) caps the expert share of every batch at the pool size (A3 and A5
+    pools hold one transition per route). expert_fill=True draws such a pool with replacement
+    instead, so every persistent arm spends the same share of each batch on demonstrations.
+    Pools at least as large as the target are sampled by the thesis sampler either way."""
+
+    def __init__(self, selection: str | None, select_seed: int, expert_fill: bool = False,
+                 **kw) -> None:
         super().__init__(**kw)
         if selection is not None and selection not in SELECTIONS:
             raise ValueError(selection)
         self.selection = selection
+        self.expert_fill = expert_fill
         self.select_rng = np.random.default_rng(select_seed)
         self.counts = {"routes": 0, "routes_reaching_goal": 0, "route_transitions": 0,
                        "kept_transitions": 0, "kept_preseed": 0, "kept_refresh": 0,
@@ -81,10 +89,25 @@ class DemoBuffer(ExpertReplayBuffer):
         return self.add_route(list(scratch.expert_pool), "refresh")
 
     def sample(self, batch_size: int) -> list[Transition]:
-        batch = super().sample(batch_size)
+        n_target = int(round(batch_size * self.expert_ratio))
+        if self.expert_fill and 0 < len(self.expert_pool) < n_target:
+            batch = self._sample_filled(batch_size, n_target)
+        else:
+            batch = super().sample(batch_size)          # the thesis sampler
         self.counts["batches_sampled"] += 1
         self.counts["expert_sampled"] += sum(t.is_expert for t in batch)
         return batch
+
+    def _sample_filled(self, batch_size: int, n_target: int) -> list[Transition]:
+        """expert_fill: a pool smaller than the target share is drawn WITH replacement, so the
+        batch still holds round(batch_size * ratio) expert transitions. The online part and the
+        thesis backfill rule (a short online pool is topped up from the expert pool) are kept."""
+        n_online = min(batch_size - n_target, len(self.online_pool))
+        n_expert = batch_size - n_online
+        expert_list, online_list = list(self.expert_pool), list(self.online_pool)
+        e_idx = self.rng.choice(len(expert_list), size=n_expert, replace=True)
+        o_idx = self.rng.choice(len(online_list), size=n_online, replace=False) if n_online else []
+        return [expert_list[i] for i in e_idx] + [online_list[i] for i in o_idx]
 
 
 def preseed_library(g, oracles, queries, n_states: int, k_paths: int, gamma: float,
