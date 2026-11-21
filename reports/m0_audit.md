@@ -79,4 +79,29 @@ and finding 8) still quotes the cloud-pilot numbers.
 
 ## 5. Environment and GPU
 
-See section 6 (test results) and `results/m0/gpu_check.json`.
+- `.venv`: Python 3.11.15, torch **2.11.0+cu128** (CUDA build 12.8; arch list includes
+  **sm_120**), torch-geometric 2.8.0.post1. RTX 5080, compute capability 12.0, driver 621.24.
+- `results/m0/gpu_check.json` (commit `10a5a7a`, clean tree). It runs the thesis training loop
+  with persistent expert replay on a 25x25 grid on `cuda`:
+  - parameters of the online and target encoder and Q-head are all on cuda;
+  - 6,535 forward-pass inputs were recorded through hooks, all on cuda, none on CPU;
+  - 48 of 48 gradient batches were computed on cuda graph data;
+  - 1,056 of 3,072 sampled transitions were expert transitions (34%; target ratio 0.30);
+  - peak GPU memory was 67.5 MB.
+- **Throughput:** the same check took 36.6 s on cuda and 1.19 s on one CPU thread, about 32x,
+  with identical replay counts (`results/m0/cpu_comparison.json`). The GPU was shared with a
+  game at 90-96% utilisation, so the ratio is only indicative. The matched rerun measured 4-7x
+  on this machine. The cause is in the code: every action selection syncs with the GPU
+  (`.item()`), and `learn_from_batch` loops over the 64 transitions in Python. Resolve at M2.
+
+## 6. Tests
+
+`pytest` (tests + tests_thesis): **167 passed, 2 failed, 6 skipped, 1 xfailed** (24 min).
+- Skipped: qiskit and qiskit_aer are not installed (quantum oracles, unused here).
+- Failed: `test_batch_infer_gpu2_1000q_under_100ms` (655 ms against a 110 ms gate, "85 ms on
+  unloaded machine") and `test_batch_infer_gpu3_speedup_vs_sequential` (40.5x against 50x).
+  Both are wall-clock gates on the demo's batched inference, which the pilot does not use. They
+  failed while the game held the GPU at 96%. They are left unmodified and will be rerun with
+  the GPU idle before any long run.
+- New tests (`tests/test_gpu.py`): all 3 pass: "auto" is refused, the build has the sm_120
+  kernel, and training plus replay batches run on cuda.

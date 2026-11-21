@@ -11,7 +11,7 @@ only.
 
 | Milestone | Status |
 |---|---|
-| M0 audit, repo set-up, GPU verification | done |
+| M0 audit, repo set-up, GPU verification | done (`reports/m0_audit.md`) |
 | M1 F1 generator, six arms, tests, smoke runs | not started |
 | M2 pre-registration (hash recorded), runtime benchmark | not started |
 | M3 stage A run and pre-registered analysis | not started |

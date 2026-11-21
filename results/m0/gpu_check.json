@@ -1,0 +1,73 @@
+{
+ "check": "m0_gpu",
+ "passed": true,
+ "stack": {
+  "git_commit": "10a5a7ac272cb372dabf1cfd972769b6315a6e8f",
+  "git_dirty": false,
+  "python": "3.11.15",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "packages": {
+   "torch": "2.11.0+cu128",
+   "torch_geometric": "2.8.0.post1",
+   "numpy": "2.4.6",
+   "scipy": "1.17.1",
+   "networkx": "3.6.1"
+  },
+  "env_lock_sha256": "2afcdd3e48c14ddda9842b65d58beb47f0c54829f9b3ef15b15cb6c6671a2694",
+  "qwarm_source": "src\\qwarm",
+  "device": "cuda",
+  "torch": "2.11.0+cu128",
+  "torch_cuda_build": "12.8",
+  "device_name": "NVIDIA GeForce RTX 5080",
+  "compute_capability": "12.0",
+  "arch_list": [
+   "sm_75",
+   "sm_80",
+   "sm_86",
+   "sm_90",
+   "sm_100",
+   "sm_120"
+  ],
+  "cudnn": 91900,
+  "driver": "621.24",
+  "seeds": [
+   0
+  ]
+ },
+ "result": {
+  "requested_device": "cuda",
+  "param_devices": {
+   "encoder": [
+    "cuda"
+   ],
+   "q_head": [
+    "cuda"
+   ],
+   "target_encoder": [
+    "cuda"
+   ],
+   "target_q_head": [
+    "cuda"
+   ]
+  },
+  "forward_input_devices": {
+   "encoder:cuda": 196,
+   "q_head:cuda": 4282,
+   "target_encoder:cuda": 96,
+   "target_q_head:cuda": 1957
+  },
+  "learn_from_batch_data_devices": {
+   "cuda": 48
+  },
+  "replay_batches": {
+   "batches": 48,
+   "transitions": 3072,
+   "expert_transitions": 1056
+  },
+  "expert_pool_size": 116,
+  "peak_cuda_mem_mb": 67.5107421875,
+  "wall_s": 36.607556300004944,
+  "note": "wall time is indicative only; the GPU may be shared with other processes"
+ },
+ "finished_utc": "2026-11-21T14:25:51Z"
+}
