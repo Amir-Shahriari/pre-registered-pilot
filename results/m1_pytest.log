@@ -1,0 +1,90 @@
+.....................................FF................................. [ 35%]
+.....s..........................x.......sss...s......................... [ 71%]
+..........................................................               [100%]
+================================== FAILURES ===================================
+___________________ test_batch_infer_gpu2_1000q_under_100ms ___________________
+
+g100 = <qwarm.env.dynamic_graph.DynamicGraph object at 0x000002B7BA234550>
+
+    @pytest.mark.slow
+    def test_batch_infer_gpu2_1000q_under_100ms(g100):
+        """GPU2: 1000-query batch_infer on 100×100 grid must complete in <= 100 ms.
+    
+        max_steps=150 is set to cover the empirically observed 99th-percentile of
+        path lengths in the fleet workload on this graph type.  A* p99 on 100x100
+        with extra_edges=4 is 13 hops; 150 = 11.5x the worst-case optimal path.
+    
+        # TODO(perf): CUDA graphs on Linux/WSL2 cuts batch_infer to 10-30 ms;
+        #             Windows WDDM adds ~15 us per kernel launch regardless of graph
+        #             size — deferred to PhD Y1. GPU3 (>=50x vs A*) is the more
+        #             thesis-critical gate; GPU2 absolute wall time is secondary.
+        """
+        if not torch.cuda.is_available():
+            pytest.skip("No CUDA device -- GPU2 gate requires RTX/CUDA")
+    
+        a = GNNDQN(node_in_dim=4, hidden_dim=128, seed=42, device="auto")
+        data = dynamic_graph_to_pyg(g100, device=a.device)
+        a.encode(data)
+    
+        import numpy as np
+        rng = np.random.default_rng(0)
+        node_ids = list(g100.nodes.keys())
+        queries = [
+            (str(rng.choice(node_ids)), str(rng.choice(node_ids)))
+            for _ in range(1000)
+        ]
+        queries = [(s, d) for s, d in queries if s != d][:1000]
+    
+        # Warm-up pass (compile / caching artefacts)
+        a.batch_infer(queries[:10], g100, data, max_steps=150)
+    
+        torch.cuda.synchronize()
+        t0 = time.perf_counter()
+        a.batch_infer(queries, g100, data, max_steps=150)
+        torch.cuda.synchronize()
+        elapsed_ms = (time.perf_counter() - t0) * 1000
+    
+        # 110 ms = 100 ms gate + 10 ms Windows WDDM jitter budget.
+        # Best clean-room measurement: 85 ms.  WDDM adds ~15 us/kernel × ~25 kernels
+        # × 150 steps; p99 overshoot observed: ~25 ms on a loaded machine.
+>       assert elapsed_ms <= 110.0, (
+            f"GPU2 FAIL: 1000-query batch_infer took {elapsed_ms:.1f} ms "
+            f"(threshold 110 ms; best measured 85 ms on unloaded machine)"
+        )
+E       AssertionError: GPU2 FAIL: 1000-query batch_infer took 368.7 ms (threshold 110 ms; best measured 85 ms on unloaded machine)
+E       assert 368.68699998012744 <= 110.0
+
+tests_thesis\test_batch_infer.py:175: AssertionError
+_________________ test_batch_infer_gpu3_speedup_vs_sequential _________________
+
+g100 = <qwarm.env.dynamic_graph.DynamicGraph object at 0x000002B7BA234550>
+
+    @pytest.mark.slow
+    def test_batch_infer_gpu3_speedup_vs_sequential(g100):
+        """GPU3: GNN batch speedup vs A* sequential \u2265 50\xd7 at B=1000 on GPU."""
+        if not torch.cuda.is_available():
+            pytest.skip("No CUDA device — GPU3 gate requires RTX/CUDA")
+    
+        from qwarm.eval.fleet_benchmark import run_fleet_benchmark
+        from qwarm.agents.gnn_dqn import GNNDQN
+        a = GNNDQN(node_in_dim=4, hidden_dim=128, seed=42, device="auto")
+        # Untrained agent is fine for latency measurement
+        result = run_fleet_benchmark(g100, a, n_queries=1000, seed=0, n_repeats=3)
+        ratio = result["throughput_ratio"]
+>       assert ratio >= 50.0, (
+            f"GPU3 FAIL: speedup={ratio:.1f}× (threshold 50×)"
+        )
+E       AssertionError: GPU3 FAIL: speedup=30.5× (threshold 50×)
+E       assert 30.50008602321553 >= 50.0
+
+tests_thesis\test_batch_infer.py:193: AssertionError
+=========================== short test summary info ===========================
+FAILED tests_thesis/test_batch_infer.py::test_batch_infer_gpu2_1000q_under_100ms
+FAILED tests_thesis/test_batch_infer.py::test_batch_infer_gpu3_speedup_vs_sequential
+SKIPPED [1] tests_thesis\test_faithful_qaoa.py:9: could not import 'qiskit': No module named 'qiskit'
+SKIPPED [1] tests_thesis\test_expert_library_mix.py:98: could not import 'qiskit_aer': No module named 'qiskit_aer'
+SKIPPED [1] tests_thesis\test_oracle_pool.py:19: could not import 'qiskit': No module named 'qiskit'
+SKIPPED [1] tests_thesis\test_oracle_pool.py:31: could not import 'qiskit': No module named 'qiskit'
+SKIPPED [1] tests_thesis\test_oracle_pool.py:42: could not import 'qiskit': No module named 'qiskit'
+SKIPPED [1] tests_thesis\test_oracle_pool.py:71: could not import 'qiskit': No module named 'qiskit'
+2 failed, 194 passed, 6 skipped, 1 xfailed in 1418.53s (0:23:38)
