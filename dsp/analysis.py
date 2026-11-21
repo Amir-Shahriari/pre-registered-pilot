@@ -1,0 +1,324 @@
+"""Pre-registered analysis of stage A (prereg/pilot.md, "Analysis"). Frozen with the
+pre-registration: prereg/SHA256SUMS records this file's hash.
+
+Unit of analysis: the seed. Seed index i at diameter D is one instance and one training seed,
+shared by every arm, so every contrast is paired over the 30 seeds.
+
+Primary diameters 16, 32, 48 (mean degree 3.8-4.1). d = 6 (mean degree 6.1-7.0, more
+shortcuts) is reported descriptively, never tested.
+
+  H1 reach      A3 - A4 held-out reach rate: TOST equivalence, margin +-0.10, paired t, Holm
+                over the 3 diameters; the difference with its 95% CI is reported alongside.
+  H2 route cost log(median cost ratio of A4 / of A3) on held-out queries both arms reached,
+                per seed; two-sided paired t, Holm over the testable diameters.
+  H3 goal end   A3 - A5 held-out reach rate: two-sided paired t, Holm over 3 diameters.
+  H4 persistent {A3, A4} - {A0, A2} held-out reach rate: two-sided paired t, Holm over
+                the 12 tests (4 contrasts x 3 diameters).
+Robustness: every primary p-value is recomputed with a Monte-Carlo sign-flip test
+(100,000 flips, fixed seed). The paired t verdict is primary.
+"""
+from __future__ import annotations
+
+import json
+import math
+import pathlib
+from collections import defaultdict
+
+import numpy as np
+from scipy import stats
+
+PRIMARY_D = (16, 32, 48)
+DESCRIPTIVE_D = (6,)
+ALPHA = 0.05
+MARGIN = 0.10
+H2_MIN_JOINT = 5           # jointly reached held-out queries a seed needs to enter H2
+H2_MIN_SEEDS = 10          # seeds a diameter needs for H2 to be tested there
+N_FLIPS = 100_000
+FLIP_SEED = 20261122
+H4_CONTRASTS = (("A3_goal_adjacent", "A0_cold"), ("A3_goal_adjacent", "A2_pretrain_once"),
+                ("A4_full_route", "A0_cold"), ("A4_full_route", "A2_pretrain_once"))
+
+
+# ---------------------------------------------------------------- tests on paired differences
+def paired_t(d) -> dict:
+    """One-sample t on paired differences d (two-sided H0: mean 0), with the 95% CI.
+    All-equal differences (sd 0) give a degenerate CI at the mean."""
+    d = np.asarray(d, float)
+    n, m = len(d), float(np.mean(d))
+    sd = float(np.std(d, ddof=1)) if n > 1 else float("nan")
+    se = sd / math.sqrt(n)
+    if se == 0:
+        p, lo, hi = (1.0 if m == 0 else 0.0), m, m
+    else:
+        t = m / se
+        p = float(2 * stats.t.sf(abs(t), n - 1))
+        h = float(stats.t.ppf(0.975, n - 1) * se)
+        lo, hi = m - h, m + h
+    return {"n": n, "mean": m, "sd": sd, "se": se, "p": p, "ci95": [lo, hi]}
+
+
+def tost_paired(d, margin: float = MARGIN) -> dict:
+    """Two one-sided paired t tests of H0: mean <= -margin and H0: mean >= +margin.
+    p_tost = max of the two; equivalence at level alpha iff the (1 - 2 alpha) CI lies in
+    (-margin, +margin). sd 0: p = 0 if |mean| < margin, else 1."""
+    d = np.asarray(d, float)
+    n, m = len(d), float(np.mean(d))
+    sd = float(np.std(d, ddof=1))
+    se = sd / math.sqrt(n)
+    if se == 0:
+        p_lo = p_hi = (0.0 if abs(m) < margin else 1.0)
+        ci90 = [m, m]
+    else:
+        p_lo = float(stats.t.sf((m + margin) / se, n - 1))      # H0: mean <= -margin
+        p_hi = float(stats.t.cdf((m - margin) / se, n - 1))     # H0: mean >= +margin
+        h = float(stats.t.ppf(0.95, n - 1) * se)
+        ci90 = [m - h, m + h]
+    return {"n": n, "mean": m, "sd": sd, "p_lower": p_lo, "p_upper": p_hi,
+            "p_tost": max(p_lo, p_hi), "ci90": ci90}
+
+
+def signflip_p(d, mu0: float = 0.0, alternative: str = "two-sided", n_flips: int = N_FLIPS,
+               seed: int = FLIP_SEED) -> float:
+    """Monte-Carlo sign-flip test of H0: the differences d - mu0 are symmetric about 0.
+    p = (1 + #{flipped statistic at least as extreme}) / (1 + n_flips)."""
+    x = np.asarray(d, float) - mu0
+    obs = x.mean()
+    rng = np.random.default_rng(seed)
+    flips = rng.choice((-1.0, 1.0), size=(n_flips, len(x)))
+    sim = (flips * x).mean(axis=1)
+    tol = 1e-12
+    if alternative == "two-sided":
+        k = np.sum(np.abs(sim) >= abs(obs) - tol)
+    elif alternative == "greater":
+        k = np.sum(sim >= obs - tol)
+    elif alternative == "less":
+        k = np.sum(sim <= obs + tol)
+    else:
+        raise ValueError(alternative)
+    return float((1 + k) / (1 + n_flips))
+
+
+def signflip_tost(d, margin: float = MARGIN) -> float:
+    return max(signflip_p(d, -margin, "greater"), signflip_p(d, margin, "less"))
+
+
+def holm(pvals: dict) -> dict:
+    """Holm step-down adjusted p-values (monotone, capped at 1)."""
+    keys = sorted(pvals, key=lambda k: pvals[k])
+    m, out, running = len(keys), {}, 0.0
+    for i, k in enumerate(keys):
+        running = max(running, min(1.0, (m - i) * pvals[k]))
+        out[k] = running
+    return out
+
+
+# ---------------------------------------------------------------- unit files to per-seed tables
+def load_rows(folder: str | pathlib.Path) -> list[dict]:
+    rows = []
+    for p in sorted(pathlib.Path(folder).glob("units/d*/s*_*.json")):
+        u = json.load(open(p))
+        rows.append(u["row"])
+    return rows
+
+
+def table(rows: list[dict]) -> dict:
+    """{(D, arm): {seed: row}}"""
+    t: dict = defaultdict(dict)
+    for r in rows:
+        key = (int(r["target_diameter"]), r["arm"])
+        if r["seed"] in t[key]:
+            raise ValueError(f"duplicate unit {key} seed {r['seed']}")
+        t[key][int(r["seed"])] = r
+    return dict(t)
+
+
+def paired_values(tab: dict, D: int, a: str, b: str, metric: str = "heldout_reach_rate"):
+    sa, sb = tab[(D, a)], tab[(D, b)]
+    if set(sa) != set(sb):
+        raise ValueError(f"d={D}: {a} and {b} cover different seeds")
+    seeds = sorted(sa)
+    return seeds, np.array([sa[s][metric] for s in seeds], float), np.array([sb[s][metric] for s in seeds], float)
+
+
+def joint_log_cost_ratio(ra: dict, rb: dict, budget: int = 300) -> tuple[float | None, int]:
+    """log(median cost ratio of a / median cost ratio of b) over the held-out queries both
+    reached within the budget (same starts, same evaluation state); None if too few."""
+    if [h["start"] for h in ra["heldout"]] != [h["start"] for h in rb["heldout"]]:
+        raise ValueError("arms were evaluated on different held-out starts")
+    ka, kb = f"cost_ratio_{budget}", f"cost_ratio_{budget}"
+    joint = [(x[ka], y[kb]) for x, y in zip(ra["heldout"], rb["heldout"])
+             if x[f"reach_{budget}"] and y[f"reach_{budget}"]]
+    if len(joint) < H2_MIN_JOINT:
+        return None, len(joint)
+    return math.log(float(np.median([j[0] for j in joint])) / float(np.median([j[1] for j in joint]))), len(joint)
+
+
+# ---------------------------------------------------------------- the hypotheses
+def _contrast(tab, D, a, b) -> dict:
+    seeds, va, vb = paired_values(tab, D, a, b)
+    d = va - vb
+    return {"D": D, "a": a, "b": b, "seeds": seeds, "mean_a": float(va.mean()), "mean_b": float(vb.mean()),
+            "diff": d.tolist(), **{f"t_{k}": v for k, v in paired_t(d).items()},
+            "signflip_p": signflip_p(d)}
+
+
+def h1(tab, diameters=PRIMARY_D) -> dict:
+    res = {}
+    for D in diameters:
+        seeds, a3, a4 = paired_values(tab, D, "A3_goal_adjacent", "A4_full_route")
+        d = a3 - a4
+        res[D] = {"seeds": seeds, "mean_A3": float(a3.mean()), "mean_A4": float(a4.mean()),
+                  "tost": tost_paired(d), "difference": paired_t(d),
+                  "signflip_p_tost": signflip_tost(d)}
+    adj = holm({D: r["tost"]["p_tost"] for D, r in res.items()})
+    adj_sf = holm({D: r["signflip_p_tost"] for D, r in res.items()})
+    for D, r in res.items():
+        r["p_tost_holm"] = adj[D]
+        r["equivalent"] = adj[D] < ALPHA
+        r["signflip_p_tost_holm"] = adj_sf[D]
+        r["signflip_equivalent"] = adj_sf[D] < ALPHA
+    return res
+
+
+def h2(tab, diameters=PRIMARY_D, budget: int = 300) -> dict:
+    res = {}
+    for D in diameters:
+        A3, A4 = tab[(D, "A3_goal_adjacent")], tab[(D, "A4_full_route")]
+        per_seed = {s: joint_log_cost_ratio(A4[s], A3[s], budget) for s in sorted(A3)}
+        used = {s: v for s, (v, n) in per_seed.items() if v is not None}
+        r = {"n_joint_by_seed": {s: n for s, (v, n) in per_seed.items()}, "seeds_used": sorted(used)}
+        if len(used) < H2_MIN_SEEDS:
+            r["tested"] = False
+        else:
+            d = np.array(list(used.values()))
+            t = paired_t(d)
+            r.update(tested=True, log_ratio=t, ratio_geomean=math.exp(t["mean"]),
+                     ratio_ci95=[math.exp(t["ci95"][0]), math.exp(t["ci95"][1])],
+                     signflip_p=signflip_p(d))
+        res[D] = r
+    tested = {D: r["log_ratio"]["p"] for D, r in res.items() if r["tested"]}
+    adj, adj_sf = holm(tested), holm({D: res[D]["signflip_p"] for D in tested})
+    for D in tested:
+        res[D]["p_holm"] = adj[D]
+        res[D]["significant"] = adj[D] < ALPHA
+        res[D]["direction"] = "A4 cheaper" if res[D]["ratio_geomean"] < 1 else "A3 cheaper"
+        res[D]["signflip_p_holm"] = adj_sf[D]
+    return res
+
+
+def h3(tab, diameters=PRIMARY_D) -> dict:
+    res = {D: _contrast(tab, D, "A3_goal_adjacent", "A5_matched_count") for D in diameters}
+    return _holm_into(res)
+
+
+def h4(tab, diameters=PRIMARY_D) -> dict:
+    res = {f"{a}-{b}@{D}": _contrast(tab, D, a, b) for D in diameters for a, b in H4_CONTRASTS}
+    return _holm_into(res)
+
+
+def _holm_into(res: dict) -> dict:
+    adj = holm({k: r["t_p"] for k, r in res.items()})
+    adj_sf = holm({k: r["signflip_p"] for k, r in res.items()})
+    for k, r in res.items():
+        r["p_holm"], r["significant"] = adj[k], adj[k] < ALPHA
+        r["signflip_p_holm"] = adj_sf[k]
+    return res
+
+
+# ---------------------------------------------------------------- secondary, descriptive
+def wilson(k: int, n: int, z: float = 1.959964) -> list[float]:
+    if n == 0:
+        return [float("nan"), float("nan")]
+    p = k / n
+    c = (p + z * z / (2 * n)) / (1 + z * z / n)
+    h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / (1 + z * z / n)
+    return [c - h, c + h]
+
+
+def arm_means(tab) -> dict:
+    out = {}
+    for (D, arm), by_seed in sorted(tab.items()):
+        v = np.array([r["heldout_reach_rate"] for r in by_seed.values()])
+        tq = [bool(r["trained_query_reach_final_state"]) for r in by_seed.values()]
+        out[f"{arm}@{D}"] = {"n": len(v), "heldout_reach_mean": float(v.mean()),
+                             "heldout_reach_ci95": paired_t(v)["ci95"] if len(v) > 1 else None,
+                             "trained_query_reach": sum(tq) / len(tq),
+                             "trained_query_reach_wilson95": wilson(sum(tq), len(tq))}
+    return out
+
+
+def secondary(tab) -> dict:
+    out: dict = {"arm_means": arm_means(tab), "d6": {}, "a3_native": {}, "h1_trend": None}
+    if all((6, a) in tab for a in ("A3_goal_adjacent", "A4_full_route", "A5_matched_count")):
+        out["d6"] = {"A3-A4": h1(tab, (6,))[6],
+                     "A3-A5": _contrast(tab, 6, "A3_goal_adjacent", "A5_matched_count"),
+                     **{f"{a}-{b}": _contrast(tab, 6, a, b) for a, b in H4_CONTRASTS}}
+    for D in (32, 48):
+        if (D, "A3_native") in tab:
+            seeds, nat, a4 = paired_values(tab, D, "A3_native", "A4_full_route")
+            _, nat2, a3 = paired_values(tab, D, "A3_native", "A3_goal_adjacent")
+            out["a3_native"][D] = {"A3native-A4": {"tost": tost_paired(nat - a4), "difference": paired_t(nat - a4)},
+                                   "A3native-A3": paired_t(nat2 - a3),
+                                   "mean_A3native": float(nat.mean())}
+    # Diameter trend of the H1 difference: least-squares slope of the per-seed A3 - A4
+    # difference on D over the primary diameters (instances differ across D: independent).
+    xs, ys = [], []
+    for D in PRIMARY_D:
+        if (D, "A3_goal_adjacent") in tab and (D, "A4_full_route") in tab:
+            _, a3, a4 = paired_values(tab, D, "A3_goal_adjacent", "A4_full_route")
+            xs += [D] * len(a3)
+            ys += list(a3 - a4)
+    if len(set(xs)) > 1:
+        lr = stats.linregress(xs, ys)
+        h = stats.t.ppf(0.975, len(xs) - 2) * lr.stderr
+        out["h1_trend"] = {"slope_per_hop": lr.slope, "ci95": [lr.slope - h, lr.slope + h], "p": lr.pvalue}
+    return out
+
+
+def analyse(folder: str | pathlib.Path) -> dict:
+    tab = table(load_rows(folder))
+    return {"H1": h1(tab), "H2": h2(tab), "H3": h3(tab), "H4": h4(tab), "secondary": secondary(tab)}
+
+
+# ---------------------------------------------------------------- power (planning only)
+def power_paired_t(delta: float, sd: float, n: int = 30, alpha: float = ALPHA) -> float:
+    """Exact power of the two-sided one-sample t test on n paired differences."""
+    if sd <= 0:
+        return 1.0 if delta != 0 else alpha
+    df, nc = n - 1, delta / (sd / math.sqrt(n))
+    tc = stats.t.ppf(1 - alpha / 2, df)
+    pw = float(stats.nct.sf(tc, df, nc) + stats.nct.cdf(-tc, df, nc))
+    if math.isnan(pw):                  # scipy's nct fails far in the tail: power is ~1 there
+        pw = float(stats.norm.sf(tc - abs(nc)))
+    return pw
+
+
+def power_tost(delta: float, sd: float, n: int = 30, margin: float = MARGIN, alpha: float = ALPHA) -> float:
+    """Exact power of the paired TOST: integrate over the sample SD (chi-square) the normal
+    probability that the mean lies within margin -/+ t_crit * s / sqrt(n)."""
+    if sd <= 0:
+        return 1.0 if abs(delta) < margin else 0.0
+    from scipy import integrate
+    df = n - 1
+    tc = stats.t.ppf(1 - alpha, df)
+    se_true = sd / math.sqrt(n)
+
+    def integrand(q):                  # q ~ chi2(df); s = sd * sqrt(q / df)
+        s = sd * math.sqrt(q / df)
+        half = margin - tc * s / math.sqrt(n)
+        if half <= 0:
+            return 0.0
+        pr = stats.norm.cdf((half - delta) / se_true) - stats.norm.cdf((-half - delta) / se_true)
+        return pr * stats.chi2.pdf(q, df)
+
+    q_max = df * (margin * math.sqrt(n) / (tc * sd)) ** 2
+    val, _ = integrate.quad(integrand, 0, q_max, limit=200)
+    return float(val)
+
+
+def mde_paired_t(sd: float, n: int = 30, alpha: float = ALPHA, power: float = 0.80) -> float:
+    """Smallest |mean difference| the two-sided paired t detects with the given power."""
+    from scipy.optimize import brentq
+    if sd <= 0:
+        return 0.0
+    return float(brentq(lambda x: power_paired_t(x, sd, n, alpha) - power, 1e-9, 2 * sd))

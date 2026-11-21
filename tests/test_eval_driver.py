@@ -50,6 +50,31 @@ def test_experiment_refused_without_preregistration(tmp_path, monkeypatch):
         run.check_preregistered()
 
 
+def test_experiment_needs_config_and_instances_registered(tmp_path, monkeypatch):
+    from dsp import stack
+    monkeypatch.setattr(run, "ROOT", tmp_path)
+    monkeypatch.setattr(stack, "_git", lambda *a: "")            # pretend everything is committed
+    (tmp_path / "prereg").mkdir()
+    (tmp_path / "prereg" / "pilot.yaml").write_bytes(b"x: 1\n")
+    h = stack.sha256_file(tmp_path / "prereg" / "pilot.yaml")
+    (tmp_path / "prereg" / "SHA256SUMS").write_bytes(f"{h}  prereg/pilot.yaml\n".encode())
+    assert run.check_preregistered(("prereg/pilot.yaml",)) == {"prereg/pilot.yaml": h}
+    with pytest.raises(SystemExit, match="not covered by the pre-registration"):
+        run.check_preregistered(("prereg/pilot.yaml", "configs/stage_a.yaml"))
+
+
+def test_profiles_never_touch_the_experiment_instances():
+    cfg, _ = run.load_config(run.CONFIG, None)
+    for prof in ("smoke", "dev", "bench"):
+        pc, ov = run.load_config(run.CONFIG, prof)
+        assert pc["instances"]["master_seed"] != cfg["instances"]["master_seed"]
+        assert ov["instances.master_seed"] == pc["instances"]["master_seed"]
+        assert ov["seeds"] == run.seed_indices(pc, prof)
+    dev, _ = run.load_config(run.CONFIG, "dev")
+    assert dev["eval"]["checkpoint_every"] == 1 and dev["train"]["n_iterations"] >= cfg["train"]["n_iterations"]
+    assert run.seed_indices(cfg, None) == list(range(30))
+
+
 @pytest.mark.slow
 def test_unit_file_records_stack_device_and_seed(tmp_path):
     cfg = _tiny_cfg()

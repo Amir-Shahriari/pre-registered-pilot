@@ -30,11 +30,22 @@ Four files are taken instead from the private pilot repo `pdr-diameter`
 They pass the calibrated `goal_bonus` / `cost_scale` through to the expert transitions,
 goal-adjacent seeding and HER, which hard-coded +100 at the thesis commit, and add an optional
 per-episode goal log. All of them are no-ops at the thesis defaults (`goal_bonus=100`,
-`cost_scale=1`); see `pdr-diameter/VENDORED.md`. `diff -r --strip-trailing-cr` confirms that
-`src/qwarm` here is identical to the vendored copy in `pdr-diameter`.
+`cost_scale=1`); see `pdr-diameter/VENDORED.md`. `diff -r --strip-trailing-cr` confirmed at M0 that
+`src/qwarm` here was identical to the vendored copy in `pdr-diameter`; the one later change is below.
 
 ## Environment
 
 `requirements-lock.txt` is the exact freeze of the environment that ran the matched rerun
 (Python 3.11.15, torch 2.11.0+cu128, torch-geometric 2.8.0.post1). The thesis `uv.lock` pins a
 CPU-only torch wheel on Windows and cannot give a GPU environment.
+
+## Local change (M2, 2026-11-22)
+
+`src/qwarm/training/train_gnn_dqn.py` gains one keyword, `epsilon_decay_iterations` (default
+`None`). With `None`, epsilon decays over `n_iterations` exactly as before, so every existing caller
+and every thesis test is unaffected. With a value k, epsilon falls linearly from `epsilon_start` to
+`epsilon_end` over the first k iterations and then stays at `epsilon_end`. Stage A uses k = 10 (the
+thesis schedule over its 2,000 episodes), so a longer budget only adds training, and the first k
+iterations of a longer run are exactly a k-iteration run. Tested in
+`tests/test_checkpoints.py::test_epsilon_schedule` (None equals the old schedule; k equal to the
+budget equals the old schedule; longer budgets hold at `epsilon_end`).

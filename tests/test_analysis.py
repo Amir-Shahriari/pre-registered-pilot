@@ -1,0 +1,124 @@
+"""The pre-registered analysis: tests against scipy and simulation, Holm, H1-H4 on synthetic tables."""
+from __future__ import annotations
+
+import math
+
+import numpy as np
+import pytest
+from scipy import stats
+
+from dsp import analysis as A
+
+
+def test_paired_t_matches_scipy():
+    d = np.random.default_rng(0).normal(0.04, 0.12, 30)
+    r = A.paired_t(d)
+    ref = stats.ttest_1samp(d, 0.0)
+    assert r["p"] == pytest.approx(ref.pvalue, rel=1e-10)
+    ci = ref.confidence_interval(0.95)
+    assert r["ci95"] == pytest.approx([ci.low, ci.high], rel=1e-10)
+
+
+def test_tost_agrees_with_its_ci_and_with_scipy_one_sided_tests():
+    rng = np.random.default_rng(1)
+    for shift in (0.0, 0.05, 0.09, 0.15, -0.12):
+        d = rng.normal(shift, 0.15, 30)
+        r = A.tost_paired(d)
+        lo = stats.ttest_1samp(d, -0.10, alternative="greater").pvalue
+        hi = stats.ttest_1samp(d, 0.10, alternative="less").pvalue
+        assert r["p_tost"] == pytest.approx(max(lo, hi), rel=1e-10)
+        inside = -0.10 < r["ci90"][0] and r["ci90"][1] < 0.10
+        assert (r["p_tost"] < 0.05) == inside
+
+
+def test_degenerate_differences():
+    assert A.tost_paired(np.zeros(30))["p_tost"] == 0.0
+    assert A.tost_paired(np.full(30, 0.2))["p_tost"] == 1.0
+    assert A.paired_t(np.zeros(30))["p"] == 1.0
+    assert A.signflip_tost(np.zeros(30)) < 1e-4
+
+
+def test_holm():
+    adj = A.holm({"a": 0.01, "b": 0.04, "c": 0.03})
+    assert adj == pytest.approx({"a": 0.03, "c": 0.06, "b": 0.06})
+    assert A.holm({"x": 0.6, "y": 0.5}) == pytest.approx({"y": 1.0, "x": 1.0})
+
+
+def test_signflip_close_to_t_for_normal_differences():
+    d = np.random.default_rng(2).normal(0.05, 0.1, 30)
+    assert A.signflip_p(d, n_flips=50_000) == pytest.approx(A.paired_t(d)["p"], abs=0.02)
+
+
+def _sim_power(delta, sd, n, test, reps=40_000, seed=3):
+    rng = np.random.default_rng(seed)
+    x = rng.normal(delta, sd, (reps, n))
+    m, s = x.mean(1), x.std(1, ddof=1)
+    se = s / math.sqrt(n)
+    if test == "t":
+        return np.mean(np.abs(m / se) > stats.t.ppf(0.975, n - 1))
+    tc = stats.t.ppf(0.95, n - 1)
+    return np.mean((m - tc * se > -0.10) & (m + tc * se < 0.10))
+
+
+@pytest.mark.parametrize("delta,sd", [(0.0, 0.15), (0.05, 0.15), (0.0, 0.25), (0.03, 0.08)])
+def test_power_formulas_match_simulation(delta, sd):
+    assert A.power_tost(delta, sd) == pytest.approx(_sim_power(delta, sd, 30, "tost"), abs=0.01)
+    assert A.power_paired_t(delta + 0.1, sd) == pytest.approx(_sim_power(delta + 0.1, sd, 30, "t"), abs=0.01)
+    assert A.power_paired_t(A.mde_paired_t(sd), sd) == pytest.approx(0.80, abs=1e-6)
+
+
+def _row(arm, D, seed, reach, costs=None):
+    n = len(reach)
+    costs = costs or [1.2] * n
+    hel = [{"start": f"S{i}", "reach_300": bool(r), "cost_ratio_300": (c if r else None)}
+           for i, (r, c) in enumerate(zip(reach, costs))]
+    return {"arm": arm, "target_diameter": D, "seed": seed, "heldout": hel,
+            "heldout_reach_rate": float(np.mean(reach)), "trained_query_reach_final_state": True}
+
+
+def _table(effect_a4=0.0, seeds=30, D_list=(16, 32, 48), cost_a4=1.1):
+    rng = np.random.default_rng(4)
+    rows = []
+    for D in D_list:
+        for s in range(seeds):
+            base = rng.uniform(0.4, 0.8)
+            p = {"A0_cold": 0.05, "A1_her": 0.05, "A2_pretrain_once": 0.1, "A3_goal_adjacent": base,
+                 "A4_full_route": min(1, base + effect_a4), "A5_matched_count": base - 0.2}
+            for arm, pr in p.items():
+                reach = (rng.random(40) < pr).astype(int).tolist()
+                c = [cost_a4 if arm == "A4_full_route" else 1.3] * 40
+                rows.append(_row(arm, D, s, reach, c))
+    return A.table(rows)
+
+
+def test_hypotheses_on_synthetic_tables():
+    tab = _table(effect_a4=0.0)
+    r1 = A.h1(tab)
+    assert all(r1[D]["equivalent"] for D in A.PRIMARY_D)
+    r2 = A.h2(tab)
+    assert all(r2[D]["tested"] and r2[D]["significant"] and r2[D]["direction"] == "A4 cheaper" for D in A.PRIMARY_D)
+    assert r2[16]["ratio_geomean"] == pytest.approx(1.1 / 1.3, rel=1e-9)
+    r3 = A.h3(tab)
+    assert all(r3[D]["significant"] and r3[D]["t_mean"] > 0 for D in A.PRIMARY_D)
+    r4 = A.h4(tab)
+    assert len(r4) == 12 and all(r["significant"] for r in r4.values())
+    big = A.h1(_table(effect_a4=0.3))
+    assert not any(big[D]["equivalent"] for D in A.PRIMARY_D)
+    assert all(big[D]["difference"]["ci95"][1] < 0 for D in A.PRIMARY_D)
+
+
+def test_h2_needs_enough_jointly_reached_queries():
+    rows = []
+    for s in range(30):
+        rows.append(_row("A3_goal_adjacent", 16, s, [1, 1, 1, 0] + [0] * 36))
+        rows.append(_row("A4_full_route", 16, s, [1, 1, 1, 1] + [0] * 36))
+    r = A.h2(A.table(rows), (16,))
+    assert r[16]["tested"] is False and set(r[16]["n_joint_by_seed"].values()) == {3}
+
+
+def test_pairing_errors():
+    rows = [_row("A3_goal_adjacent", 16, 0, [1] * 40), _row("A4_full_route", 16, 1, [1] * 40)]
+    with pytest.raises(ValueError, match="different seeds"):
+        A.h1(A.table(rows), (16,))
+    with pytest.raises(ValueError, match="duplicate"):
+        A.table(rows + rows[:1])

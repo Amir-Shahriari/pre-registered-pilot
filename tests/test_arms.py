@@ -1,4 +1,4 @@
-"""The six arms: demonstration content, nesting, shared conditions, thesis equivalence."""
+"""The arms: demonstration content, nesting, shared conditions, thesis equivalence."""
 from __future__ import annotations
 
 import copy
@@ -86,8 +86,8 @@ def test_a3_a5_nested_in_a4_and_count_matched_on_a_real_library():
 @pytest.mark.parametrize("fill", [False, True])
 def test_every_arm_gets_the_same_conditions(monkeypatch, fill):
     """Structural: mask on, no adjacency goal-adjacent block, trainer pre-seed off, HER only in
-    A1, ratio 0.30 and the expert_fill setting only for the persistent arms, same seed, query,
-    budget."""
+    A1, ratio 0.30 for the persistent arms, the expert_fill setting only for A3/A4/A5 (never
+    A3_native), same seed, query, budget, epsilon schedule; checkpoint hook attached."""
     cfg = _tiny_cfg()
     cfg["train"]["expert_fill"] = fill
     inst = _inst(cfg)
@@ -107,12 +107,14 @@ def test_every_arm_gets_the_same_conditions(monkeypatch, fill):
         assert kw["goal_adjacent_seeding"] is False and kw["pre_seed_n_states"] == 0
         assert kw["seed"] == inst["seed_index"] and kw["queries"] == [(inst["start"], inst["goal"])]
         assert kw["n_iterations"] == 2 and kw["episodes_per_iteration"] == 3
+        assert kw["epsilon_decay_iterations"] == 10 and callable(kw["iteration_callback"])
         assert kw["her_k"] == (4 if arm == "A1_her" else 0)
         persistent = arm in arms.SELECTION
         assert kw["ratio"] == (0.30 if persistent else 0.0)
         assert kw["re_seed_experts_each_iteration"] is persistent and (kw["n_oracles"] > 0) == persistent
         assert (kw["pool"] > 0) == persistent                  # A2's pool is emptied before RL
-        assert kw["fill"] == (fill and persistent)
+        assert kw["fill"] == (fill and arm in arms.FILL_ARMS)
+    assert seen["A3_native"]["fill"] is False and seen["A3_native"]["selection"] == "goal_entering"
     assert {seen[a]["selection"] for a in arms.SELECTION} == {"goal_entering", "full", "random_nonfinal"}
 
 
@@ -174,3 +176,10 @@ def test_all_arms_end_to_end_tiny_budget():
     assert a3["kept_transitions"] == a5["kept_transitions"] == a3["routes_reaching_goal"]
     assert a4["kept_transitions"] == a4["route_transitions"] > a3["kept_transitions"]
     assert rows["A2_pretrain_once"]["demo"]["pretrain_pool"] == a4["kept_preseed"]
+    nat = rows["A3_native"]["demo"]
+    assert nat["kept_transitions"] == a3["kept_transitions"] and nat["routes"] == a3["routes"]
+    assert nat["expert_fill"] is False and a3["expert_fill"] is True
+    # a pool under 19: the fill gives at least 19 expert slots per batch, the thesis sampler at most the pool
+    assert a3["batches_sampled"] > 0 and nat["batches_sampled"] > 0
+    assert a3["expert_sampled"] >= 19 * a3["batches_sampled"]
+    assert nat["expert_sampled"] <= nat["final_expert_pool"] * nat["batches_sampled"]

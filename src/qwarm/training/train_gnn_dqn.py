@@ -60,6 +60,7 @@ def train_gnn_dqn(
     density_block_size: int = 1,
     goal_adjacent_seeding: bool = True,
     episode_log: "list | None" = None,
+    epsilon_decay_iterations: "int | None" = None,
 ) -> dict:
     """Train a GNNDQN agent with mixed expert+online batches.
 
@@ -113,6 +114,11 @@ def train_gnn_dqn(
             behaviour). False removes only that block, for the goal-adjacent
             seeding ablation (scripts/run_goaladj_ablation.py). It draws no
             random numbers, so either setting leaves the RNG stream unchanged.
+        epsilon_decay_iterations: (demo-signal-pilot addition) epsilon falls linearly
+            from epsilon_start to epsilon_end over this many iterations and then stays
+            at epsilon_end. None (default) decays over n_iterations, the original
+            behaviour, so existing callers are bit-identical. With it fixed, the first k
+            iterations of a longer run are exactly a k-iteration run.
     """
     set_global_seed(seed)
 
@@ -190,7 +196,8 @@ def train_gnn_dqn(
                     )
                 )
 
-    eps_decay = (epsilon_start - epsilon_end) / max(n_iterations - 1, 1)
+    _decay_iters = n_iterations if epsilon_decay_iterations is None else epsilon_decay_iterations
+    eps_decay = (epsilon_start - epsilon_end) / max(_decay_iters - 1, 1)
     epsilon = epsilon_start
     global_episode = 0
     # Dedicated stream so toggling HER cannot shift the RNG the policy uses,

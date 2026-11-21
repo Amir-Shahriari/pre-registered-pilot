@@ -1,16 +1,18 @@
 """Driver: instances, then (diameter, seed, arm) units in parallel worker processes.
 
-  python -m dsp.run instances [--smoke]
+  python -m dsp.run instances [--profile smoke|dev]
       topology only: builds every instance (exact diameter, diametral query, calibration) and
       writes results/<tag>/instances.json. No training.
-  python -m dsp.run units --workers N --device cpu|cuda [--smoke]
+  python -m dsp.run units --workers N [--device cpu|cuda] [--profile smoke|dev]
       trains and evaluates every unit; one JSON file per unit, written atomically, with the
       full stack record; existing unit files are skipped, so a killed run resumes.
 
-Instances need no pre-registration (no training). --smoke: the M1 pipeline check (dev instances from a different master seed, tiny budget,
-results/smoke/, never analysed). Without --smoke the experiment needs a clean tree and the
-committed pre-registration (prereg/pilot.yaml, prereg/pilot.md, prereg/SHA256SUMS) whose
-hashes match the files on disk.
+Instances need no pre-registration (no training). Profiles (configs/stage_a.yaml `profiles`)
+run on dev instances from a different master seed, never the experiment's: `smoke` is the M1
+pipeline check, `dev` the M2 learning curves that set the budget. Without a profile the
+experiment needs a clean tree, the committed pre-registration (prereg/SHA256SUMS lists
+prereg/pilot.yaml, prereg/pilot.md, the config and instances.json, and every hash must match)
+and no command-line overrides.
 """
 from __future__ import annotations
 
@@ -29,29 +31,37 @@ from dsp import ROOT
 CONFIG = "configs/stage_a.yaml"
 
 
-def load_config(path: str, smoke: bool) -> tuple[dict, dict]:
+PROFILE_KEYS = {"master_seed": ("instances", "master_seed"),
+                "n_iterations": ("train", "n_iterations"),
+                "episodes_per_iteration": ("train", "episodes_per_iteration"),
+                "checkpoint_every": ("eval", "checkpoint_every")}
+
+
+def load_config(path: str, profile: str | None) -> tuple[dict, dict]:
     cfg = yaml.safe_load(open(ROOT / path))
     overrides: dict = {}
-    if smoke:
-        s = cfg["smoke"]
-        overrides = {"instances.master_seed": s["master_seed"], "seeds": s["seed_indices"],
-                     "train.n_iterations": s["n_iterations"],
-                     "train.episodes_per_iteration": s["episodes_per_iteration"]}
+    if profile:
+        prof = cfg["profiles"][profile]
         cfg = copy.deepcopy(cfg)
-        cfg["instances"]["master_seed"] = s["master_seed"]
-        cfg["train"]["n_iterations"] = s["n_iterations"]
-        cfg["train"]["episodes_per_iteration"] = s["episodes_per_iteration"]
+        for k, v in prof.items():
+            if k == "seed_indices":
+                overrides["seeds"] = list(v)
+                continue
+            sec, key = PROFILE_KEYS[k]
+            cfg[sec][key] = v
+            overrides[f"{sec}.{key}"] = v
     return cfg, overrides
 
 
-def seed_indices(cfg: dict, smoke: bool) -> list[int]:
-    if smoke:
-        return list(cfg["smoke"]["seed_indices"])
+def seed_indices(cfg: dict, profile: str | None) -> list[int]:
+    if profile:
+        return list(cfg["profiles"][profile]["seed_indices"])
     return list(range(cfg["seeds"]["first"], cfg["seeds"]["first"] + cfg["seeds"]["n"]))
 
 
-def check_preregistered() -> dict:
-    """The experiment may run only after the pre-registration is committed and unchanged."""
+def check_preregistered(required: tuple[str, ...] = ()) -> dict:
+    """The experiment may run only after the pre-registration is committed and unchanged, and
+    only with the files it registers (`required`: the config and instances actually used)."""
     from dsp import stack
     sums = ROOT / "prereg" / "SHA256SUMS"
     if not sums.exists():
@@ -64,6 +74,9 @@ def check_preregistered() -> dict:
         if stack._git("status", "--porcelain", "--", name):
             raise SystemExit(f"{name} is not committed")
         rec[name] = h
+    missing = [r for r in required if r not in rec]
+    if missing:
+        raise SystemExit(f"not covered by the pre-registration: {missing}")
     return rec
 
 
@@ -128,38 +141,49 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("what", choices=["instances", "units"])
     ap.add_argument("--config", default=CONFIG)
-    ap.add_argument("--smoke", action="store_true")
+    ap.add_argument("--profile", choices=["smoke", "dev", "bench"], default=None)
+    ap.add_argument("--smoke", action="store_true", help="same as --profile smoke")
     ap.add_argument("--workers", type=int, default=1)
     ap.add_argument("--device", default=None, help="overrides the config device (logged)")
     ap.add_argument("--diameters", default=None, help="comma list, subset of the config's")
-    ap.add_argument("--tag", default=None, help="results subfolder (default: smoke or stage_a)")
+    ap.add_argument("--tag", default=None, help="results subfolder (default: profile name or stage_a)")
+    ap.add_argument("--instances-from", default=None,
+                    help="profiles only: read instances.json from results/<this> (same master seed)")
     a = ap.parse_args()
+    profile = "smoke" if a.smoke else a.profile
 
     from dsp import arms, stack
-    cfg, overrides = load_config(a.config, a.smoke)
+    cfg, overrides = load_config(a.config, profile)
     arms.check_config(cfg)
     if a.device:
         overrides["device"] = a.device
         cfg["device"] = a.device
-    tag = a.tag or ("smoke" if a.smoke else "stage_a")
+    tag = a.tag or (profile or "stage_a")
     root = ROOT / "results" / tag
-    idxs = seed_indices(cfg, a.smoke)
-    mode = "smoke" if a.smoke else "experiment"
+    idxs = seed_indices(cfg, profile)
+    mode = profile or "experiment"
     prereg = None
-    if not a.smoke and stack.git_dirty():
-        raise SystemExit("refusing to run the experiment from a dirty tree; commit first")
+    if mode == "experiment":
+        if stack.git_dirty():
+            raise SystemExit("refusing to run the experiment from a dirty tree; commit first")
+        if overrides or a.diameters or a.tag or a.instances_from:
+            raise SystemExit("the experiment runs the pre-registered config as committed: "
+                             "no --device/--diameters/--tag/--instances-from overrides")
 
-    inst_path = root / "instances.json"
+    inst_path = (ROOT / "results" / a.instances_from if a.instances_from else root) / "instances.json"
     if a.what == "instances":                      # topology only: allowed before pre-registration
         if inst_path.exists():
             raise SystemExit(f"{inst_path} exists; instances are built once")
         build_instances(cfg, idxs, inst_path)
         return
-    if not a.smoke:
-        prereg = check_preregistered()
+    if mode == "experiment":
+        prereg = check_preregistered((a.config.replace("\\", "/"),
+                                      inst_path.relative_to(ROOT).as_posix()))
     if not inst_path.exists():
         raise SystemExit(f"{inst_path} missing: run `python -m dsp.run instances` first")
     insts = json.load(open(inst_path))["instances"]
+    if any(i["master_seed"] != cfg["instances"]["master_seed"] for i in insts):
+        raise SystemExit(f"{inst_path} was built from another master seed than this config/profile")
     diam = [int(x) for x in a.diameters.split(",")] if a.diameters else cfg["diameters"]
     cfg_sha = stack.sha256_file(ROOT / a.config)
     n_threads = int(cfg["runtime"]["threads_per_run"])
@@ -172,6 +196,8 @@ def main() -> None:
             if inst["target_diameter"] != D or inst["seed_index"] not in idxs:
                 continue
             for arm in cfg["arms"]:
+                if not arms.arm_runs_at(cfg, arm, D):
+                    continue
                 p = root / "units" / f"d{D}" / f"s{inst['seed_index']}_{arm}.json"
                 if not p.exists():
                     tasks.append((cfg, overrides, cfg_sha, inst, arm, str(p), mode, prereg))

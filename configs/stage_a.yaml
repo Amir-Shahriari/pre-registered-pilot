@@ -1,6 +1,6 @@
 # Stage A design (F1, reward S1 = thesis step cost + goal bonus, thesis depth L = 2).
-# M1 draft. The training budget and the device are fixed at M2 (learning curves, benchmark),
-# and the pre-registration (prereg/pilot.yaml) records this file's SHA-256.
+# The training budget is set at M2 from learning curves on dev instances (profile `dev`), the
+# device by benchmark; the pre-registration (prereg/SHA256SUMS) records this file's SHA-256.
 
 name: demo_signal_pilot_stage_a
 
@@ -23,10 +23,13 @@ seeds:                         # seed index i: instance (master_seed, i, D), tra
   first: 0
   n: 30
 
-arms: [A0_cold, A1_her, A2_pretrain_once, A3_goal_adjacent, A4_full_route, A5_matched_count]
+arms: [A0_cold, A1_her, A2_pretrain_once, A3_goal_adjacent, A4_full_route, A5_matched_count,
+       A3_native]
+arm_diameters:                 # arms listed here run only at these diameters
+  A3_native: [32, 48]          # secondary: A3 with the thesis sampler (no fill), as in the rerun
 
 train:                         # thesis budget and hyperparameters (matched rerun values)
-  n_iterations: 10             # TO BE FIXED AT M2 from learning curves
+  n_iterations: 10             # TO BE FIXED AT M2 from learning curves (dev instances only)
   episodes_per_iteration: 200
   grad_steps_per_episode: 4
   batch_size: 64
@@ -36,10 +39,12 @@ train:                         # thesis budget and hyperparameters (matched reru
   target_update_interval: 100
   epsilon_start: 0.40
   epsilon_end: 0.05
+  epsilon_decay_iterations: 10 # the thesis schedule over the first 2,000 episodes, then held at
+                               # epsilon_end, so a longer budget only adds training
   expert_ratio: 0.30           # A3, A4, A5
-  expert_fill: false           # DECISION AT M2. false = thesis sampler (without replacement: a pool
-                               # smaller than 19 caps the expert share, as for A3/A5); true = such a
-                               # pool is drawn with replacement so every persistent arm gets 19/64
+  expert_fill: true            # A3/A4/A5: a pool smaller than 19 is drawn with replacement, so every
+                               # batch holds 19/64 expert transitions (A3_native: thesis sampler,
+                               # without replacement, which caps the share at the pool size)
   pre_seed_n_states: 3
   pre_seed_k_paths: 3
   oracle_pool: classical_only  # A* per-iteration refresh; Yen k-shortest inside the pre-seed
@@ -59,13 +64,26 @@ eval:
   heldout_band: [0.5, 1.0]     # base-graph hop distance to the goal, as a fraction of its eccentricity
   max_eval_redraws: 20         # evaluation state: first post-training perturbation with the goal
                                # active and >= n_heldout_starts reachable band nodes
+  checkpoint_every: 5          # also evaluate after every 5th iteration (learning curve, secondary)
 
 device: cpu                    # TO BE FIXED AT M2 by benchmark; logged in every result file
 runtime:
   threads_per_run: 1
 
-smoke:                         # M1 pipeline check only: dev instances, tiny budget, never analysed
-  master_seed: 99991122        # different from instances.master_seed: no overlap with the experiment
-  seed_indices: [0]
-  n_iterations: 2
-  episodes_per_iteration: 20
+profiles:                      # dev instances (master seed differs from the experiment's): never test conditions
+  smoke:                       # M1 pipeline check, tiny budget, never analysed
+    master_seed: 99991122
+    seed_indices: [0]
+    n_iterations: 2
+    episodes_per_iteration: 20
+    checkpoint_every: 0
+  dev:                         # M2 learning curves: set the budget (rule: reports/m2_budget_rule.md)
+    master_seed: 99991122
+    seed_indices: [0, 1, 2, 3, 4, 5, 6, 7]
+    n_iterations: 60           # 12,000 episodes, 6x the thesis budget
+    checkpoint_every: 1
+  bench:                       # M2 CPU-vs-GPU benchmark: the same short units on each device
+    master_seed: 99991122
+    seed_indices: [0, 1, 2, 3, 4, 5]
+    n_iterations: 3
+    checkpoint_every: 0

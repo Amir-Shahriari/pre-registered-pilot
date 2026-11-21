@@ -1,4 +1,4 @@
-"""The six arms. One call trains one arm on one instance with one seed and evaluates it.
+"""The arms. One call trains one arm on one instance with one seed and evaluates it.
 
 Shared by every arm: the instance graph and its per-iteration perturbations (the graph's own
 random stream, which no arm touches), the training query, the seed, the thesis trainer and
@@ -13,12 +13,26 @@ agent (FastGNNDQN, numerically the thesis GNN-DQN).
   A3_goal_adjacent   persistent pool of the goal-entering transition of every solver route
   A4_full_route      persistent pool of every transition of every solver route (PDR)
   A5_matched_count   persistent pool of one random non-final transition per solver route
-A3, A4 and A5: same routes (pre-seed library + one A* route per iteration), pool mixed into
-every batch at ratio 0.30. No arm gets the thesis's adjacency-read goal-adjacent block.
+  A3_native          secondary (d = 32, 48 only): A3 with the thesis sampler, whose
+                     without-replacement draw caps the expert share at the pool size, as in
+                     the matched rerun's goal-adjacent arm
+A3, A4, A5 and A3_native: same routes (pre-seed library + one A* route per iteration), pool
+mixed into every batch at ratio 0.30; with train.expert_fill, A3/A4/A5 draw a small pool with
+replacement so every batch holds round(0.30 x batch) expert transitions. No arm gets the
+thesis's adjacency-read goal-adjacent block.
+
+Checkpoints (eval.checkpoint_every = c > 0): after every c-th training iteration the agent is
+evaluated exactly as the final evaluation of a run with that many iterations would evaluate it
+(a copy of the graph is advanced to the evaluation state). The global Python, numpy and torch
+random states are restored afterwards, so checkpoints leave training bit-identical; with
+train.epsilon_decay_iterations fixed, the checkpoint after k iterations IS the result of a
+k-iteration run (tests/test_checkpoints.py).
 """
 from __future__ import annotations
 
+import copy
 import gc
+import random
 import time
 
 import numpy as np
@@ -37,9 +51,11 @@ from qwarm.training.train_gnn_dqn import train_gnn_dqn
 from qwarm.utils.seeding import set_global_seed
 
 ARMS = ("A0_cold", "A1_her", "A2_pretrain_once", "A3_goal_adjacent", "A4_full_route",
-        "A5_matched_count")
+        "A5_matched_count", "A3_native")
+PRIMARY_ARMS = ARMS[:6]
 SELECTION = {"A3_goal_adjacent": "goal_entering", "A4_full_route": "full",
-             "A5_matched_count": "random_nonfinal"}
+             "A5_matched_count": "random_nonfinal", "A3_native": "goal_entering"}
+FILL_ARMS = ("A3_goal_adjacent", "A4_full_route", "A5_matched_count")   # expert_fill applies
 SELECT_SEED_OFFSET = 7919        # A5's draw stream: seed + offset, separate from every other stream
 
 
@@ -50,13 +66,83 @@ def check_config(cfg: dict) -> None:
         raise ValueError("pretrain_dqfd uses the thesis batch size; config differs")
     if not cfg["reward"]["mask_visited"]:
         raise ValueError("this design uses the visited-node mask for every arm")
-    if sorted(cfg["arms"]) != sorted(ARMS):
-        raise ValueError(f"arms {cfg['arms']} != {ARMS}")
+    if not set(PRIMARY_ARMS) <= set(cfg["arms"]) <= set(ARMS):
+        raise ValueError(f"arms {cfg['arms']}: need {PRIMARY_ARMS}, allowed {ARMS}")
+    for arm, ds in cfg.get("arm_diameters", {}).items():
+        if arm not in cfg["arms"] or not set(ds) <= set(cfg["diameters"]):
+            raise ValueError(f"arm_diameters[{arm}] = {ds}")
+
+
+def arm_runs_at(cfg: dict, arm: str, D: int) -> bool:
+    """Arms listed in arm_diameters run only at those diameters (A3_native: 32, 48)."""
+    return D in cfg.get("arm_diameters", {}).get(arm, cfg["diameters"])
 
 
 def first_success(log: list[int]) -> int | None:
     """1-based training episode of the first goal reach, or None."""
     return log.index(1) + 1 if 1 in log else None
+
+
+def _rng_states() -> tuple:
+    cuda = torch.cuda.get_rng_state_all() if torch.cuda.is_available() else None
+    return random.getstate(), np.random.get_state(), torch.get_rng_state(), cuda
+
+
+def _restore_rng_states(st: tuple) -> None:
+    random.setstate(st[0])
+    np.random.set_state(st[1])
+    torch.set_rng_state(st[2])
+    if st[3] is not None:
+        torch.cuda.set_rng_state_all(st[3])
+
+
+def heldout_eval(agent, g, inst: dict, cfg: dict, n_done: int) -> dict:
+    """Evaluation after n_done training iterations. Advances g (the live graph after the final
+    iteration, a copy at a checkpoint) to the evaluation state: the first post-training
+    perturbation in which the goal is active and enough band nodes can reach it. The graph's
+    own stream draws it, so it is the same state for every arm."""
+    E = cfg["eval"]
+    seed, src, dst = int(inst["seed_index"]), inst["start"], inst["goal"]
+    budgets, pb = list(E["budgets"]), int(E["primary_budget"])
+    # Secondary, thesis-comparable: the trained query on the final training graph state.
+    trained_final = evaluate_queries(agent, g, [(src, dst)], budgets)[0]
+    final_digest = graph_state_digest(g)
+    g_base = build_instance_graph(cfg, inst)
+    for redraw in range(int(E["max_eval_redraws"]) + 1):
+        g.update_graph(iteration=n_done + 1 + redraw)
+        rng = np.random.default_rng([inst["master_seed"], seed, inst["target_diameter"], 2])
+        try:
+            starts = heldout_starts(g_base, g, dst, {src}, int(E["n_heldout_starts"]),
+                                    tuple(E["heldout_band"]), rng)
+            break
+        except ValueError:
+            continue
+    else:
+        raise RuntimeError(f"no usable evaluation state in {E['max_eval_redraws'] + 1} draws")
+    rows = evaluate_queries(agent, g, [(s, dst) for s in starts] + [(src, dst)], budgets)
+    heldout, trained_eval = rows[:-1], rows[-1]
+    ratios = [r[f"cost_ratio_{pb}"] for r in heldout if r[f"cost_ratio_{pb}"] is not None]
+    return {"heldout_reach_rate": float(np.mean([r[f"reach_{pb}"] for r in heldout])),
+            "heldout_n": len(heldout),
+            "heldout_median_cost_ratio": float(np.median(ratios)) if ratios else None,
+            "trained_query_reach_final_state": trained_final[f"reach_{pb}"],
+            "trained_query_reach_eval_state": trained_eval[f"reach_{pb}"],
+            "final_state_digest": final_digest, "eval_state_digest": graph_state_digest(g),
+            "eval_state_redraws": redraw,
+            "heldout": heldout, "trained_final": trained_final, "trained_eval": trained_eval}
+
+
+def checkpoint_summary(ev: dict, n_done: int, budgets: list[int]) -> dict:
+    """Compact per-checkpoint record: rates, per-start reach strings and costs, digests."""
+    h = ev["heldout"]
+    return {"iterations": n_done,
+            **{k: ev[k] for k in ("heldout_reach_rate", "heldout_median_cost_ratio",
+                                  "trained_query_reach_final_state", "trained_query_reach_eval_state",
+                                  "eval_state_digest", "eval_state_redraws")},
+            "heldout_starts": [r["start"] for r in h],
+            **{f"reach_{b}": "".join(str(int(r[f"reach_{b}"])) for r in h) for b in budgets},
+            "steps": [r["steps"] for r in h],
+            "cost": [r["cost"] for r in h], "dijkstra_cost": [r["dijkstra_cost"] for r in h]}
 
 
 def run_arm(arm: str, inst: dict, cfg: dict, device: torch.device) -> dict:
@@ -77,10 +163,26 @@ def run_arm(arm: str, inst: dict, cfg: dict, device: torch.device) -> dict:
     ratio = T["expert_ratio"] if arm in SELECTION else 0.0
     buf = DemoBuffer(SELECTION.get(arm, "full" if arm == "A2_pretrain_once" else None),
                      select_seed=seed + SELECT_SEED_OFFSET, expert_ratio=ratio,
-                     expert_fill=bool(T["expert_fill"]) and arm in SELECTION,
+                     expert_fill=bool(T["expert_fill"]) and arm in FILL_ARMS,
                      rng=np.random.default_rng(seed))
     log: list[int] = []
     extra: dict = {}
+    every = int(E.get("checkpoint_every", 0))
+    curve: list[dict] = []
+    ckpt_s = [0.0]
+    iter_train_s: list[float] = []      # cumulative training time at the end of each iteration
+
+    def checkpoint(iteration, agent_, dyn_graph, logs_) -> None:
+        n_done = iteration + 1
+        iter_train_s.append(time.perf_counter() - t0 - ckpt_s[0])
+        if every <= 0 or n_done % every or n_done >= T["n_iterations"]:
+            return                                  # the last iteration gets the final evaluation
+        t_c = time.perf_counter()
+        st = _rng_states()
+        ev_k = heldout_eval(agent_, copy.deepcopy(dyn_graph), inst, cfg, n_done)
+        _restore_rng_states(st)
+        curve.append(checkpoint_summary(ev_k, n_done, list(E["budgets"])))
+        ckpt_s[0] += time.perf_counter() - t_c
 
     def train(oracles: list, re_seed: bool, her_k: int = 0) -> dict:
         return train_gnn_dqn(g, PathfindingEnv, agent, buf, oracles, queries,
@@ -91,7 +193,9 @@ def run_arm(arm: str, inst: dict, cfg: dict, device: torch.device) -> dict:
                              epsilon_end=T["epsilon_end"], re_seed_experts_each_iteration=re_seed,
                              seed=seed, pre_seed_n_states=0, pre_seed_k_paths=k_paths,
                              gamma=T["gamma"], env_kwargs=env_kwargs, her_k=her_k,
-                             goal_adjacent_seeding=False, episode_log=log)
+                             goal_adjacent_seeding=False, episode_log=log,
+                             epsilon_decay_iterations=T.get("epsilon_decay_iterations"),
+                             iteration_callback=checkpoint)
 
     t0 = time.perf_counter()
     if arm == "A0_cold":
@@ -112,50 +216,22 @@ def run_arm(arm: str, inst: dict, cfg: dict, device: torch.device) -> dict:
             logs = train([], False)
         else:
             logs = train(oracles, True)      # thesis per-iteration A* refresh through buf
-    train_s = time.perf_counter() - t0
+    train_s = time.perf_counter() - t0 - ckpt_s[0]      # checkpoint evaluations excluded
 
-    # Secondary, thesis-comparable: trained query on the final training graph state.
-    budgets = list(E["budgets"])
-    trained_final = evaluate_queries(agent, g, queries, budgets)[0]
-    final_digest = graph_state_digest(g)
-    # Primary: held-out starts to the same goal on a fresh perturbation after training: the
-    # first one in which the goal is active and enough band nodes can reach it. The graph's
-    # own stream draws it, so it is the same state for every arm.
-    g_base = build_instance_graph(cfg, inst)
-    for redraw in range(int(E["max_eval_redraws"]) + 1):
-        g.update_graph(iteration=T["n_iterations"] + 1 + redraw)
-        rng = np.random.default_rng([inst["master_seed"], seed, inst["target_diameter"], 2])
-        try:
-            starts = heldout_starts(g_base, g, dst, {src}, int(E["n_heldout_starts"]),
-                                    tuple(E["heldout_band"]), rng)
-            break
-        except ValueError:
-            continue
-    else:
-        raise RuntimeError(f"no usable evaluation state in {E['max_eval_redraws'] + 1} draws")
-    eval_digest = graph_state_digest(g)
-    rows = evaluate_queries(agent, g, [(s, dst) for s in starts] + [(src, dst)], budgets)
-    heldout, trained_eval = rows[:-1], rows[-1]
-    pb = int(E["primary_budget"])
-    ratios = [r[f"cost_ratio_{pb}"] for r in heldout if r[f"cost_ratio_{pb}"] is not None]
+    ev = heldout_eval(agent, g, inst, cfg, int(T["n_iterations"]))
+    curve.append(checkpoint_summary(ev, int(T["n_iterations"]), list(E["budgets"])))
 
     row = {
         "arm": arm, "seed": seed, "target_diameter": inst["target_diameter"],
         "diameter": inst["diameter"], "n_nodes": inst["n_nodes"],
-        "heldout_reach_rate": float(np.mean([r[f"reach_{pb}"] for r in heldout])),
-        "heldout_n": len(heldout),
-        "heldout_median_cost_ratio": float(np.median(ratios)) if ratios else None,
-        "trained_query_reach_final_state": trained_final[f"reach_{pb}"],
-        "trained_query_reach_eval_state": trained_eval[f"reach_{pb}"],
+        **ev,
         "steps_to_first_success": first_success(log),
         "train_reach_episodes": "".join(map(str, log)),
         "train_reach_by_iteration": logs["goal_reach_rate"],
-        "demo": {"expert_ratio": ratio, **buf.counts, **extra,
+        "demo": {"expert_ratio": ratio, "expert_fill": buf.expert_fill, **buf.counts, **extra,
                  "final_expert_pool": len(buf.expert_pool)},
         "grad_steps_total": agent._step_count, "train_s": train_s,
-        "final_state_digest": final_digest, "eval_state_digest": eval_digest,
-        "eval_state_redraws": redraw,
-        "heldout": heldout, "trained_final": trained_final, "trained_eval": trained_eval,
+        "checkpoint_eval_s": ckpt_s[0], "iter_train_s": iter_train_s, "curve": curve,
         "device_used": str(next(agent._encoder_raw.parameters()).device),
     }
     del agent
