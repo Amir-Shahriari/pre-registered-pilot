@@ -97,8 +97,8 @@ def build_instances(cfg: dict, idxs: list[int], out: pathlib.Path) -> list[dict]
                   f"mean degree {inst['mean_degree']:.2f}, query {inst['start']}->{inst['goal']} "
                   f"({inst['query_hops']} hops)", flush=True)
     out.parent.mkdir(parents=True, exist_ok=True)
-    json.dump({"instances": insts, "git_commit": stack.git_commit(), "git_dirty": stack.git_dirty()},
-              open(out, "w"), indent=1)
+    out.write_bytes(json.dumps({"instances": insts, "git_commit": stack.git_commit(),
+                                "git_dirty": stack.git_dirty()}, indent=1).encode())   # LF on every OS
     return insts
 
 
@@ -130,8 +130,7 @@ def _work(task: tuple) -> dict:
     out_path = pathlib.Path(out_path)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     tmp = out_path.with_suffix(".tmp")
-    with open(tmp, "w") as fh:
-        json.dump(unit, fh, indent=1)
+    tmp.write_bytes(json.dumps(unit, indent=1).encode())
     os.replace(tmp, out_path)
     return {"d": inst["target_diameter"], "seed": inst["seed_index"], "arm": arm,
             "train_s": row["train_s"]}

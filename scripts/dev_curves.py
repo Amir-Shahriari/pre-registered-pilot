@@ -33,6 +33,12 @@ def load(folder: pathlib.Path) -> tuple[list[dict], dict]:
     if not units:
         raise SystemExit(f"no units in {folder}")
     commits = {u["stack"]["git_commit"] for u in units}
+    # Units that ran before the pre-seed extension (dsp.arms.preseed_routes) must not have needed
+    # it: the extension acts only on an empty 3-state library, so a non-empty one is unchanged.
+    for u in units:
+        d = u["row"]["demo"]
+        if u["row"]["arm"] not in ("A0_cold", "A1_her") and "preseed_states" not in d:
+            assert d["preseed_routes"] >= 1, (u["row"]["arm"], u["row"]["target_diameter"], u["row"]["seed"])
     K = units[0]["config"]["train"]["n_iterations"]
     for u in units:
         r, st = u["row"], u["stack"]

@@ -183,3 +183,30 @@ def test_all_arms_end_to_end_tiny_budget():
     assert a3["batches_sampled"] > 0 and nat["batches_sampled"] > 0
     assert a3["expert_sampled"] >= 19 * a3["batches_sampled"]
     assert nat["expert_sampled"] <= nat["final_expert_pool"] * nat["batches_sampled"]
+
+
+def test_preseed_extends_only_when_the_thesis_library_is_empty():
+    """Dev instance d = 32, seed 3: the corner goal is cut off in perturbation states 1-4, so the
+    thesis 3-state library is empty; the extension takes the smallest n that yields a route. On a
+    normal instance the library is the thesis one (n = 3, same routes)."""
+    import json
+    from qwarm.oracles.pool import build_oracle_pool
+    cfg = copy.deepcopy(CFG)
+    cfg["instances"]["master_seed"] = 99991122
+    insts = json.load(open(ROOT / "results" / "dev" / "instances.json"))["instances"]
+    T = cfg["train"]
+    for D, seed, n_expected in ((32, 3, 5), (16, 0, 3)):
+        inst = [i for i in insts if i["target_diameter"] == D and i["seed_index"] == seed][0]
+        g = build_instance_graph(cfg, inst)
+        ek = {"mask_visited": True, **{k: inst["calibration"][k] for k in ("goal_bonus", "cost_scale")}}
+        oracles = build_oracle_pool(g.nodes, g.graph, "classical_only", seed)
+        q = [(inst["start"], inst["goal"])]
+        before = g.save_state()
+        lib, n = arms.preseed_routes(g, oracles, q, T, 3, ek)
+        assert n == n_expected and len(lib) > 0
+        assert g.save_state()["rng_state"] == before["rng_state"]          # graph stream untouched
+        thesis = preseed_library(g, oracles, q, 3, 3, T["gamma"], ek)
+        if n_expected == 3:
+            assert [e["path"] for e in lib] == [e["path"] for e in thesis]
+        else:
+            assert thesis == []
