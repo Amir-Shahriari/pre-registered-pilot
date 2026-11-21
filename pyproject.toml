@@ -1,0 +1,16 @@
+[project]
+name = "demo-signal-pilot"
+version = "0.1.0"
+description = "Pre-registered pilot: goal-reaching signal vs route knowledge in solver demonstrations, by graph diameter"
+requires-python = ">=3.11,<3.12"
+# Exact versions: requirements-lock.txt (torch 2.11.0+cu128, sm_120 kernels for the RTX 5080).
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "tests_thesis"]
+markers = [
+    "slow: long-running test (deselect with -m 'not slow')",
+    "gpu: requires a CUDA device; fails loudly (never skips) when CUDA is missing",
+]
+
+[tool.ruff]
+line-length = 100

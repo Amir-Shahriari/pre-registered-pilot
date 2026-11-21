@@ -1,0 +1,34 @@
+# demo-signal-pilot
+
+Pre-registered pilot. Do solver demonstrations replayed into a GraphSAGE-DQN router supply a
+goal-reaching signal, which goal-adjacent transitions alone can provide, or route knowledge,
+which needs full routes? And does the answer change as graph diameter grows at fixed node count?
+
+Private, local-only until a private GitHub remote is supplied. Synthetic graphs and public data
+only.
+
+## Status
+
+| Milestone | Status |
+|---|---|
+| M0 audit, repo set-up, GPU verification | done |
+| M1 F1 generator, six arms, tests, smoke runs | not started |
+| M2 pre-registration (hash recorded), runtime benchmark | not started |
+| M3 stage A run and pre-registered analysis | not started |
+
+## Layout
+
+- `src/qwarm/`, `vendor/thesis_scripts/`, `tests_thesis/`: vendored thesis code and tests
+  (`VENDORED.md`).
+- `dsp/`: this pilot's code. `dsp/device.py` refuses `"auto"` and refuses CUDA that is not
+  really there. `dsp/stack.py` writes the stack record into every result file.
+- `scripts/verify_gpu.py`: writes `results/m0/gpu_check.json`.
+
+## Environment
+
+```
+uv venv --python 3.11.15 .venv
+uv pip install --python .venv/Scripts/python.exe --index-strategy unsafe-best-match -r requirements-lock.txt
+.venv/Scripts/python.exe -m pytest -q
+.venv/Scripts/python.exe scripts/verify_gpu.py
+```
