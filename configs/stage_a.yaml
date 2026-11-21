@@ -1,0 +1,66 @@
+# Stage A design (F1, reward S1 = thesis step cost + goal bonus, thesis depth L = 2).
+# M1 draft. The training budget and the device are fixed at M2 (learning curves, benchmark),
+# and the pre-registration (prereg/pilot.yaml) records this file's SHA-256.
+
+name: demo_signal_pilot_stage_a
+
+grid:                          # F1: 25x25 lattice + random shortcuts (thesis DynamicGraph n_chords)
+  width: 25
+  height: 25
+  max_distance: 30.0
+  max_time: 15.0
+  deactivate_prob: 0.15        # per-iteration perturbation, thesis calibration
+  node_deactivate_prob: 0.05
+
+diameters: [6, 16, 32, 48]     # targets; every instance hits its target exactly (see instances)
+
+instances:
+  master_seed: 20261122
+  max_attempts: 50             # grid seeds tried per (seed index, diameter) until an exact hit
+  max_chords: 8000
+
+seeds:                         # seed index i: instance (master_seed, i, D), training seed i
+  first: 0
+  n: 30
+
+arms: [A0_cold, A1_her, A2_pretrain_once, A3_goal_adjacent, A4_full_route, A5_matched_count]
+
+train:                         # thesis budget and hyperparameters (matched rerun values)
+  n_iterations: 10             # TO BE FIXED AT M2 from learning curves
+  episodes_per_iteration: 200
+  grad_steps_per_episode: 4
+  batch_size: 64
+  hidden_dim: 64
+  lr: 1.0e-4
+  gamma: 0.99
+  target_update_interval: 100
+  epsilon_start: 0.40
+  epsilon_end: 0.05
+  expert_ratio: 0.30           # A3, A4, A5
+  pre_seed_n_states: 3
+  pre_seed_k_paths: 3
+  oracle_pool: classical_only  # A* per-iteration refresh; Yen k-shortest inside the pre-seed
+  her_k: 4                     # A1
+  n_pretrain: 1000             # A2
+
+reward:
+  mask_visited: true
+  beta: 5.0                    # goal_bonus = beta * E[C*] in cost_scale units
+  calib_paths: 25
+  calib_rng_seed: 7
+
+eval:
+  budgets: [300, 1000]
+  primary_budget: 300
+  n_heldout_starts: 40         # new starts, same goal, per seed
+  heldout_band: [0.5, 1.0]     # base-graph hop distance to the goal, as a fraction of its eccentricity
+
+device: cpu                    # TO BE FIXED AT M2 by benchmark; logged in every result file
+runtime:
+  threads_per_run: 1
+
+smoke:                         # M1 pipeline check only: dev instances, tiny budget, never analysed
+  master_seed: 99991122        # different from instances.master_seed: no overlap with the experiment
+  seed_indices: [0]
+  n_iterations: 2
+  episodes_per_iteration: 20

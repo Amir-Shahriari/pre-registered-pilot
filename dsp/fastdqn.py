@@ -1,0 +1,184 @@
+"""Batched GNN-DQN update and action selection, numerically equivalent to the thesis agent.
+
+`qwarm.agents.gnn_dqn.GNNDQN.learn_from_batch` loops over the transitions of a batch in
+Python and syncs with the device twice per transition (`.item()`); `q_values` stacks one
+embedding row per candidate action. FastGNNDQN computes the same quantities with one
+forward pass per term:
+
+- the online encoder runs once in train mode (same dropout draw as the thesis code), the
+  target encoder once in eval mode;
+- Q(s, a, g) for the whole batch in one head pass;
+- the bootstrap max over each transition's recorded valid next actions as one padded,
+  masked head pass on the target networks;
+- the DQfD margin term over every expert transition's active neighbours (taken from
+  edge_index, as in the thesis code) as one padded, masked head pass.
+
+The skip rules, the target rule (`done or no valid next actions` -> reward only), the
+margin rule (needs >= 2 neighbours and the expert action among them), the loss weighting,
+gradient clipping, target-network schedule and the post-update re-encode are the thesis
+rules. tests/test_fastdqn.py checks loss, gradients and parameters against the thesis
+implementation. With a trace file open it falls back to the thesis method, which writes
+the trace.
+"""
+from __future__ import annotations
+
+import os
+
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+import dsp  # noqa: F401  (sys.path set-up)
+from qwarm.agents.gnn_dqn import GNNDQN, QHead
+from qwarm.utils.device import assert_on
+
+
+def _head(head: QHead, h_cur: torch.Tensor, h_act: torch.Tensor, h_goal: torch.Tensor) -> torch.Tensor:
+    """QHead on already-broadcast inputs of shape [..., D]; returns [...]."""
+    x = QHead.build_features(h_cur, h_act, h_goal, head.goal_relative)
+    return head.fc2(F.relu(head.fc1(x))).squeeze(-1)
+
+
+def _padded(rows: list[list[int]], device) -> tuple[torch.Tensor, torch.Tensor]:
+    k = max(len(r) for r in rows)
+    idx = torch.zeros((len(rows), k), dtype=torch.long)
+    mask = torch.zeros((len(rows), k), dtype=torch.bool)
+    for i, r in enumerate(rows):
+        if r:
+            idx[i, :len(r)] = torch.tensor(r, dtype=torch.long)
+            mask[i, :len(r)] = True
+    return idx.to(device), mask.to(device)
+
+
+class FastGNNDQN(GNNDQN):
+    def __init__(self, *args, **kwargs) -> None:
+        super().__init__(*args, **kwargs)
+        # Keyed on the Data object itself (a held reference), not id(): ids are reused after GC.
+        self._nbr_cache_data = None
+        self._nbr_lists: list[list[int]] | None = None
+
+    # ------------------------------------------------------------------ action selection
+    def q_values(self, state, valid_actions, goal, data):
+        emb = self._get_emb(data)
+        m = data.node_id_to_idx
+        idx = torch.tensor([m[a] for a in valid_actions], dtype=torch.long, device=emb.device)
+        self.q_head.eval()
+        with torch.no_grad():
+            return self.q_head(emb[m[state]], emb[idx], emb[m[goal]])
+
+    # ------------------------------------------------------------------ update
+    def _neighbours(self, data) -> list[list[int]]:
+        """Active out-neighbours of every node, from edge_index (the thesis margin's candidate set)."""
+        if self._nbr_cache_data is not data or self._nbr_lists is None:
+            src, dst = data.edge_index.detach().cpu().tolist()
+            lists: list[list[int]] = [[] for _ in range(data.x.shape[0])]
+            for s, d in zip(src, dst):
+                lists[s].append(d)
+            self._nbr_lists, self._nbr_cache_data = lists, data
+        return self._nbr_lists
+
+    def learn_from_batch(self, batch, data, gamma=None, goal_node=None, trace_iteration=-1,
+                         trace_expert_buf_size=-1, trace_online_buf_size=-1) -> float:
+        if self._trace_writer is not None:
+            return super().learn_from_batch(batch, data, gamma, goal_node, trace_iteration,
+                                            trace_expert_buf_size, trace_online_buf_size)
+        if not batch:
+            return 0.0
+        if gamma is None:
+            gamma = self.gamma
+        m = data.node_id_to_idx
+
+        # Same skip rules as the thesis loop, applied before any tensor work.
+        rows = []
+        for t in batch:
+            if t.state_node not in m or t.action_node not in m:
+                continue
+            goal = goal_node
+            if goal is None and hasattr(t, "goal_node"):
+                goal = t.goal_node
+            if goal is None or goal not in m:
+                continue
+            rows.append((t, m[t.state_node], m[t.action_node], m[goal]))
+        if not rows:
+            return 0.0   # thesis: no forward pass, no step, no counter change
+
+        self._encoder_raw.train()
+        self._q_head_raw.train()
+        x = data.x.to(self.device)
+        ei = data.edge_index.to(self.device)
+        emb = self._encoder_raw(x, ei)
+        with torch.no_grad():
+            self.target_encoder.eval()
+            t_emb = self.target_encoder(x, ei)
+        if os.environ.get("QWARM_DEBUG") == "1":
+            assert_on(self.device, self._encoder_raw, self._q_head_raw)
+
+        dev = self.device
+        s_idx = torch.tensor([r[1] for r in rows], dtype=torch.long, device=dev)
+        a_idx = torch.tensor([r[2] for r in rows], dtype=torch.long, device=dev)
+        g_idx = torch.tensor([r[3] for r in rows], dtype=torch.long, device=dev)
+        q_pred = _head(self._q_head_raw, emb[s_idx], emb[a_idx], emb[g_idx])            # [B]
+
+        reward = torch.tensor([float(r[0].reward) for r in rows], dtype=torch.float, device=dev)
+        target = reward.clone()
+        boot_rows, boot_next, boot_acts = [], [], []
+        for i, (t, _s, _a, _g) in enumerate(rows):
+            if t.done or not t.valid_next_actions:
+                continue
+            valid_next = [m[a] for a in t.valid_next_actions if a in m]
+            if not valid_next or t.next_state_node not in m:
+                continue
+            boot_rows.append(i)
+            boot_next.append(m[t.next_state_node])
+            boot_acts.append(valid_next)
+        if boot_rows:
+            with torch.no_grad():
+                bi = torch.tensor(boot_rows, dtype=torch.long, device=dev)
+                acts, amask = _padded(boot_acts, dev)                                   # [Bb, K]
+                k = acts.shape[1]
+                h_ns = t_emb[torch.tensor(boot_next, dtype=torch.long, device=dev)]
+                h_g = t_emb[g_idx[bi]]
+                q_next = _head(self.target_q_head, h_ns.unsqueeze(1).expand(-1, k, -1),
+                               t_emb[acts], h_g.unsqueeze(1).expand(-1, k, -1))
+                q_next = q_next.masked_fill(~amask, float("-inf")).max(dim=1).values
+                target[bi] = reward[bi] + gamma * q_next
+        td_loss = F.mse_loss(q_pred, target.detach())
+
+        imitation = None
+        if self.imitation_lambda > 0.0:
+            nbrs = self._neighbours(data)
+            ex_rows, ex_nbrs, ex_pos = [], [], []
+            for i, (t, s, a, _g) in enumerate(rows):
+                if not t.is_expert:
+                    continue
+                cand = nbrs[s]
+                if len(cand) > 1 and a in cand:
+                    ex_rows.append(i)
+                    ex_nbrs.append(cand)
+                    ex_pos.append(cand.index(a))
+            if ex_rows:
+                ri = torch.tensor(ex_rows, dtype=torch.long, device=dev)
+                cand_idx, cmask = _padded(ex_nbrs, dev)                                 # [E, K]
+                k = cand_idx.shape[1]
+                q_all = _head(self._q_head_raw, emb[s_idx[ri]].unsqueeze(1).expand(-1, k, -1),
+                              emb[cand_idx], emb[g_idx[ri]].unsqueeze(1).expand(-1, k, -1))
+                pos = torch.tensor(ex_pos, dtype=torch.long, device=dev)
+                q_exp = q_all.gather(1, pos.unsqueeze(1)).squeeze(1)
+                other = cmask.clone()
+                other[torch.arange(len(ex_rows), device=dev), pos] = False
+                q_oth = q_all.masked_fill(~other, float("-inf")).max(dim=1).values
+                imitation = torch.relu(q_oth + self.imitation_margin - q_exp).mean()
+
+        loss = td_loss + self.imitation_lambda * imitation if imitation is not None else td_loss
+        self.optimizer.zero_grad()
+        loss.backward()
+        nn.utils.clip_grad_norm_(
+            list(self._encoder_raw.parameters()) + list(self._q_head_raw.parameters()),
+            self.grad_clip_norm)
+        self.optimizer.step()
+
+        self._step_count += 1
+        if self._step_count % self.target_update_interval == 0:
+            self.update_target()
+        self.encode(data)
+        return float(loss.item())

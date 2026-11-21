@@ -61,3 +61,32 @@ def stack_record(dev, seeds=None) -> dict:
         **device_record(dev),
         "seeds": seeds,
     }
+
+
+# BLAS/OpenMP pools read these when numpy/torch load, so they are set before a worker imports either.
+THREAD_ENV = ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS")
+
+
+def thread_record() -> dict:
+    """This process's CPU thread settings (recorded per unit by the worker that ran it)."""
+    import os
+
+    import torch
+    return {"torch_threads": torch.get_num_threads(),
+            "torch_interop_threads": torch.get_num_interop_threads(),
+            "thread_env": {k: os.environ.get(k) for k in THREAD_ENV}}
+
+
+def limit_threads(n: int) -> dict:
+    """Pin this process to n CPU threads (torch intra- and inter-op, OpenMP/BLAS)."""
+    import os
+    for k in THREAD_ENV:
+        os.environ[k] = str(n)
+    import torch
+    torch.set_num_threads(n)
+    if torch.get_num_interop_threads() != n:
+        torch.set_num_interop_threads(n)
+    rec = thread_record()
+    if rec["torch_threads"] != n or rec["torch_interop_threads"] != n:
+        raise RuntimeError(f"could not pin torch to {n} thread(s): {rec}")
+    return rec

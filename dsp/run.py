@@ -1,0 +1,192 @@
+"""Driver: instances, then (diameter, seed, arm) units in parallel worker processes.
+
+  python -m dsp.run instances [--smoke]
+      topology only: builds every instance (exact diameter, diametral query, calibration) and
+      writes results/<tag>/instances.json. No training.
+  python -m dsp.run units --workers N --device cpu|cuda [--smoke]
+      trains and evaluates every unit; one JSON file per unit, written atomically, with the
+      full stack record; existing unit files are skipped, so a killed run resumes.
+
+--smoke: the M1 pipeline check (dev instances from a different master seed, tiny budget,
+results/smoke/, never analysed). Without --smoke the experiment needs a clean tree and the
+committed pre-registration (prereg/pilot.yaml, prereg/pilot.md, prereg/SHA256SUMS) whose
+hashes match the files on disk.
+"""
+from __future__ import annotations
+
+import argparse
+import copy
+import json
+import multiprocessing as mp
+import os
+import pathlib
+import time
+
+import yaml
+
+from dsp import ROOT
+
+CONFIG = "configs/stage_a.yaml"
+
+
+def load_config(path: str, smoke: bool) -> tuple[dict, dict]:
+    cfg = yaml.safe_load(open(ROOT / path))
+    overrides: dict = {}
+    if smoke:
+        s = cfg["smoke"]
+        overrides = {"instances.master_seed": s["master_seed"], "seeds": s["seed_indices"],
+                     "train.n_iterations": s["n_iterations"],
+                     "train.episodes_per_iteration": s["episodes_per_iteration"]}
+        cfg = copy.deepcopy(cfg)
+        cfg["instances"]["master_seed"] = s["master_seed"]
+        cfg["train"]["n_iterations"] = s["n_iterations"]
+        cfg["train"]["episodes_per_iteration"] = s["episodes_per_iteration"]
+    return cfg, overrides
+
+
+def seed_indices(cfg: dict, smoke: bool) -> list[int]:
+    if smoke:
+        return list(cfg["smoke"]["seed_indices"])
+    return list(range(cfg["seeds"]["first"], cfg["seeds"]["first"] + cfg["seeds"]["n"]))
+
+
+def check_preregistered() -> dict:
+    """The experiment may run only after the pre-registration is committed and unchanged."""
+    from dsp import stack
+    sums = ROOT / "prereg" / "SHA256SUMS"
+    if not sums.exists():
+        raise SystemExit("no pre-registration (prereg/SHA256SUMS): experiment runs are not authorised")
+    rec = {}
+    for line in sums.read_text().splitlines():
+        h, name = line.split()
+        if stack.sha256_file(ROOT / name) != h:
+            raise SystemExit(f"{name} differs from its pre-registered hash")
+        if stack._git("status", "--porcelain", "--", name):
+            raise SystemExit(f"{name} is not committed")
+        rec[name] = h
+    return rec
+
+
+def build_instances(cfg: dict, idxs: list[int], out: pathlib.Path) -> list[dict]:
+    from dsp import stack
+    from dsp.instances import build_instance_graph, make_instance
+    from dsp.reward import calibrate
+    R = cfg["reward"]
+    insts = []
+    for D in cfg["diameters"]:
+        for i in idxs:
+            inst = make_instance(cfg, i, D)
+            inst["calibration"] = calibrate(build_instance_graph(cfg, inst), R["beta"],
+                                            R["calib_paths"], R["calib_rng_seed"])
+            insts.append(inst)
+            print(f"d={D:>2} seed {i:>2}: grid seed {inst['grid_seed']} (attempt {inst['attempt']}), "
+                  f"{inst['n_chords']} chords, diameter {inst['diameter']}, {inst['n_nodes']} nodes, "
+                  f"mean degree {inst['mean_degree']:.2f}, query {inst['start']}->{inst['goal']} "
+                  f"({inst['query_hops']} hops)", flush=True)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    json.dump({"instances": insts, "git_commit": stack.git_commit(), "git_dirty": stack.git_dirty()},
+              open(out, "w"), indent=1)
+    return insts
+
+
+_WORKER: dict = {}
+
+
+def _init_worker(n_threads: int, device: str) -> None:
+    from dsp import stack
+    from dsp.device import require_device
+    _WORKER["threads"] = stack.limit_threads(n_threads)
+    _WORKER["device"] = require_device(device)
+
+
+def _work(task: tuple) -> dict:
+    from dsp import arms, stack
+    cfg, overrides, cfg_sha, inst, arm, out_path, mode, prereg = task
+    if stack.thread_record() != _WORKER["threads"]:
+        raise RuntimeError("worker thread settings changed")
+    dev = _WORKER["device"]
+    t0 = time.time()
+    row = arms.run_arm(arm, inst, cfg, dev)
+    if row["device_used"].split(":")[0] != dev.type:
+        raise RuntimeError(f"model ran on {row['device_used']}, asked for {dev}")
+    unit = {"mode": mode, "row": row, "instance": inst, "config_sha256": cfg_sha,
+            "config_overrides": overrides, "config": cfg, "prereg": prereg,
+            "stack": {**stack.stack_record(dev, seeds=[inst["seed_index"]]), **_WORKER["threads"]},
+            "wall_s": time.time() - t0,
+            "finished_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+    out_path = pathlib.Path(out_path)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = out_path.with_suffix(".tmp")
+    with open(tmp, "w") as fh:
+        json.dump(unit, fh, indent=1)
+    os.replace(tmp, out_path)
+    return {"d": inst["target_diameter"], "seed": inst["seed_index"], "arm": arm,
+            "train_s": row["train_s"]}
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("what", choices=["instances", "units"])
+    ap.add_argument("--config", default=CONFIG)
+    ap.add_argument("--smoke", action="store_true")
+    ap.add_argument("--workers", type=int, default=1)
+    ap.add_argument("--device", default=None, help="overrides the config device (logged)")
+    ap.add_argument("--diameters", default=None, help="comma list, subset of the config's")
+    ap.add_argument("--tag", default=None, help="results subfolder (default: smoke or stage_a)")
+    a = ap.parse_args()
+
+    from dsp import arms, stack
+    cfg, overrides = load_config(a.config, a.smoke)
+    arms.check_config(cfg)
+    if a.device:
+        overrides["device"] = a.device
+        cfg["device"] = a.device
+    tag = a.tag or ("smoke" if a.smoke else "stage_a")
+    root = ROOT / "results" / tag
+    idxs = seed_indices(cfg, a.smoke)
+    mode = "smoke" if a.smoke else "experiment"
+    prereg = None
+    if not a.smoke:
+        if stack.git_dirty():
+            raise SystemExit("refusing to run the experiment from a dirty tree; commit first")
+        prereg = check_preregistered()
+
+    inst_path = root / "instances.json"
+    if a.what == "instances":
+        build_instances(cfg, idxs, inst_path)
+        return
+    if not inst_path.exists():
+        raise SystemExit(f"{inst_path} missing: run `python -m dsp.run instances` first")
+    insts = json.load(open(inst_path))["instances"]
+    diam = [int(x) for x in a.diameters.split(",")] if a.diameters else cfg["diameters"]
+    cfg_sha = stack.sha256_file(ROOT / a.config)
+    n_threads = int(cfg["runtime"]["threads_per_run"])
+    for k in stack.THREAD_ENV:
+        os.environ[k] = str(n_threads)
+
+    tasks = []
+    for D in sorted(diam, reverse=True):           # longest horizons first
+        for inst in insts:
+            if inst["target_diameter"] != D or inst["seed_index"] not in idxs:
+                continue
+            for arm in cfg["arms"]:
+                p = root / "units" / f"d{D}" / f"s{inst['seed_index']}_{arm}.json"
+                if not p.exists():
+                    tasks.append((cfg, overrides, cfg_sha, inst, arm, str(p), mode, prereg))
+    print(f"{len(tasks)} units | {a.workers} workers | device {cfg['device']} | "
+          f"{n_threads} thread(s) per run | commit {(stack.git_commit() or 'none')[:7]}"
+          f"{' DIRTY' if stack.git_dirty() else ''} | {mode}", flush=True)
+    t0 = time.time()
+    done = 0
+    ctx = mp.get_context("spawn")
+    with ctx.Pool(a.workers, initializer=_init_worker, initargs=(n_threads, cfg["device"]),
+                  maxtasksperchild=4) as pool:
+        for r in pool.imap_unordered(_work, tasks):
+            done += 1
+            print(f"[{time.time() - t0:7.0f}s] {done}/{len(tasks)} d{r['d']} s{r['seed']} "
+                  f"{r['arm']:<17} train {r['train_s']:.0f}s", flush=True)
+    print(f"finished {done} units in {time.time() - t0:.0f}s", flush=True)
+
+
+if __name__ == "__main__":
+    main()
