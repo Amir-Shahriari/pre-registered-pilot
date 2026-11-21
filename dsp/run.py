@@ -7,7 +7,7 @@
       trains and evaluates every unit; one JSON file per unit, written atomically, with the
       full stack record; existing unit files are skipped, so a killed run resumes.
 
---smoke: the M1 pipeline check (dev instances from a different master seed, tiny budget,
+Instances need no pre-registration (no training). --smoke: the M1 pipeline check (dev instances from a different master seed, tiny budget,
 results/smoke/, never analysed). Without --smoke the experiment needs a clean tree and the
 committed pre-registration (prereg/pilot.yaml, prereg/pilot.md, prereg/SHA256SUMS) whose
 hashes match the files on disk.
@@ -146,15 +146,17 @@ def main() -> None:
     idxs = seed_indices(cfg, a.smoke)
     mode = "smoke" if a.smoke else "experiment"
     prereg = None
-    if not a.smoke:
-        if stack.git_dirty():
-            raise SystemExit("refusing to run the experiment from a dirty tree; commit first")
-        prereg = check_preregistered()
+    if not a.smoke and stack.git_dirty():
+        raise SystemExit("refusing to run the experiment from a dirty tree; commit first")
 
     inst_path = root / "instances.json"
-    if a.what == "instances":
+    if a.what == "instances":                      # topology only: allowed before pre-registration
+        if inst_path.exists():
+            raise SystemExit(f"{inst_path} exists; instances are built once")
         build_instances(cfg, idxs, inst_path)
         return
+    if not a.smoke:
+        prereg = check_preregistered()
     if not inst_path.exists():
         raise SystemExit(f"{inst_path} missing: run `python -m dsp.run instances` first")
     insts = json.load(open(inst_path))["instances"]
