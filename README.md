@@ -13,7 +13,7 @@ only.
 |---|---|
 | M0 audit, repo set-up, GPU verification | done (`reports/m0_audit.md`) |
 | M1 F1 generator, six arms, tests, smoke runs | done (`reports/m1_report.md`) |
-| M2 pre-registration (hash recorded), runtime benchmark | not started |
+| M2 pre-registration (hash recorded), runtime benchmark | done (`reports/m2_report.md`); registered at `a3e7c50` |
 | M3 stage A run and pre-registered analysis | not started |
 
 ## Layout
@@ -23,11 +23,16 @@ only.
 - `dsp/`: this pilot's code. `dsp/device.py` refuses `"auto"` and refuses CUDA that is not
   really there. `dsp/stack.py` writes the stack record into every result file.
   - `graphs.py`, `instances.py`: F1 graphs and exact-diameter instances.
-  - `demos.py`, `arms.py`: the six arms.
+  - `demos.py`, `arms.py`: the arms (six primary + A3-native), evaluation after every iteration.
+  - `analysis.py`: the pre-registered analysis (H1-H4, power functions).
   - `fastdqn.py`: the batched update, tested equal to the thesis agent.
   - `evaluate.py`, `reward.py`: thesis evaluation and reward calibration.
   - `run.py`: the resumable driver.
-- `configs/stage_a.yaml`: the stage A design (budget and device fixed at M2).
+- `configs/stage_a.yaml`: the stage A design (60 iterations, CPU, 31 workers), plus the dev,
+  smoke and bench profiles (dev instances only).
+- `prereg/`: the pre-registration (`pilot.md`, `pilot.yaml`, `SHA256SUMS` over 68 files).
+- `scripts/dev_curves.py`, `scripts/power_table.py`, `scripts/benchmark_summary.py`,
+  `scripts/runtime_estimate.py`: M2 budget rule, power, device benchmark, runtime estimate.
 - `scripts/verify_gpu.py`: writes `results/m0/gpu_check.json`.
 - `scripts/check_smoke.py`: checks smoke unit files against the pipeline invariants.
 
@@ -42,5 +47,5 @@ uv pip install --python .venv/Scripts/python.exe --index-strategy unsafe-best-ma
 .venv/Scripts/python.exe -m dsp.run units --smoke --workers 8 --device cpu
 ```
 
-Experiment units (`python -m dsp.run units` without `--smoke`) refuse a dirty tree, and they
-refuse to run until the pre-registration is committed (`prereg/SHA256SUMS`, M2).
+Experiment units (`python -m dsp.run units --workers 31`, no profile) refuse a dirty tree, any
+command-line override, and any file whose hash differs from `prereg/SHA256SUMS`.
