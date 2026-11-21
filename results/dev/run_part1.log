@@ -1,0 +1,87 @@
+208 units | 24 workers | device cpu | 1 thread(s) per run | commit c6673b7 | dev
+[    733s] 1/208 d48 s0 A0_cold           train 701s
+[    759s] 2/208 d48 s1 A0_cold           train 726s
+[    773s] 3/208 d48 s2 A0_cold           train 741s
+[    777s] 4/208 d48 s3 A0_cold           train 743s
+[    780s] 5/208 d48 s0 A2_pretrain_once  train 749s
+[    783s] 6/208 d48 s2 A2_pretrain_once  train 750s
+[    793s] 7/208 d48 s1 A2_pretrain_once  train 760s
+[    798s] 8/208 d48 s3 A2_pretrain_once  train 766s
+[    811s] 9/208 d48 s0 A3_native         train 776s
+[    841s] 10/208 d48 s0 A1_her            train 801s
+[    854s] 11/208 d48 s0 A3_goal_adjacent  train 817s
+[    855s] 12/208 d48 s1 A1_her            train 814s
+[    855s] 13/208 d48 s3 A1_her            train 814s
+[    867s] 14/208 d48 s1 A3_goal_adjacent  train 830s
+[    868s] 15/208 d48 s0 A5_matched_count  train 830s
+[    868s] 16/208 d48 s1 A3_native         train 831s
+[    869s] 17/208 d48 s2 A1_her            train 826s
+[    871s] 18/208 d48 s2 A3_goal_adjacent  train 834s
+[    875s] 19/208 d48 s2 A3_native         train 838s
+[    880s] 20/208 d48 s0 A4_full_route     train 842s
+[    884s] 21/208 d48 s1 A5_matched_count  train 846s
+[    887s] 22/208 d48 s1 A4_full_route     train 850s
+[    894s] 23/208 d48 s2 A5_matched_count  train 856s
+[    908s] 24/208 d48 s2 A4_full_route     train 869s
+[   1433s] 25/208 d48 s4 A0_cold           train 634s
+[   1470s] 26/208 d48 s4 A2_pretrain_once  train 659s
+[   1513s] 27/208 d48 s3 A3_goal_adjacent  train 757s
+[   1517s] 28/208 d48 s5 A0_cold           train 643s
+[   1523s] 29/208 d48 s6 A0_cold           train 629s
+[   1532s] 30/208 d48 s4 A1_her            train 721s
+[   1540s] 31/208 d48 s4 A3_goal_adjacent  train 718s
+[   1544s] 32/208 d48 s3 A5_matched_count  train 747s
+[   1544s] 33/208 d48 s3 A3_native         train 745s
+[   1544s] 34/208 d48 s5 A2_pretrain_once  train 658s
+[   1545s] 35/208 d48 s3 A4_full_route     train 762s
+[   1550s] 36/208 d48 s6 A2_pretrain_once  train 646s
+[   1571s] 37/208 d48 s4 A3_native         train 696s
+[   1578s] 38/208 d48 s4 A4_full_route     train 743s
+[   1584s] 39/208 d48 s5 A1_her            train 703s
+[   1595s] 40/208 d48 s4 A5_matched_count  train 730s
+[   1600s] 41/208 d48 s5 A3_goal_adjacent  train 710s
+[   1601s] 42/208 d48 s6 A1_her            train 696s
+[   1602s] 43/208 d48 s6 A3_goal_adjacent  train 692s
+[   1609s] 44/208 d48 s5 A3_native         train 716s
+[   1614s] 45/208 d48 s5 A4_full_route     train 723s
+[   1614s] 46/208 d48 s5 A5_matched_count  train 722s
+[   1634s] 47/208 d48 s6 A4_full_route     train 717s
+[   1637s] 48/208 d48 s6 A5_matched_count  train 707s
+[   1998s] 49/208 d48 s7 A0_cold           train 512s
+[   2023s] 50/208 d48 s6 A3_native         train 572s
+[   2056s] 51/208 d32 s0 A0_cold           train 497s
+[   2071s] 52/208 d48 s7 A2_pretrain_once  train 538s
+[   2073s] 53/208 d32 s0 A2_pretrain_once  train 513s
+[   2110s] 54/208 d48 s7 A1_her            train 576s
+[   2125s] 55/208 d32 s1 A0_cold           train 513s
+[   2134s] 56/208 d48 s7 A3_goal_adjacent  train 592s
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "C:\Users\amirh\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\multiprocessing\pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amirh\Desktop\demo-signal-pilot\dsp\run.py", line 122, in _work
+    row = arms.run_arm(arm, inst, cfg, dev)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amirh\Desktop\demo-signal-pilot\dsp\arms.py", line 214, in run_arm
+    extra.update(pa.pretrain_dqfd(agent, g, buf, T["n_pretrain"], seed))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amirh\Desktop\demo-signal-pilot\vendor\thesis_scripts\run_persistence_ablation.py", line 192, in pretrain_dqfd
+    losses.append(agent.learn_from_batch(batch, data, goal_node=batch[0].goal_node))
+                                                                ~~~~~^^^
+IndexError: list index out of range
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\amirh\Desktop\demo-signal-pilot\dsp\run.py", line 220, in <module>
+    main()
+  File "C:\Users\amirh\Desktop\demo-signal-pilot\dsp\run.py", line 212, in main
+    for r in pool.imap_unordered(_work, tasks):
+  File "C:\Users\amirh\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\multiprocessing\pool.py", line 873, in next
+    raise value
+IndexError: list index out of range
