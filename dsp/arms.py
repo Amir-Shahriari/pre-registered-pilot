@@ -117,12 +117,22 @@ def run_arm(arm: str, inst: dict, cfg: dict, device: torch.device) -> dict:
     budgets = list(E["budgets"])
     trained_final = evaluate_queries(agent, g, queries, budgets)[0]
     final_digest = graph_state_digest(g)
-    # Primary: held-out starts to the same goal on one fresh perturbation after training.
-    g.update_graph(iteration=T["n_iterations"] + 1)
+    # Primary: held-out starts to the same goal on a fresh perturbation after training: the
+    # first one in which the goal is active and enough band nodes can reach it. The graph's
+    # own stream draws it, so it is the same state for every arm.
+    g_base = build_instance_graph(cfg, inst)
+    for redraw in range(int(E["max_eval_redraws"]) + 1):
+        g.update_graph(iteration=T["n_iterations"] + 1 + redraw)
+        rng = np.random.default_rng([inst["master_seed"], seed, inst["target_diameter"], 2])
+        try:
+            starts = heldout_starts(g_base, g, dst, {src}, int(E["n_heldout_starts"]),
+                                    tuple(E["heldout_band"]), rng)
+            break
+        except ValueError:
+            continue
+    else:
+        raise RuntimeError(f"no usable evaluation state in {E['max_eval_redraws'] + 1} draws")
     eval_digest = graph_state_digest(g)
-    rng = np.random.default_rng([inst["master_seed"], seed, inst["target_diameter"], 2])
-    starts = heldout_starts(build_instance_graph(cfg, inst), g, dst, {src},
-                            int(E["n_heldout_starts"]), tuple(E["heldout_band"]), rng)
     rows = evaluate_queries(agent, g, [(s, dst) for s in starts] + [(src, dst)], budgets)
     heldout, trained_eval = rows[:-1], rows[-1]
     pb = int(E["primary_budget"])
@@ -143,6 +153,7 @@ def run_arm(arm: str, inst: dict, cfg: dict, device: torch.device) -> dict:
                  "final_expert_pool": len(buf.expert_pool)},
         "grad_steps_total": agent._step_count, "train_s": train_s,
         "final_state_digest": final_digest, "eval_state_digest": eval_digest,
+        "eval_state_redraws": redraw,
         "heldout": heldout, "trained_final": trained_final, "trained_eval": trained_eval,
         "device_used": str(next(agent._encoder_raw.parameters()).device),
     }

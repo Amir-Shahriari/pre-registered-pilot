@@ -54,6 +54,8 @@ eval:
   primary_budget: 300
   n_heldout_starts: 40         # new starts, same goal, per seed
   heldout_band: [0.5, 1.0]     # base-graph hop distance to the goal, as a fraction of its eccentricity
+  max_eval_redraws: 20         # evaluation state: first post-training perturbation with the goal
+                               # active and >= n_heldout_starts reachable band nodes
 
 device: cpu                    # TO BE FIXED AT M2 by benchmark; logged in every result file
 runtime:

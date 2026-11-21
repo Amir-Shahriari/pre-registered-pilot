@@ -158,6 +158,7 @@ def test_all_arms_end_to_end_tiny_budget():
     assert len(starts) == 1                        # same held-out starts
     for a, r in rows.items():
         assert r["heldout_n"] == 10 and r["device_used"] == "cpu"
+        assert all(h["solvable"] for h in r["heldout"]) and r["eval_state_redraws"] >= 0
         assert len(r["train_reach_episodes"]) == 6
         d = r["demo"]
         if a in ("A0_cold", "A1_her"):
