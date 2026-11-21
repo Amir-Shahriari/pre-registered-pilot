@@ -1,0 +1,136 @@
+{
+ "instances": [
+  {
+   "seed_index": 0,
+   "target_diameter": 6,
+   "grid_seed": 997770607,
+   "attempt": 0,
+   "grid_seeds_tried": [
+    {
+     "grid_seed": 997770607,
+     "n_chords": 804,
+     "diameter": 6
+    }
+   ],
+   "n_chords": 804,
+   "diameter": 6,
+   "n_nodes": 625,
+   "n_edges": 1998,
+   "mean_degree": 6.3936,
+   "start": "Node_623",
+   "goal": "Node_71",
+   "query_hops": 6,
+   "master_seed": 99991122,
+   "calibration": {
+    "cost_scale": 7.225339605917096,
+    "E_Cstar_norm": 5.760000000000002,
+    "goal_bonus": 28.800000000000008,
+    "beta": 5.0,
+    "n_paths": 25,
+    "rng_seed": 7
+   }
+  },
+  {
+   "seed_index": 0,
+   "target_diameter": 16,
+   "grid_seed": 997770607,
+   "attempt": 0,
+   "grid_seeds_tried": [
+    {
+     "grid_seed": 997770607,
+     "n_chords": 53,
+     "diameter": 16
+    }
+   ],
+   "n_chords": 53,
+   "diameter": 16,
+   "n_nodes": 625,
+   "n_edges": 1253,
+   "mean_degree": 4.0096,
+   "start": "Node_616",
+   "goal": "Node_185",
+   "query_hops": 16,
+   "master_seed": 99991122,
+   "calibration": {
+    "cost_scale": 10.79304795934347,
+    "E_Cstar_norm": 9.4,
+    "goal_bonus": 47.0,
+    "beta": 5.0,
+    "n_paths": 25,
+    "rng_seed": 7
+   }
+  },
+  {
+   "seed_index": 0,
+   "target_diameter": 32,
+   "grid_seed": 716914468,
+   "attempt": 2,
+   "grid_seeds_tried": [
+    {
+     "grid_seed": 997770607,
+     "n_chords": 4,
+     "diameter": 33
+    },
+    {
+     "grid_seed": 595260195,
+     "n_chords": 4,
+     "diameter": 30
+    },
+    {
+     "grid_seed": 716914468,
+     "n_chords": 8,
+     "diameter": 32
+    }
+   ],
+   "n_chords": 8,
+   "diameter": 32,
+   "n_nodes": 625,
+   "n_edges": 1208,
+   "mean_degree": 3.8656,
+   "start": "Node_601",
+   "goal": "Node_299",
+   "query_hops": 32,
+   "master_seed": 99991122,
+   "calibration": {
+    "cost_scale": 9.422101993584262,
+    "E_Cstar_norm": 16.919999999999998,
+    "goal_bonus": 84.6,
+    "beta": 5.0,
+    "n_paths": 25,
+    "rng_seed": 7
+   }
+  },
+  {
+   "seed_index": 0,
+   "target_diameter": 48,
+   "grid_seed": 997770607,
+   "attempt": 0,
+   "grid_seeds_tried": [
+    {
+     "grid_seed": 997770607,
+     "n_chords": 0,
+     "diameter": 48
+    }
+   ],
+   "n_chords": 0,
+   "diameter": 48,
+   "n_nodes": 625,
+   "n_edges": 1200,
+   "mean_degree": 3.84,
+   "start": "Node_625",
+   "goal": "Node_1",
+   "query_hops": 48,
+   "master_seed": 99991122,
+   "calibration": {
+    "cost_scale": 9.846611321144813,
+    "E_Cstar_norm": 20.64,
+    "goal_bonus": 103.2,
+    "beta": 5.0,
+    "n_paths": 25,
+    "rng_seed": 7
+   }
+  }
+ ],
+ "git_commit": "3d1181c5dc25653852558642611425c253b3264f",
+ "git_dirty": false
+}
