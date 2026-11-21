@@ -67,13 +67,25 @@ def test_power_formulas_match_simulation(delta, sd):
     assert A.power_paired_t(A.mde_paired_t(sd), sd) == pytest.approx(0.80, abs=1e-6)
 
 
-def _row(arm, D, seed, reach, costs=None):
+W = A.PRIMARY_WINDOW
+
+
+def _row(arm, D, seed, reach, costs=None, n_iter=W, early=None):
+    """A prepared row: the same reach vector at each of the final W evaluations (shared states and
+    starts across arms); `early` is the reach rate before the window (when n_iter > W)."""
     n = len(reach)
     costs = costs or [1.2] * n
-    hel = [{"start": f"S{i}", "reach_300": bool(r), "cost_ratio_300": (c if r else None)}
-           for i, (r, c) in enumerate(zip(reach, costs))]
-    return {"arm": arm, "target_diameter": D, "seed": seed, "heldout": hel,
-            "heldout_reach_rate": float(np.mean(reach)), "trained_query_reach_final_state": True}
+    curve = []
+    for k in range(1, n_iter + 1):
+        in_window = k > n_iter - W
+        rv = reach if in_window else [0] * n
+        curve.append({"iterations": k, "heldout_reach_rate": float(np.mean(rv)) if in_window else (early or 0.0),
+                      "heldout_starts": [f"S{i}" for i in range(n)], "eval_state_digest": f"st{D}_{seed}_{k}",
+                      "reach_300": "".join(str(int(r)) for r in rv),
+                      "cost": [c if r else None for r, c in zip(rv, costs)], "dijkstra_cost": [1.0] * n})
+    row = {"arm": arm, "target_diameter": D, "seed": seed, "curve": curve,
+           "heldout_reach_rate": float(np.mean(reach)), "trained_query_reach_final_state": True}
+    return A.prepare(row, n_iter)
 
 
 def _table(effect_a4=0.0, seeds=30, D_list=(16, 32, 48), cost_a4=1.1):
@@ -110,10 +122,32 @@ def test_hypotheses_on_synthetic_tables():
 def test_h2_needs_enough_jointly_reached_queries():
     rows = []
     for s in range(30):
-        rows.append(_row("A3_goal_adjacent", 16, s, [1, 1, 1, 0] + [0] * 36))
-        rows.append(_row("A4_full_route", 16, s, [1, 1, 1, 1] + [0] * 36))
+        rows.append(_row("A3_goal_adjacent", 16, s, [1, 1, 0, 0] + [0] * 36))
+        rows.append(_row("A4_full_route", 16, s, [0, 0, 1, 1] + [0] * 36))
     r = A.h2(A.table(rows), (16,))
-    assert r[16]["tested"] is False and set(r[16]["n_joint_by_seed"].values()) == {3}
+    assert r[16]["tested"] is False and set(r[16]["n_joint_by_seed"].values()) == {0}
+
+
+def test_primary_metric_is_the_window_mean():
+    r = _row("A3_goal_adjacent", 16, 0, [1] * 40, n_iter=25, early=0.0)
+    assert r["primary_reach"] == 1.0 and [c["iterations"] for c in r["window"]] == list(range(16, 26))
+    r = _row("A3_goal_adjacent", 16, 0, [1] * 20 + [0] * 20, n_iter=W)
+    assert r["primary_reach"] == 0.5
+    broken = dict(r)
+    broken["curve"] = [c for c in r["curve"] if c["iterations"] != W - 3]
+    with pytest.raises(ValueError, match="missing evaluations"):
+        A.prepare(broken, W)
+
+
+def test_h2_pools_the_window_and_refuses_mismatched_states():
+    a3 = _row("A3_goal_adjacent", 16, 0, [1] * 3 + [0] * 37, costs=[1.3] * 40)
+    a4 = _row("A4_full_route", 16, 0, [1] * 3 + [0] * 37, costs=[1.1] * 40)
+    v, n = A.joint_log_cost_ratio(a4, a3)
+    assert n == 3 * W and v == pytest.approx(math.log(1.1 / 1.3))
+    bad = dict(a4)
+    bad["window"] = [dict(c, eval_state_digest="other") for c in a4["window"]]
+    with pytest.raises(ValueError, match="different states"):
+        A.joint_log_cost_ratio(bad, a3)
 
 
 def test_pairing_errors():

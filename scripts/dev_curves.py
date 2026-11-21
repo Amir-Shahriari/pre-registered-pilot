@@ -115,6 +115,27 @@ def paired_sds(rows: list[dict], k: int) -> dict:
     return out
 
 
+def paired_sds_window(rows: list[dict], B: int) -> dict:
+    """The same SDs for the registered primary metric (dsp.analysis: held-out reach averaged over
+    the evaluations after the final PRIMARY_WINDOW iterations of a B-iteration run) and the H2
+    statistic pooled over that window, computed with the analysis code itself."""
+    tab = A.table([A.prepare(r, B) for r in rows])
+    out = {}
+    for D in sorted({d for d, _ in tab}):
+        for a, b in CONTRASTS:
+            if (D, a) not in tab or (D, b) not in tab:
+                continue
+            _, va, vb = A.paired_values(tab, D, a, b)
+            d = va - vb
+            out[f"{a}-{b}@{D}"] = {"n": len(d), "mean": float(d.mean()), "sd": float(d.std(ddof=1))}
+        lr = [A.joint_log_cost_ratio(tab[(D, "A4_full_route")][s], tab[(D, "A3_goal_adjacent")][s])
+              for s in sorted(tab[(D, "A3_goal_adjacent")])]
+        lr = [v for v, _ in lr if v is not None]
+        out[f"logcost_A4/A3@{D}"] = {"n": len(lr), "mean": float(np.mean(lr)) if lr else None,
+                                     "sd": float(np.std(lr, ddof=1)) if len(lr) > 1 else None}
+    return out
+
+
 def timings(rows: list[dict], k: int) -> dict:
     """Seconds per unit for a k-iteration run, by (D, arm): the cumulative training time at
     iteration k (pre-seed and pretraining included), median and max over seeds."""
@@ -163,7 +184,8 @@ def main() -> None:
     rule = budget_rule(m, K)
     B = rule["B_star"]
     summary = {"meta": meta, "seeds_per_cell": {f"{a}@{D}": v for (a, D), v in n.items()},
-               "rule": rule, "paired_sd_at_B": paired_sds(rows, B), "timings_at_B": timings(rows, B),
+               "rule": rule, "paired_sd_at_B": paired_sds(rows, B),
+               "paired_sd_window_at_B": paired_sds_window(rows, B), "timings_at_B": timings(rows, B),
                "timings_at_K": timings(rows, K),
                "curves": {f"{a}@{D}": v.tolist() for (a, D), v in m.items()},
                "eval_redraws_max": max(c["eval_state_redraws"] for r in rows for c in r["curve"])}

@@ -33,16 +33,24 @@ def grid() -> list[dict]:
     return rows
 
 
-def from_dev(summary: dict) -> dict:
-    sds = summary["paired_sd_at_B"]
+def sd_upper80(sd: float, n: int) -> float:
+    """One-sided 80% upper confidence bound of an SD estimated from n values (chi-square)."""
+    from scipy import stats
+    return sd * math.sqrt((n - 1) / stats.chi2.ppf(0.20, n - 1))
+
+
+def from_dev(summary: dict, key: str = "paired_sd_window_at_B") -> dict:
+    sds = summary[key]
     out = {}
     for D in (16, 32, 48):
         r = {}
         s = sds.get(f"A3_goal_adjacent-A4_full_route@{D}")
         if s and s["sd"] is not None:
             r["H1_sd"] = s["sd"]
+            r["H1_sd_upper80"] = sd_upper80(s["sd"], s["n"])
             r["H1_power_d0"] = A.power_tost(0.0, s["sd"], N, alpha=0.05 / 3)
             r["H1_power_d05"] = A.power_tost(0.05, s["sd"], N, alpha=0.05 / 3)
+            r["H1_power_d0_upper"] = A.power_tost(0.0, r["H1_sd_upper80"], N, alpha=0.05 / 3)
         s = sds.get(f"A3_goal_adjacent-A5_matched_count@{D}")
         if s and s["sd"] is not None:
             r["H3_sd"], r["H3_mde"] = s["sd"], A.mde_paired_t(s["sd"], N, 0.05 / 3)
@@ -63,13 +71,19 @@ def main() -> None:
     g = grid()
     summ = json.load(open(ROOT / "results" / "dev" / "dev_summary.json"))
     dev = from_dev(summ)
-    (ROOT / "results" / "dev" / "power.json").write_bytes(json.dumps({"n": N, "grid": g, "dev": dev}, indent=1).encode())
+    single = from_dev(summ, "paired_sd_at_B")
+    (ROOT / "results" / "dev" / "power.json").write_bytes(json.dumps(
+        {"n": N, "grid": g, "dev_primary_window": dev, "dev_single_final_eval": single}, indent=1).encode())
     print("| SD of paired difference | TOST power, true diff 0 (alpha/3) | TOST power, true diff 0.05 (alpha/3) "
           "| TOST power, true diff 0 (alpha) | 80%-power detectable difference, alpha/3 (H3) | same, alpha/12 (H4) |")
     print("|---|---|---|---|---|---|")
     for r in g:
         print(f"| {r['sd']:.2f} | {r['tost_d0_a3']:.2f} | {r['tost_d05_a3']:.2f} | {r['tost_d0_a']:.2f} "
               f"| {r['mde_a3']:.3f} | {r['mde_a12']:.3f} |")
+    print()
+    print("Primary metric (window mean). H1 power at the SD's 80% upper bound:",
+          {D: round(r.get("H1_power_d0_upper", float("nan")), 2) for D, r in dev.items()})
+    print("Single final evaluation, H1 power (diff 0):", {D: round(r.get("H1_power_d0", float("nan")), 2) for D, r in single.items()})
     print()
     print("| D | dev SD A3-A4 | H1 power (diff 0 / 0.05) | dev SD A3-A5 | H3 detectable diff | max dev SD H4 | H4 detectable diff | dev SD log cost ratio (n seeds) | H2 detectable ratio |")
     print("|---|---|---|---|---|---|---|---|---|")

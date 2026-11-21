@@ -1,0 +1,2 @@
+timestamp, utilization.gpu [%], memory.used [MiB], memory.total [MiB]
+2026/11/22 09:27:26.186, 5 %, 1803 MiB, 16303 MiB

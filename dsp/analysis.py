@@ -4,13 +4,21 @@ pre-registration: prereg/SHA256SUMS records this file's hash.
 Unit of analysis: the seed. Seed index i at diameter D is one instance and one training seed,
 shared by every arm, so every contrast is paired over the 30 seeds.
 
+Primary metric: the held-out reach rate per seed, averaged over the evaluations after each of
+the final PRIMARY_WINDOW = 10 training iterations (40 held-out starts per evaluation, reach
+within 300 steps). The dev runs showed that the greedy policy of one seed flips between
+reaching from nearly every start and from almost none between consecutive iterations
+(within-seed SD about 0.4), so a single end-of-training evaluation is dominated by that
+oscillation. The single final evaluation is reported as a secondary metric.
+
 Primary diameters 16, 32, 48 (mean degree 3.8-4.1). d = 6 (mean degree 6.1-7.0, more
 shortcuts) is reported descriptively, never tested.
 
   H1 reach      A3 - A4 held-out reach rate: TOST equivalence, margin +-0.10, paired t, Holm
                 over the 3 diameters; the difference with its 95% CI is reported alongside.
-  H2 route cost log(median cost ratio of A4 / of A3) on held-out queries both arms reached,
-                per seed; two-sided paired t, Holm over the testable diameters.
+  H2 route cost log(median cost ratio of A4 / of A3) on held-out queries both arms reached
+                (pooled over the window's evaluations), per seed; two-sided paired t, Holm
+                over the testable diameters.
   H3 goal end   A3 - A5 held-out reach rate: two-sided paired t, Holm over 3 diameters.
   H4 persistent {A3, A4} - {A0, A2} held-out reach rate: two-sided paired t, Holm over
                 the 12 tests (4 contrasts x 3 diameters).
@@ -28,10 +36,11 @@ import numpy as np
 from scipy import stats
 
 PRIMARY_D = (16, 32, 48)
+PRIMARY_WINDOW = 10        # iterations: the primary metric averages the evaluations after these
 DESCRIPTIVE_D = (6,)
 ALPHA = 0.05
 MARGIN = 0.10
-H2_MIN_JOINT = 5           # jointly reached held-out queries a seed needs to enter H2
+H2_MIN_JOINT = 5           # jointly reached (evaluation, start) pairs a seed needs to enter H2
 H2_MIN_SEEDS = 10          # seeds a diameter needs for H2 to be tested there
 N_FLIPS = 100_000
 FLIP_SEED = 20261122
@@ -113,11 +122,29 @@ def holm(pvals: dict) -> dict:
 
 
 # ---------------------------------------------------------------- unit files to per-seed tables
+def window(row: dict, n_iterations: int, w: int = PRIMARY_WINDOW) -> list[dict]:
+    """The checkpoint records after iterations n - w + 1 .. n (the last is the final evaluation)."""
+    cps = [c for c in row["curve"] if n_iterations - w < c["iterations"] <= n_iterations]
+    if [c["iterations"] for c in cps] != list(range(n_iterations - w + 1, n_iterations + 1)):
+        raise ValueError(f"{row['arm']} d={row['target_diameter']} seed {row['seed']}: "
+                         f"missing evaluations in the final {w} iterations")
+    return cps
+
+
+def prepare(row: dict, n_iterations: int, w: int = PRIMARY_WINDOW) -> dict:
+    """Adds the primary metric (window-mean held-out reach) and the window records to a row."""
+    cps = window(row, n_iterations, w)
+    return {**row, "primary_reach": float(np.mean([c["heldout_reach_rate"] for c in cps])), "window": cps}
+
+
 def load_rows(folder: str | pathlib.Path) -> list[dict]:
     rows = []
     for p in sorted(pathlib.Path(folder).glob("units/d*/s*_*.json")):
         u = json.load(open(p))
-        rows.append(u["row"])
+        ev = u["config"]["eval"]
+        if ev.get("primary_window") != PRIMARY_WINDOW or ev["checkpoint_every"] != 1:
+            raise ValueError(f"{p}: config does not evaluate every iteration of the primary window")
+        rows.append(prepare(u["row"], int(u["config"]["train"]["n_iterations"])))
     return rows
 
 
@@ -132,7 +159,7 @@ def table(rows: list[dict]) -> dict:
     return dict(t)
 
 
-def paired_values(tab: dict, D: int, a: str, b: str, metric: str = "heldout_reach_rate"):
+def paired_values(tab: dict, D: int, a: str, b: str, metric: str = "primary_reach"):
     sa, sb = tab[(D, a)], tab[(D, b)]
     if set(sa) != set(sb):
         raise ValueError(f"d={D}: {a} and {b} cover different seeds")
@@ -141,31 +168,35 @@ def paired_values(tab: dict, D: int, a: str, b: str, metric: str = "heldout_reac
 
 
 def joint_log_cost_ratio(ra: dict, rb: dict, budget: int = 300) -> tuple[float | None, int]:
-    """log(median cost ratio of a / median cost ratio of b) over the held-out queries both
-    reached within the budget (same starts, same evaluation state); None if too few."""
-    if [h["start"] for h in ra["heldout"]] != [h["start"] for h in rb["heldout"]]:
-        raise ValueError("arms were evaluated on different held-out starts")
-    ka, kb = f"cost_ratio_{budget}", f"cost_ratio_{budget}"
-    joint = [(x[ka], y[kb]) for x, y in zip(ra["heldout"], rb["heldout"])
-             if x[f"reach_{budget}"] and y[f"reach_{budget}"]]
+    """log(median cost ratio of a / median cost ratio of b) over the (evaluation, start) pairs of
+    the primary window that both arms reached within the budget. Both arms were evaluated on the
+    same states from the same starts; None if fewer than H2_MIN_JOINT pairs."""
+    joint = []
+    for ca, cb in zip(ra["window"], rb["window"]):
+        if (ca["iterations"] != cb["iterations"] or ca["heldout_starts"] != cb["heldout_starts"]
+                or ca["eval_state_digest"] != cb["eval_state_digest"]):
+            raise ValueError("arms were evaluated on different states or held-out starts")
+        for i, (x, y) in enumerate(zip(ca[f"reach_{budget}"], cb[f"reach_{budget}"])):
+            if x == y == "1":
+                joint.append((ca["cost"][i] / ca["dijkstra_cost"][i], cb["cost"][i] / cb["dijkstra_cost"][i]))
     if len(joint) < H2_MIN_JOINT:
         return None, len(joint)
     return math.log(float(np.median([j[0] for j in joint])) / float(np.median([j[1] for j in joint]))), len(joint)
 
 
 # ---------------------------------------------------------------- the hypotheses
-def _contrast(tab, D, a, b) -> dict:
-    seeds, va, vb = paired_values(tab, D, a, b)
+def _contrast(tab, D, a, b, metric: str = "primary_reach") -> dict:
+    seeds, va, vb = paired_values(tab, D, a, b, metric)
     d = va - vb
     return {"D": D, "a": a, "b": b, "seeds": seeds, "mean_a": float(va.mean()), "mean_b": float(vb.mean()),
             "diff": d.tolist(), **{f"t_{k}": v for k, v in paired_t(d).items()},
             "signflip_p": signflip_p(d)}
 
 
-def h1(tab, diameters=PRIMARY_D) -> dict:
+def h1(tab, diameters=PRIMARY_D, metric: str = "primary_reach") -> dict:
     res = {}
     for D in diameters:
-        seeds, a3, a4 = paired_values(tab, D, "A3_goal_adjacent", "A4_full_route")
+        seeds, a3, a4 = paired_values(tab, D, "A3_goal_adjacent", "A4_full_route", metric)
         d = a3 - a4
         res[D] = {"seeds": seeds, "mean_A3": float(a3.mean()), "mean_A4": float(a4.mean()),
                   "tost": tost_paired(d), "difference": paired_t(d),
@@ -206,13 +237,13 @@ def h2(tab, diameters=PRIMARY_D, budget: int = 300) -> dict:
     return res
 
 
-def h3(tab, diameters=PRIMARY_D) -> dict:
-    res = {D: _contrast(tab, D, "A3_goal_adjacent", "A5_matched_count") for D in diameters}
+def h3(tab, diameters=PRIMARY_D, metric: str = "primary_reach") -> dict:
+    res = {D: _contrast(tab, D, "A3_goal_adjacent", "A5_matched_count", metric) for D in diameters}
     return _holm_into(res)
 
 
-def h4(tab, diameters=PRIMARY_D) -> dict:
-    res = {f"{a}-{b}@{D}": _contrast(tab, D, a, b) for D in diameters for a, b in H4_CONTRASTS}
+def h4(tab, diameters=PRIMARY_D, metric: str = "primary_reach") -> dict:
+    res = {f"{a}-{b}@{D}": _contrast(tab, D, a, b, metric) for D in diameters for a, b in H4_CONTRASTS}
     return _holm_into(res)
 
 
@@ -238,10 +269,12 @@ def wilson(k: int, n: int, z: float = 1.959964) -> list[float]:
 def arm_means(tab) -> dict:
     out = {}
     for (D, arm), by_seed in sorted(tab.items()):
-        v = np.array([r["heldout_reach_rate"] for r in by_seed.values()])
+        v = np.array([r["primary_reach"] for r in by_seed.values()])
+        f = np.array([r["heldout_reach_rate"] for r in by_seed.values()])
         tq = [bool(r["trained_query_reach_final_state"]) for r in by_seed.values()]
-        out[f"{arm}@{D}"] = {"n": len(v), "heldout_reach_mean": float(v.mean()),
-                             "heldout_reach_ci95": paired_t(v)["ci95"] if len(v) > 1 else None,
+        out[f"{arm}@{D}"] = {"n": len(v), "primary_reach_mean": float(v.mean()),
+                             "primary_reach_ci95": paired_t(v)["ci95"] if len(v) > 1 else None,
+                             "final_eval_reach_mean": float(f.mean()),
                              "trained_query_reach": sum(tq) / len(tq),
                              "trained_query_reach_wilson95": wilson(sum(tq), len(tq))}
     return out
@@ -249,6 +282,11 @@ def arm_means(tab) -> dict:
 
 def secondary(tab) -> dict:
     out: dict = {"arm_means": arm_means(tab), "d6": {}, "a3_native": {}, "h1_trend": None}
+    # The single final evaluation (the end-of-training metric of the thesis and M1): every test
+    # repeated on it, descriptively.
+    out["final_eval"] = {"H1": h1(tab, metric="heldout_reach_rate"),
+                         "H3": h3(tab, metric="heldout_reach_rate"),
+                         "H4": h4(tab, metric="heldout_reach_rate")}
     if all((6, a) in tab for a in ("A3_goal_adjacent", "A4_full_route", "A5_matched_count")):
         out["d6"] = {"A3-A4": h1(tab, (6,))[6],
                      "A3-A5": _contrast(tab, 6, "A3_goal_adjacent", "A5_matched_count"),

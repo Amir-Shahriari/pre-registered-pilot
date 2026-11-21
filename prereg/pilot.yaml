@@ -1,0 +1,102 @@
+# Pre-registration, demo-signal pilot stage A (machine-readable). Narrative: prereg/pilot.md.
+# prereg/SHA256SUMS records the hashes of this file, pilot.md, the config, the instances, the
+# environment lock, the planning outputs and every Python file under dsp/, src/qwarm/ and
+# vendor/thesis_scripts/. The driver refuses experiment runs unless all match and are committed.
+
+name: demo_signal_pilot_stage_a
+registered: "2026-11-22"
+question: >
+  Do solver demonstrations supply a goal-reaching signal (which goal-adjacent transitions alone
+  can provide) or route knowledge (which needs full routes), and does the answer change as graph
+  diameter grows?
+motivating_evidence: C:\Users\amirh\projects\pdr-diameter\reports\matched_rerun.md (2026-11-04)
+
+files:
+  config: configs/stage_a.yaml
+  instances: results/stage_a/instances.json      # built at 264e8e9, topology only
+  analysis: dsp/analysis.py
+  budget_rule: reports/m2_budget_rule.md         # committed at 6d92997, before any dev curve
+  dev_summary: results/dev/dev_summary.json      # dev curves, budget-rule output, planning SDs
+  power: results/dev/power.json
+  benchmark: results/benchmark.json
+  runtime_estimate: results/runtime_estimate.json
+
+design:
+  graphs: F1, 25x25 lattice (625 nodes) + nested random shortcuts; per-iteration perturbation (edges 0.15, nodes 0.05)
+  diameters: {primary: [16, 32, 48], descriptive: [6]}
+  d6_confound: mean degree 6.10-6.96 at d = 6 vs 3.84-4.06 at d = 16/32/48
+  d48_note: every d = 48 instance is the bare lattice (0 shortcuts); seed variation from weights, perturbations, corner pair and training only
+  seeds: {first: 0, last: 29}           # seed index = one instance per diameter + the training seed of every arm
+  arms:
+    primary: [A0_cold, A1_her, A2_pretrain_once, A3_goal_adjacent, A4_full_route, A5_matched_count]
+    secondary: {A3_native: [32, 48]}
+  units: 780
+  budget: {iterations: 60, episodes_per_iteration: 200, grad_steps_per_episode: 4}
+  budget_source: rule in reports/m2_budget_rule.md on dev curves; 60 is the rule's maximum (7 of 9 cells still > 0.03 below their end level at 55)
+  epsilon: {start: 0.40, end: 0.05, decay_iterations: 10}
+  expert_ratio: 0.30
+  expert_fill: true                      # A3/A4/A5; A3_native keeps the thesis sampler
+  preseed: thesis library over 3 perturbation states; if empty, the smallest n <= 20 states with a route (no stage A instance needs it)
+  device: cpu
+  workers: 31
+  threads_per_run: 1
+
+evaluation:
+  heldout: 40 new starts per seed, same goal, base-graph hop distance in [0.5, 1.0] of the goal's eccentricity; greedy rollout with the visited mask; reach = goal within 300 steps
+  evaluated_after: every iteration, each on the first later perturbation with the goal active and >= 40 reachable band nodes (shared by all arms)
+  primary_metric: held-out reach rate per seed averaged over the evaluations after iterations 51-60 (window 10)
+  route_cost: greedy route cost / Dijkstra cost on the same evaluation state
+  secondary: [single final evaluation (after iteration 60), trained-query reach on the final training state, reach within 1000 steps, learning curves]
+
+hypotheses:                              # all two-sided, alpha 0.05, paired over the 30 seeds, primary metric
+  H1:
+    name: reach equivalence A3 vs A4
+    contrast: A3_goal_adjacent - A4_full_route
+    test: TOST, two one-sided paired t tests
+    margin: 0.10
+    diameters: [16, 32, 48]
+    multiplicity: Holm over 3 diameters
+    decision: equivalent at D iff Holm-adjusted p_TOST < 0.05
+    also_report: mean difference with 95% paired-t CI
+  H2:
+    name: route cost A4 vs A3
+    statistic: per seed log(median cost ratio A4 / median cost ratio A3) over (evaluation, start) pairs of iterations 51-60 both arms reached within 300 steps
+    seed_inclusion: ">= 5 jointly reached pairs"
+    diameter_inclusion: ">= 10 seeds"
+    test: paired t on log ratios, two-sided
+    diameters: [16, 32, 48]
+    multiplicity: Holm over tested diameters
+    report: geometric-mean ratio with 95% CI
+  H3:
+    name: goal end, A3 vs A5
+    contrast: A3_goal_adjacent - A5_matched_count
+    test: paired t, two-sided
+    diameters: [16, 32, 48]
+    multiplicity: Holm over 3 diameters
+  H4:
+    name: persistence
+    contrasts: [A3-A0, A3-A2, A4-A0, A4-A2]
+    test: paired t, two-sided
+    diameters: [16, 32, 48]
+    multiplicity: Holm over 12 tests
+robustness: Monte-Carlo sign-flip (100,000 flips, seed 20261122) for every primary test, Holm-adjusted the same way; paired t is primary
+secondary_descriptive:
+  - H1, H3, H4 on the single final evaluation
+  - arm means with 95% CIs, every diameter
+  - trained-query reach with Wilson CIs
+  - all H1-H4 contrasts at d = 6
+  - A3_native vs A4 (difference, CI, TOST) and vs A3 at d = 32, 48
+  - reach within 1000 steps; A1 (HER) vs every arm; learning curves
+  - H1 diameter trend, least-squares slope of the per-seed A3 - A4 difference on D (16, 32, 48)
+
+power_planning:                          # n = 30, Holm-conservative levels; dev SDs from 8 seeds
+  H1_tost_power_diff0: {16: 1.00, 32: 0.76, 48: 0.79}
+  H1_tost_power_diff0_at_sd_upper80: {16: 1.00, 32: 0.27, 48: 0.30}
+  H1_tost_power_diff0_single_final_eval: {16: 0.11, 32: 0.00, 48: 0.00}
+  H3_detectable_difference: {16: 0.067, 32: 0.118, 48: 0.073}
+  H4_detectable_difference_at_largest_sd: {16: 0.285, 32: 0.118, 48: 0.155}
+  H2_detectable_ratio: {16: [0.94, 1.06], 32: [0.95, 1.06], 48: [0.96, 1.04]}
+
+missing_data: no outcome-based exclusion; a crashed unit is rerun once from scratch; a unit failing twice drops that seed only from contrasts with that arm and diameter, reported
+amendments: prereg/amendments/<date>_<topic>.md updating SHA256SUMS, committed before any affected run
+stage_b: not covered

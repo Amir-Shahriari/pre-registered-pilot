@@ -1,4 +1,4 @@
-.......................................................                  [100%]
+.........................................................                [100%]
 ============================== warnings summary ===============================
 .venv\Lib\site-packages\torch\jit\_script.py:1488
 .venv\Lib\site-packages\torch\jit\_script.py:1488
@@ -6,4 +6,4 @@
     warnings.warn(
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-55 passed, 2 warnings in 69.79s (0:01:09)
+57 passed, 2 warnings in 69.97s (0:01:09)

@@ -1,0 +1,264 @@
+{
+ "configs": {
+  "bench_cpu_w16": {
+   "device_requested": "cpu",
+   "device_used": [
+    "cpu"
+   ],
+   "workers": 16,
+   "n_units": 78,
+   "wall_s": 103.0,
+   "units_per_hour": 2726.21359223301,
+   "train_s_median": 16.146040450010332,
+   "train_s_by_arm_d": {
+    "A0_cold@16": 14.41669534999528,
+    "A0_cold@48": 13.722411549984827,
+    "A1_her@16": 16.406282000010833,
+    "A1_her@48": 14.922025749998284,
+    "A2_pretrain_once@16": 21.65997839999909,
+    "A2_pretrain_once@48": 21.12958599999547,
+    "A3_goal_adjacent@16": 16.023476300004404,
+    "A3_goal_adjacent@48": 15.732129350013565,
+    "A3_native@48": 15.35413089999929,
+    "A4_full_route@16": 16.48866225000529,
+    "A4_full_route@48": 15.980741649997071,
+    "A5_matched_count@16": 16.720920649982872,
+    "A5_matched_count@48": 16.095304249989567
+   },
+   "git_commit": "bba7ebdc9df6f71e6341cb044e706d9d0ae39637",
+   "git_dirty": false,
+   "torch": "2.11.0+cu128",
+   "cuda_build": "12.8",
+   "device_name": "cpu (AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD)",
+   "gpu_before": {
+    "util_pct": 13.0,
+    "mem_used_mib": 1836.0,
+    "mem_total_mib": 16303.0,
+    "raw": "2026/11/22 08:46:27.485, 13 %, 1836 MiB, 16303 MiB"
+   },
+   "gpu_after": {
+    "util_pct": 13.0,
+    "mem_used_mib": 1836.0,
+    "mem_total_mib": 16303.0,
+    "raw": "2026/11/22 08:48:14.698, 13 %, 1836 MiB, 16303 MiB"
+   }
+  },
+  "bench_cpu_w24": {
+   "device_requested": "cpu",
+   "device_used": [
+    "cpu"
+   ],
+   "workers": 24,
+   "n_units": 78,
+   "wall_s": 84.0,
+   "units_per_hour": 3342.8571428571427,
+   "train_s_median": 18.70131709999987,
+   "train_s_by_arm_d": {
+    "A0_cold@16": 17.3543975000066,
+    "A0_cold@48": 16.422579649995896,
+    "A1_her@16": 19.042305549999583,
+    "A1_her@48": 17.392205700001796,
+    "A2_pretrain_once@16": 24.55273209999723,
+    "A2_pretrain_once@48": 24.462423899996793,
+    "A3_goal_adjacent@16": 18.69244394999987,
+    "A3_goal_adjacent@48": 18.362623250010074,
+    "A3_native@48": 18.334763050006586,
+    "A4_full_route@16": 19.284686750004767,
+    "A4_full_route@48": 19.02836420001404,
+    "A5_matched_count@16": 19.28728355000203,
+    "A5_matched_count@48": 18.88909899999271
+   },
+   "git_commit": "bba7ebdc9df6f71e6341cb044e706d9d0ae39637",
+   "git_dirty": false,
+   "torch": "2.11.0+cu128",
+   "cuda_build": "12.8",
+   "device_name": "cpu (AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD)",
+   "gpu_before": {
+    "util_pct": 13.0,
+    "mem_used_mib": 1836.0,
+    "mem_total_mib": 16303.0,
+    "raw": "2026/11/22 08:48:14.796, 13 %, 1836 MiB, 16303 MiB"
+   },
+   "gpu_after": {
+    "util_pct": 13.0,
+    "mem_used_mib": 1836.0,
+    "mem_total_mib": 16303.0,
+    "raw": "2026/11/22 08:49:43.188, 13 %, 1836 MiB, 16303 MiB"
+   }
+  },
+  "bench_cpu_w31": {
+   "device_requested": "cpu",
+   "device_used": [
+    "cpu"
+   ],
+   "workers": 31,
+   "n_units": 78,
+   "wall_s": 80.0,
+   "units_per_hour": 3510.0,
+   "train_s_median": 22.38480115000857,
+   "train_s_by_arm_d": {
+    "A0_cold@16": 21.406801850011107,
+    "A0_cold@48": 20.03979840001557,
+    "A1_her@16": 22.88685589999659,
+    "A1_her@48": 21.069645850002416,
+    "A2_pretrain_once@16": 27.129301900000428,
+    "A2_pretrain_once@48": 29.556865300008212,
+    "A3_goal_adjacent@16": 20.650056700003915,
+    "A3_goal_adjacent@48": 22.295733399994788,
+    "A3_native@48": 22.505417399996077,
+    "A4_full_route@16": 21.027832749983645,
+    "A4_full_route@48": 23.448219999991124,
+    "A5_matched_count@16": 20.659315400000196,
+    "A5_matched_count@48": 23.223909200009075
+   },
+   "git_commit": "bba7ebdc9df6f71e6341cb044e706d9d0ae39637",
+   "git_dirty": false,
+   "torch": "2.11.0+cu128",
+   "cuda_build": "12.8",
+   "device_name": "cpu (AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD)",
+   "gpu_before": {
+    "util_pct": 13.0,
+    "mem_used_mib": 1836.0,
+    "mem_total_mib": 16303.0,
+    "raw": "2026/11/22 08:49:43.291, 13 %, 1836 MiB, 16303 MiB"
+   },
+   "gpu_after": {
+    "util_pct": 13.0,
+    "mem_used_mib": 1836.0,
+    "mem_total_mib": 16303.0,
+    "raw": "2026/11/22 08:51:07.890, 13 %, 1836 MiB, 16303 MiB"
+   }
+  },
+  "bench_cuda_w16": {
+   "device_requested": "cuda",
+   "device_used": [
+    "cuda:0"
+   ],
+   "workers": 16,
+   "n_units": 78,
+   "wall_s": 1094.0,
+   "units_per_hour": 256.672760511883,
+   "train_s_median": 228.84819894999964,
+   "train_s_by_arm_d": {
+    "A0_cold@16": 173.89274554997974,
+    "A0_cold@48": 162.9589888000046,
+    "A1_her@16": 176.2690266999998,
+    "A1_her@48": 169.57191644998966,
+    "A2_pretrain_once@16": 248.3709488500026,
+    "A2_pretrain_once@48": 253.012716799989,
+    "A3_goal_adjacent@16": 225.30269280000357,
+    "A3_goal_adjacent@48": 229.629200950003,
+    "A3_native@48": 229.46928044999368,
+    "A4_full_route@16": 234.11824484998942,
+    "A4_full_route@48": 242.92923145000532,
+    "A5_matched_count@16": 237.5037027500075,
+    "A5_matched_count@48": 236.9565139000042
+   },
+   "git_commit": "bba7ebdc9df6f71e6341cb044e706d9d0ae39637",
+   "git_dirty": false,
+   "torch": "2.11.0+cu128",
+   "cuda_build": "12.8",
+   "device_name": "NVIDIA GeForce RTX 5080",
+   "gpu_before": {
+    "util_pct": 5.0,
+    "mem_used_mib": 1803.0,
+    "mem_total_mib": 16303.0,
+    "raw": "2026/11/22 09:27:26.304, 5 %, 1803 MiB, 16303 MiB"
+   },
+   "gpu_after": {
+    "util_pct": 5.0,
+    "mem_used_mib": 1569.0,
+    "mem_total_mib": 16303.0,
+    "raw": "2026/11/22 09:45:44.932, 5 %, 1569 MiB, 16303 MiB"
+   }
+  },
+  "bench_cuda_w4": {
+   "device_requested": "cuda",
+   "device_used": [
+    "cuda:0"
+   ],
+   "workers": 4,
+   "n_units": 78,
+   "wall_s": 1091.0,
+   "units_per_hour": 257.37855178735106,
+   "train_s_median": 55.81046829999832,
+   "train_s_by_arm_d": {
+    "A0_cold@16": 42.67999014999077,
+    "A0_cold@48": 41.23214895000274,
+    "A1_her@16": 44.98782580000989,
+    "A1_her@48": 41.743355499973404,
+    "A2_pretrain_once@16": 62.527376750003896,
+    "A2_pretrain_once@48": 62.34813079999003,
+    "A3_goal_adjacent@16": 56.67413664999185,
+    "A3_goal_adjacent@48": 56.992232350006816,
+    "A3_native@48": 55.14476244999969,
+    "A4_full_route@16": 55.97272865001287,
+    "A4_full_route@48": 59.33806174999336,
+    "A5_matched_count@16": 57.514649999997346,
+    "A5_matched_count@48": 57.77114340000844
+   },
+   "git_commit": "bba7ebdc9df6f71e6341cb044e706d9d0ae39637",
+   "git_dirty": false,
+   "torch": "2.11.0+cu128",
+   "cuda_build": "12.8",
+   "device_name": "NVIDIA GeForce RTX 5080",
+   "gpu_before": {
+    "util_pct": 13.0,
+    "mem_used_mib": 1836.0,
+    "mem_total_mib": 16303.0,
+    "raw": "2026/11/22 08:51:07.989, 13 %, 1836 MiB, 16303 MiB"
+   },
+   "gpu_after": {
+    "util_pct": 5.0,
+    "mem_used_mib": 1791.0,
+    "mem_total_mib": 16303.0,
+    "raw": "2026/11/22 09:09:23.599, 5 %, 1791 MiB, 16303 MiB"
+   }
+  },
+  "bench_cuda_w8": {
+   "device_requested": "cuda",
+   "device_used": [
+    "cuda:0"
+   ],
+   "workers": 8,
+   "n_units": 78,
+   "wall_s": 1078.0,
+   "units_per_hour": 260.4823747680891,
+   "train_s_median": 113.03187605000858,
+   "train_s_by_arm_d": {
+    "A0_cold@16": 86.17065244998957,
+    "A0_cold@48": 78.76195839999127,
+    "A1_her@16": 88.75101710000308,
+    "A1_her@48": 82.91986909999105,
+    "A2_pretrain_once@16": 123.78025115000491,
+    "A2_pretrain_once@48": 122.65922220000357,
+    "A3_goal_adjacent@16": 114.10470659998828,
+    "A3_goal_adjacent@48": 113.72843094999553,
+    "A3_native@48": 112.68115469999611,
+    "A4_full_route@16": 115.03117545001442,
+    "A4_full_route@48": 117.45903584999905,
+    "A5_matched_count@16": 116.61901060001401,
+    "A5_matched_count@48": 113.73423444999207
+   },
+   "git_commit": "bba7ebdc9df6f71e6341cb044e706d9d0ae39637",
+   "git_dirty": false,
+   "torch": "2.11.0+cu128",
+   "cuda_build": "12.8",
+   "device_name": "NVIDIA GeForce RTX 5080",
+   "gpu_before": {
+    "util_pct": 5.0,
+    "mem_used_mib": 1791.0,
+    "mem_total_mib": 16303.0,
+    "raw": "2026/11/22 09:09:23.691, 5 %, 1791 MiB, 16303 MiB"
+   },
+   "gpu_after": {
+    "util_pct": 5.0,
+    "mem_used_mib": 1803.0,
+    "mem_total_mib": 16303.0,
+    "raw": "2026/11/22 09:27:26.186, 5 %, 1803 MiB, 16303 MiB"
+   }
+  }
+ },
+ "fastest": "bench_cpu_w31",
+ "fastest_device": "cpu"
+}

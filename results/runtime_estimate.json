@@ -1,0 +1,72 @@
+{
+ "n_units": 780,
+ "summed_unit_hours_at_24_workers": 143.81574903006356,
+ "longest_unit_s": 896.422390460968,
+ "cell_mean_unit_s": {
+  "A0_cold@6": 651.620664536953,
+  "A0_cold@16": 600.6904224157333,
+  "A0_cold@32": 553.6596797704697,
+  "A0_cold@48": 685.870099812746,
+  "A1_her@6": 671.0150699615479,
+  "A1_her@16": 629.2658692598343,
+  "A1_her@32": 619.5857651233673,
+  "A1_her@48": 771.1271881759167,
+  "A2_pretrain_once@6": 662.6693749725819,
+  "A2_pretrain_once@16": 610.3839330673218,
+  "A2_pretrain_once@32": 568.0926076471806,
+  "A2_pretrain_once@48": 710.3137719929218,
+  "A3_goal_adjacent@6": 663.9305574893951,
+  "A3_goal_adjacent@16": 631.681675106287,
+  "A3_goal_adjacent@32": 627.9140695333481,
+  "A3_goal_adjacent@48": 767.1349687576294,
+  "A3_native@32": 627.0191730558872,
+  "A3_native@48": 744.8489320278168,
+  "A4_full_route@6": 653.6208067834377,
+  "A4_full_route@16": 640.5078605413437,
+  "A4_full_route@32": 639.8740306198597,
+  "A4_full_route@48": 791.5772646069527,
+  "A5_matched_count@6": 672.1260702908039,
+  "A5_matched_count@16": 643.9859829545021,
+  "A5_matched_count@32": 638.9999173283577,
+  "A5_matched_count@48": 780.3741277754307
+ },
+ "estimates": {
+  "bench_cpu_w16": {
+   "device": "cpu",
+   "workers": 16,
+   "wall_h": 7.347729241119318,
+   "relative_throughput": 0.8155339805825244
+  },
+  "bench_cpu_w24": {
+   "device": "cpu",
+   "workers": 24,
+   "wall_h": 5.992322876252648,
+   "relative_throughput": 1.0
+  },
+  "bench_cpu_w31": {
+   "device": "cpu",
+   "workers": 31,
+   "wall_h": 5.706974167859665,
+   "relative_throughput": 1.05
+  },
+  "bench_cuda_w16": {
+   "device": "cuda",
+   "workers": 16,
+   "wall_h": 78.04287174548091,
+   "relative_throughput": 0.07678244972577697
+  },
+  "bench_cuda_w4": {
+   "device": "cuda",
+   "workers": 4,
+   "wall_h": 77.82886021418618,
+   "relative_throughput": 0.076993583868011
+  },
+  "bench_cuda_w8": {
+   "device": "cuda",
+   "workers": 8,
+   "wall_h": 76.90147691190897,
+   "relative_throughput": 0.07792207792207793
+  }
+ },
+ "fastest": "bench_cpu_w31"
+}

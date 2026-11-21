@@ -29,7 +29,8 @@ arm_diameters:                 # arms listed here run only at these diameters
   A3_native: [32, 48]          # secondary: A3 with the thesis sampler (no fill), as in the rerun
 
 train:                         # thesis budget and hyperparameters (matched rerun values)
-  n_iterations: 10             # TO BE FIXED AT M2 from learning curves (dev instances only)
+  n_iterations: 60             # 12,000 episodes. Set at M2 by the budget rule (reports/m2_budget_rule.md)
+                               # on the dev learning curves: B* = 60, the largest budget the rule allows
   episodes_per_iteration: 200
   grad_steps_per_episode: 4
   batch_size: 64
@@ -64,11 +65,15 @@ eval:
   heldout_band: [0.5, 1.0]     # base-graph hop distance to the goal, as a fraction of its eccentricity
   max_eval_redraws: 20         # evaluation state: first post-training perturbation with the goal
                                # active and >= n_heldout_starts reachable band nodes
-  checkpoint_every: 5          # also evaluate after every 5th iteration (learning curve, secondary)
+  checkpoint_every: 1          # evaluate after every iteration (primary window + learning curve)
+  primary_window: 10           # primary metric: held-out reach averaged over the evaluations after
+                               # the final 10 iterations (dsp/analysis.py PRIMARY_WINDOW)
 
-device: cpu                    # TO BE FIXED AT M2 by benchmark; logged in every result file
+device: cpu                    # M2 benchmark (results/benchmark.json): CPU 31 workers 3,510 units/h,
+                               # CUDA (RTX 5080, idle) 257-260 units/h at 4-16 workers; logged per unit
 runtime:
   threads_per_run: 1
+  workers: 31                  # benchmark's fastest; run: python -m dsp.run units --workers 31
 
 profiles:                      # dev instances (master seed differs from the experiment's): never test conditions
   smoke:                       # M1 pipeline check, tiny budget, never analysed
