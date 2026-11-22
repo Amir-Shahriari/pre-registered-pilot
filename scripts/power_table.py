@@ -4,10 +4,12 @@ Conservative per-test level: the Holm step-down compares the smallest p-value wi
 power is shown at alpha / 3 (H1, H3: 3 diameters) and alpha / 12 (H4), and at alpha for the best
 case. The SD of the per-seed paired difference is taken over a grid and from the dev runs
 (results/dev/dev_summary.json, 8 seeds, at the chosen budget B*).
-Usage: .venv/Scripts/python.exe scripts/power_table.py   (writes results/dev/power.json and prints Markdown)
+Usage: .venv/Scripts/python.exe scripts/power_table.py [--n N --out F]   (prints Markdown)
+  defaults: n = 30, results/dev/power.json (the M2 table); amendment 1: --n 60 --out results/dev/power_n60.json
 """
 from __future__ import annotations
 
+import argparse
 import json
 import math
 import pathlib
@@ -68,11 +70,17 @@ def from_dev(summary: dict, key: str = "paired_sd_window_at_B") -> dict:
 
 
 def main() -> None:
+    global N
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--n", type=int, default=30)
+    ap.add_argument("--out", default="results/dev/power.json")
+    a = ap.parse_args()
+    N = a.n
     g = grid()
     summ = json.load(open(ROOT / "results" / "dev" / "dev_summary.json"))
     dev = from_dev(summ)
     single = from_dev(summ, "paired_sd_at_B")
-    (ROOT / "results" / "dev" / "power.json").write_bytes(json.dumps(
+    (ROOT / a.out).write_bytes(json.dumps(
         {"n": N, "grid": g, "dev_primary_window": dev, "dev_single_final_eval": single}, indent=1).encode())
     print("| SD of paired difference | TOST power, true diff 0 (alpha/3) | TOST power, true diff 0.05 (alpha/3) "
           "| TOST power, true diff 0 (alpha) | 80%-power detectable difference, alpha/3 (H3) | same, alpha/12 (H4) |")

@@ -1,0 +1,75 @@
+{
+ "n_seeds": 60,
+ "n_iterations": 100,
+ "per_iteration_extension": "dev wall_s + (iterations - 60) x (mean training s per iteration over 51-60 + checkpoint s per iteration)",
+ "n_units": 1560,
+ "summed_unit_hours_at_24_workers": 479.339388841891,
+ "longest_unit_s": 1491.8749692949914,
+ "cell_mean_unit_s": {
+  "A0_cold@6": 1056.5536988810304,
+  "A0_cold@16": 1023.9605879734172,
+  "A0_cold@32": 973.0135979163019,
+  "A0_cold@48": 1189.466571523778,
+  "A1_her@6": 1076.1882493081837,
+  "A1_her@16": 1044.5653778437934,
+  "A1_her@32": 1042.8489016385342,
+  "A1_her@48": 1271.322637533568,
+  "A2_pretrain_once@6": 1069.8620662031524,
+  "A2_pretrain_once@16": 1027.7854427189977,
+  "A2_pretrain_once@32": 990.5384008869486,
+  "A2_pretrain_once@48": 1208.5569835436884,
+  "A3_goal_adjacent@6": 1073.1529354232625,
+  "A3_goal_adjacent@16": 1061.1256135079816,
+  "A3_goal_adjacent@32": 1065.6128238163194,
+  "A3_goal_adjacent@48": 1263.487767281355,
+  "A3_native@32": 1069.9949027168561,
+  "A3_native@48": 1243.9809254642612,
+  "A4_full_route@6": 1058.388002002861,
+  "A4_full_route@16": 1084.5595352303956,
+  "A4_full_route@32": 1079.4568059995067,
+  "A4_full_route@48": 1284.3089394950407,
+  "A5_matched_count@6": 1070.9451553009678,
+  "A5_matched_count@16": 1084.2576164697252,
+  "A5_matched_count@32": 1074.5885757410997,
+  "A5_matched_count@48": 1271.8412160924322
+ },
+ "estimates": {
+  "bench_cpu_w16": {
+   "device": "cpu",
+   "workers": 16,
+   "wall_h": 24.49005806087042,
+   "relative_throughput": 0.8155339805825244
+  },
+  "bench_cpu_w24": {
+   "device": "cpu",
+   "workers": 24,
+   "wall_h": 19.972474535078792,
+   "relative_throughput": 1.0
+  },
+  "bench_cpu_w31": {
+   "device": "cpu",
+   "workers": 31,
+   "wall_h": 19.02140431912266,
+   "relative_throughput": 1.05
+  },
+  "bench_cuda_w16": {
+   "device": "cuda",
+   "workers": 16,
+   "wall_h": 260.11770406400234,
+   "relative_throughput": 0.07678244972577697
+  },
+  "bench_cuda_w4": {
+   "device": "cuda",
+   "workers": 4,
+   "wall_h": 259.40440140203526,
+   "relative_throughput": 0.076993583868011
+  },
+  "bench_cuda_w8": {
+   "device": "cuda",
+   "workers": 8,
+   "wall_h": 256.3134232001778,
+   "relative_throughput": 0.07792207792207793
+  }
+ },
+ "fastest": "bench_cpu_w31"
+}

@@ -1,6 +1,7 @@
 # Stage A design (F1, reward S1 = thesis step cost + goal bonus, thesis depth L = 2).
 # The training budget is set at M2 from learning curves on dev instances (profile `dev`), the
 # device by benchmark; the pre-registration (prereg/SHA256SUMS) records this file's SHA-256.
+# Amendment 1 (prereg/amendments/2026-11-22_seeds60_budget100.md): 60 seeds, 100 iterations.
 
 name: demo_signal_pilot_stage_a
 
@@ -21,7 +22,7 @@ instances:
 
 seeds:                         # seed index i: instance (master_seed, i, D), training seed i
   first: 0
-  n: 30
+  n: 60                        # amendment 1 (was 30): H1 power at d = 32/48
 
 arms: [A0_cold, A1_her, A2_pretrain_once, A3_goal_adjacent, A4_full_route, A5_matched_count,
        A3_native]
@@ -29,8 +30,8 @@ arm_diameters:                 # arms listed here run only at these diameters
   A3_native: [32, 48]          # secondary: A3 with the thesis sampler (no fill), as in the rerun
 
 train:                         # thesis budget and hyperparameters (matched rerun values)
-  n_iterations: 60             # 12,000 episodes. Set at M2 by the budget rule (reports/m2_budget_rule.md)
-                               # on the dev learning curves: B* = 60, the largest budget the rule allows
+  n_iterations: 100            # 20,000 episodes. Amendment 1: the M2 budget rule (reports/m2_budget_rule.md)
+                               # gave B* = 60, its maximum, with dev reach still rising; extended to 100
   episodes_per_iteration: 200
   grad_steps_per_episode: 4
   batch_size: 64
@@ -74,6 +75,7 @@ device: cpu                    # M2 benchmark (results/benchmark.json): CPU 31 w
 runtime:
   threads_per_run: 1
   workers: 31                  # benchmark's fastest; run: python -m dsp.run units --workers 31
+                               # (amendment 1 estimate: results/runtime_estimate_a1.json)
 
 profiles:                      # dev instances (master seed differs from the experiment's): never test conditions
   smoke:                       # M1 pipeline check, tiny budget, never analysed

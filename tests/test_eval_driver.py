@@ -71,8 +71,9 @@ def test_profiles_never_touch_the_experiment_instances():
         assert ov["instances.master_seed"] == pc["instances"]["master_seed"]
         assert ov["seeds"] == run.seed_indices(pc, prof)
     dev, _ = run.load_config(run.CONFIG, "dev")
-    assert dev["eval"]["checkpoint_every"] == 1 and dev["train"]["n_iterations"] >= cfg["train"]["n_iterations"]
-    assert run.seed_indices(cfg, None) == list(range(30))
+    assert dev["eval"]["checkpoint_every"] == 1 and dev["train"]["n_iterations"] == 60
+    # amendment 1 (prereg/amendments/2026-11-22_seeds60_budget100.md): 60 seeds, 100 iterations
+    assert run.seed_indices(cfg, None) == list(range(60)) and cfg["train"]["n_iterations"] == 100
 
 
 @pytest.mark.slow
