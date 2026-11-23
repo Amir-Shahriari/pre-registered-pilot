@@ -15,7 +15,7 @@ only.
 | M1 F1 generator, six arms, tests, smoke runs | done (`reports/m1_report.md`) |
 | M2 pre-registration (hash recorded), runtime benchmark | done (`reports/m2_report.md`); registered at `a3e7c50` |
 | Amendment 1: 60 seeds, 100 iterations, AUC and oscillation | committed before any stage A unit (`prereg/amendments/2026-11-22_seeds60_budget100.md`) |
-| M3 stage A run and pre-registered analysis | running (1,560 units, ~19 h on CPU); analysis: `python -m dsp.report`, once |
+| M3 stage A run and pre-registered analysis | done: 1,560 units (`633b5bf`), analysis run once (`2668272`); report `reports/m3_report.md` |
 
 ## Layout
 
