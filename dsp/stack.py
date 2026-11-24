@@ -9,7 +9,7 @@ import subprocess
 from dsp import ROOT
 from dsp.device import device_record
 
-CODE_PATHS = ("dsp", "src", "vendor", "scripts", "tests", "prereg", "configs",
+CODE_PATHS = ("dsp", "src", "vendor", "scripts", "tests", "prereg", "configs", "data",
               "conftest.py", "pyproject.toml", "requirements-lock.txt")
 
 

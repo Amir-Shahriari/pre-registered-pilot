@@ -34,7 +34,8 @@ CONFIG = "configs/stage_a.yaml"
 PROFILE_KEYS = {"master_seed": ("instances", "master_seed"),
                 "n_iterations": ("train", "n_iterations"),
                 "episodes_per_iteration": ("train", "episodes_per_iteration"),
-                "checkpoint_every": ("eval", "checkpoint_every")}
+                "checkpoint_every": ("eval", "checkpoint_every"),
+                "place_direction": ("places", "direction")}
 
 
 def load_config(path: str, profile: str | None) -> tuple[dict, dict]:
@@ -46,6 +47,10 @@ def load_config(path: str, profile: str | None) -> tuple[dict, dict]:
         for k, v in prof.items():
             if k == "seed_indices":
                 overrides["seeds"] = list(v)
+                continue
+            if k == "instances_file":               # depth profiles: F1 dev instances
+                cfg["instances_file"] = v
+                overrides["instances_file"] = v
                 continue
             sec, key = PROFILE_KEYS[k]
             cfg[sec][key] = v
@@ -80,26 +85,53 @@ def check_preregistered(required: tuple[str, ...] = ()) -> dict:
     return rec
 
 
+def _describe(inst: dict) -> str:
+    if inst.get("family") == "F3":
+        where = f"place {inst['geonameid']} centre {inst['centre']} (attempt {inst['attempt']}), R {inst['R']}"
+    elif inst.get("family") == "F2":
+        where = f"point set {inst['attempt']}, R {inst['R']}"
+    else:
+        where = f"grid seed {inst['grid_seed']} (attempt {inst['attempt']}), {inst['n_chords']} chords"
+    return (f"d={inst['target_diameter']:>2} seed {inst['seed_index']:>2}: {where}, diameter "
+            f"{inst['diameter']}, {inst['n_nodes']} nodes, mean degree {inst['mean_degree']:.2f}, "
+            f"query {inst['start']}->{inst['goal']} ({inst['query_hops']} hops)")
+
+
 def build_instances(cfg: dict, idxs: list[int], out: pathlib.Path) -> list[dict]:
     from dsp import stack
-    from dsp.instances import build_instance_graph, make_instance
+    from dsp.instances import build_instance_graph, family, make_f3_instances, make_instance
     from dsp.reward import calibrate
     R = cfg["reward"]
-    insts = []
-    for D in cfg["diameters"]:
-        for i in idxs:
-            inst = make_instance(cfg, i, D)
-            inst["calibration"] = calibrate(build_instance_graph(cfg, inst), R["beta"],
-                                            R["calib_paths"], R["calib_rng_seed"])
-            insts.append(inst)
-            print(f"d={D:>2} seed {i:>2}: grid seed {inst['grid_seed']} (attempt {inst['attempt']}), "
-                  f"{inst['n_chords']} chords, diameter {inst['diameter']}, {inst['n_nodes']} nodes, "
-                  f"mean degree {inst['mean_degree']:.2f}, query {inst['start']}->{inst['goal']} "
-                  f"({inst['query_hops']} hops)", flush=True)
+    extra = {}
+    if family(cfg) == "F3":
+        insts, extra["place_walk"] = make_f3_instances(cfg, idxs)
+    else:
+        insts = [make_instance(cfg, i, D) for D in cfg["diameters"] for i in idxs]
+    for inst in insts:
+        inst["calibration"] = calibrate(build_instance_graph(cfg, inst), R["beta"],
+                                        R["calib_paths"], R["calib_rng_seed"])
+        print(_describe(inst), flush=True)
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_bytes(json.dumps({"instances": insts, "git_commit": stack.git_commit(),
+    out.write_bytes(json.dumps({"instances": insts, **extra, "git_commit": stack.git_commit(),
                                 "git_dirty": stack.git_dirty()}, indent=1).encode())   # LF on every OS
     return insts
+
+
+def results_tag(cfg: dict, profile: str | None) -> str:
+    """results/<tag>: stage A keeps its folders (stage_a, dev, smoke, bench); a config with a
+    results_dir uses it, and <results_dir>_<profile> for profiles."""
+    base = cfg.get("results_dir")
+    if base is None:
+        return profile or "stage_a"
+    return f"{base}_{profile}" if profile else base
+
+
+def instances_path(cfg: dict, root: pathlib.Path, instances_from: str | None) -> pathlib.Path:
+    if instances_from:
+        return ROOT / "results" / instances_from / "instances.json"
+    if cfg.get("instances_file"):                  # the depth axis reuses stage A's F1 instances
+        return ROOT / cfg["instances_file"]
+    return root / "instances.json"
 
 
 _WORKER: dict = {}
@@ -157,7 +189,7 @@ def main() -> None:
     if a.device:
         overrides["device"] = a.device
         cfg["device"] = a.device
-    tag = a.tag or (profile or "stage_a")
+    tag = a.tag or results_tag(cfg, profile)
     root = ROOT / "results" / tag
     idxs = seed_indices(cfg, profile)
     mode = profile or "experiment"
@@ -169,8 +201,10 @@ def main() -> None:
             raise SystemExit("the experiment runs the pre-registered config as committed: "
                              "no --device/--diameters/--tag/--instances-from overrides")
 
-    inst_path = (ROOT / "results" / a.instances_from if a.instances_from else root) / "instances.json"
+    inst_path = instances_path(cfg, root, a.instances_from)
     if a.what == "instances":                      # topology only: allowed before pre-registration
+        if cfg.get("instances_file"):
+            raise SystemExit(f"this config reuses {cfg['instances_file']}; nothing to build")
         if inst_path.exists():
             raise SystemExit(f"{inst_path} exists; instances are built once")
         build_instances(cfg, idxs, inst_path)

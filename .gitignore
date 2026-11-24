@@ -5,3 +5,4 @@ __pycache__/
 *.tmp
 results/bench/
 results/**/checkpoints/
+data/f3/raw/

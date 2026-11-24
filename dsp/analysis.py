@@ -353,7 +353,7 @@ def oscillation(tab) -> dict:
     return out
 
 
-def secondary(tab, diameters=PRIMARY_D) -> dict:
+def secondary(tab, diameters=PRIMARY_D, original_window: bool = True) -> dict:
     out: dict = {"arm_means": arm_means(tab), "d6": {}, "a3_native": {}, "h1_trend": None}
     # The single final evaluation (the end-of-training metric of the thesis and M1): every test
     # repeated on it, descriptively.
@@ -369,7 +369,8 @@ def secondary(tab, diameters=PRIMARY_D) -> dict:
     out["curves"] = curves(tab)
     out["oscillation"] = oscillation(tab)
     out["registered_60"] = None
-    if all("reach60" in r for b in tab.values() for r in b.values()):
+    # Stage A only (original_window): stage B (amendment 2) never had a 60-iteration registration.
+    if original_window and all("reach60" in r for b in tab.values() for r in b.values()):
         out["registered_60"] = {"H1": h1(tab, diameters, metric="reach60"),
                                 "H2": h2(tab, diameters, window_key="window60"),
                                 "H3": h3(tab, diameters, metric="reach60"),
@@ -404,9 +405,12 @@ def secondary(tab, diameters=PRIMARY_D) -> dict:
     return out
 
 
-def analyse(folder: str | pathlib.Path) -> dict:
+def analyse(folder: str | pathlib.Path, original_window: bool = True) -> dict:
+    """Stage A (original_window = True) and each stage B family (amendment 2: the same tests,
+    without the 51-60 window of the original registration)."""
     tab = table(load_rows(folder))
-    return {"H1": h1(tab), "H2": h2(tab), "H3": h3(tab), "H4": h4(tab), "secondary": secondary(tab)}
+    return {"H1": h1(tab), "H2": h2(tab), "H3": h3(tab), "H4": h4(tab),
+            "secondary": secondary(tab, original_window=original_window)}
 
 
 # ---------------------------------------------------------------- power (planning only)

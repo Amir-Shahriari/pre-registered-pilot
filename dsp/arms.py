@@ -57,6 +57,12 @@ SELECTION = {"A3_goal_adjacent": "goal_entering", "A4_full_route": "full",
              "A5_matched_count": "random_nonfinal", "A3_native": "goal_entering"}
 FILL_ARMS = ("A3_goal_adjacent", "A4_full_route", "A5_matched_count")   # expert_fill applies
 SELECT_SEED_OFFSET = 7919        # A5's draw stream: seed + offset, separate from every other stream
+# Arms each design must include (amendment 2): stage A (F1) all primary arms; stage B families F2
+# and F3 drop HER and A3-native; the depth axis (F1 at n_layers != 2) runs A0, A3, A4.
+REQUIRED_ARMS = {"F1": PRIMARY_ARMS,
+                 "F2": ("A0_cold", "A2_pretrain_once", "A3_goal_adjacent", "A4_full_route", "A5_matched_count"),
+                 "F3": ("A0_cold", "A2_pretrain_once", "A3_goal_adjacent", "A4_full_route", "A5_matched_count"),
+                 "depth": ("A0_cold", "A3_goal_adjacent", "A4_full_route")}
 
 
 def check_config(cfg: dict) -> None:
@@ -66,8 +72,12 @@ def check_config(cfg: dict) -> None:
         raise ValueError("pretrain_dqfd uses the thesis batch size; config differs")
     if not cfg["reward"]["mask_visited"]:
         raise ValueError("this design uses the visited-node mask for every arm")
-    if not set(PRIMARY_ARMS) <= set(cfg["arms"]) <= set(ARMS):
-        raise ValueError(f"arms {cfg['arms']}: need {PRIMARY_ARMS}, allowed {ARMS}")
+    design = "depth" if int(cfg.get("model", {}).get("n_layers", 2)) != 2 else cfg.get("family", "F1")
+    need = REQUIRED_ARMS[design]
+    if not set(need) <= set(cfg["arms"]) <= set(ARMS):
+        raise ValueError(f"arms {cfg['arms']}: need {need}, allowed {ARMS}")
+    if int(cfg.get("model", {}).get("n_layers", 2)) < 1:
+        raise ValueError("model.n_layers >= 1")
     for arm, ds in cfg.get("arm_diameters", {}).items():
         if arm not in cfg["arms"] or not set(ds) <= set(cfg["diameters"]):
             raise ValueError(f"arm_diameters[{arm}] = {ds}")
@@ -172,7 +182,8 @@ def run_arm(arm: str, inst: dict, cfg: dict, device: torch.device) -> dict:
     src, dst = inst["start"], inst["goal"]
     queries = [(src, dst)]
     agent = FastGNNDQN(node_in_dim=4, hidden_dim=T["hidden_dim"], lr=T["lr"], gamma=T["gamma"],
-                       target_update_interval=T["target_update_interval"], seed=seed, device=device)
+                       target_update_interval=T["target_update_interval"], seed=seed, device=device,
+                       n_layers=int(cfg.get("model", {}).get("n_layers", 2)))
     env_kwargs = {"mask_visited": True, "goal_bonus": calib["goal_bonus"],
                   "cost_scale": calib["cost_scale"]}
     k_paths = pool_pre_seed_k_paths(T["oracle_pool"], T["pre_seed_k_paths"])
@@ -240,6 +251,7 @@ def run_arm(arm: str, inst: dict, cfg: dict, device: torch.device) -> dict:
     row = {
         "arm": arm, "seed": seed, "target_diameter": inst["target_diameter"],
         "diameter": inst["diameter"], "n_nodes": inst["n_nodes"],
+        "family": cfg.get("family", "F1"), "n_layers": agent.n_layers,
         **ev,
         "steps_to_first_success": first_success(log),
         "train_reach_episodes": "".join(map(str, log)),

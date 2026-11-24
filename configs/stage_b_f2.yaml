@@ -1,0 +1,88 @@
+# Stage B, priority 1, family F2: random geometric graphs (hop-ball subgraphs, mean degree 6)
+# (amendment 2, prereg/amendments/2026-11-25_stage_b.md). Everything not listed under `family`,
+# `rgg`, `weights`, `instances`, `arms`, `results_dir` and `profiles` is stage A's
+# (configs/stage_a.yaml after amendment 1): budget, reward, evaluation, agent, device.
+
+name: demo_signal_pilot_stage_b_f2
+family: F2                     # hop-ball subgraphs of a random geometric graph (dsp/families.py)
+results_dir: stage_b_f2
+
+rgg:                           # Poisson points of unit density in a side x side square; radius sqrt(k/pi)
+  mean_degree: 6.0             # expected mean degree k, above the 2-D percolation threshold (about 4.5),
+                               # so hop balls grow round. Balls have about 130-200 / 460-670 / 1,060-1,530
+                               # nodes at D = 16 / 32 / 48, close to the F3 road subgraphs
+  side: 140.0                  # about 19,600 points; the largest ball needed stays far from the border
+
+weights:                       # thesis edge-weight model and perturbation, as F1 (dsp/families.GeoDynamicGraph)
+  max_distance: 30.0
+  max_time: 15.0
+  deactivate_prob: 0.15
+  node_deactivate_prob: 0.05
+
+diameters: [16, 32, 48]        # targets; every instance hits its target exactly
+
+instances:
+  master_seed: 20261126
+  max_attempts: 20             # point sets tried per (seed index, diameter): attempt a draws its own
+                               # point set from [master_seed, i, a]; the centre is the node nearest
+                               # the square's centre
+  eval_check_states: 20        # acceptance (dsp/instances._eval_ok): >= n_heldout_starts band candidates on
+  eval_min_share: 0.6          # the base graph, and in >= 60% of 20 perturbation states >= n_heldout_starts
+                               # of them active and able to reach the goal. The experiment redraws up to 21
+                               # states per evaluation: at 60%, all 21 fail with probability 0.4^21 = 4e-9
+
+seeds:                         # seed index i: its point sets, and the training seed
+  first: 0
+  n: 60
+
+arms: [A0_cold, A2_pretrain_once, A3_goal_adjacent, A4_full_route, A5_matched_count]
+
+model:
+  n_layers: 2                  # thesis GraphSAGE depth
+
+train:                         # = stage A (amendment 1)
+  n_iterations: 100
+  episodes_per_iteration: 200
+  grad_steps_per_episode: 4
+  batch_size: 64
+  hidden_dim: 64
+  lr: 1.0e-4
+  gamma: 0.99
+  target_update_interval: 100
+  epsilon_start: 0.40
+  epsilon_end: 0.05
+  epsilon_decay_iterations: 10
+  expert_ratio: 0.30
+  expert_fill: true
+  pre_seed_n_states: 3
+  pre_seed_k_paths: 3
+  oracle_pool: classical_only
+  her_k: 4
+  n_pretrain: 1000
+
+reward:
+  mask_visited: true
+  beta: 5.0
+  calib_paths: 25
+  calib_rng_seed: 7
+
+eval:
+  budgets: [300, 1000]
+  primary_budget: 300
+  n_heldout_starts: 40
+  heldout_band: [0.5, 1.0]
+  max_eval_redraws: 20
+  checkpoint_every: 1
+  primary_window: 10
+
+device: cpu
+runtime:
+  threads_per_run: 1
+  workers: 31
+
+profiles:                      # dev instances (master seed differs from the experiment's): never test conditions
+  bench:                       # runtime estimate: short units, timed against F1 (scripts/runtime_estimate_b.py)
+    master_seed: 99991126
+    seed_indices: [0, 1]
+    n_iterations: 12
+    checkpoint_every: 1

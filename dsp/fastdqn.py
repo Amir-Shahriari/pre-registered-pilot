@@ -50,12 +50,68 @@ def _padded(rows: list[list[int]], device) -> tuple[torch.Tensor, torch.Tensor]:
     return idx.to(device), mask.to(device)
 
 
+class DeepSAGEEncoder(nn.Module):
+    """The thesis GraphSAGEEncoder with n_layers message-passing layers (amendment 2, depth axis).
+
+    Layer l: h = LayerNorm_l(ReLU(SAGEConv_l(h))), sum aggregation, with the thesis dropout
+    between consecutive layers. The convolutions are built first, in order, then the norms:
+    the thesis construction order. So at n_layers = 2 the parameters, their order and the
+    forward pass equal GraphSAGEEncoder's for the same seed (tests/test_depth.py).
+    """
+
+    def __init__(self, node_in_dim: int = 4, hidden_dim: int = 128, n_layers: int = 2,
+                 dropout: float = 0.1) -> None:
+        super().__init__()
+        from torch_geometric.nn import SAGEConv
+        if n_layers < 1:
+            raise ValueError("n_layers >= 1")
+        self.convs = nn.ModuleList([SAGEConv(node_in_dim if l == 0 else hidden_dim, hidden_dim,
+                                             aggr="sum") for l in range(n_layers)])
+        self.norms = nn.ModuleList([nn.LayerNorm(hidden_dim) for _ in range(n_layers)])
+        self.dropout = nn.Dropout(dropout)
+
+    def forward(self, x: torch.Tensor, edge_index: torch.Tensor) -> torch.Tensor:
+        h = x
+        for l, (conv, norm) in enumerate(zip(self.convs, self.norms)):
+            if l > 0:
+                h = self.dropout(h)
+            h = norm(F.relu(conv(h, edge_index)))
+        return h
+
+
 class FastGNNDQN(GNNDQN):
-    def __init__(self, *args, **kwargs) -> None:
+    def __init__(self, *args, n_layers: int = 2, **kwargs) -> None:
         super().__init__(*args, **kwargs)
         # Keyed on the Data object itself (a held reference), not id(): ids are reused after GC.
         self._nbr_cache_data = None
         self._nbr_lists: list[list[int]] | None = None
+        self.n_layers = int(n_layers)
+        if self.n_layers != 2:              # the thesis encoder (2 layers) is kept untouched
+            self._rebuild_networks(kwargs.get("node_in_dim", args[0] if args else 4),
+                                   kwargs.get("lr", 1e-4), kwargs.get("seed", 0))
+
+    def _rebuild_networks(self, node_in_dim: int, lr: float, seed: int) -> None:
+        """Networks, optimiser and targets as GNNDQN.__init__ builds them, re-seeded the same
+        way, with a DeepSAGEEncoder of self.n_layers layers in place of the thesis encoder."""
+        import copy
+        from qwarm.utils.compile import maybe_compile
+        from qwarm.utils.seeding import set_global_seed
+        set_global_seed(seed)
+        self._encoder_raw = DeepSAGEEncoder(node_in_dim, self.hidden_dim, self.n_layers).to(self.device)
+        self._q_head_raw = QHead(self.hidden_dim, goal_relative=self.goal_relative).to(self.device)
+        self.optimizer = torch.optim.AdamW(
+            list(self._encoder_raw.parameters()) + list(self._q_head_raw.parameters()),
+            lr=lr, weight_decay=1e-5)
+        self.target_encoder = copy.deepcopy(self._encoder_raw).to(self.device)
+        self.target_q_head = copy.deepcopy(self._q_head_raw).to(self.device)
+        for p in self.target_encoder.parameters():
+            p.requires_grad_(False)
+        for p in self.target_q_head.parameters():
+            p.requires_grad_(False)
+        self.encoder = maybe_compile(self._encoder_raw)
+        self.q_head = maybe_compile(self._q_head_raw)
+        self._cached_embeddings = None
+        self._cached_data_id = None
 
     # ------------------------------------------------------------------ action selection
     def q_values(self, state, valid_actions, goal, data):

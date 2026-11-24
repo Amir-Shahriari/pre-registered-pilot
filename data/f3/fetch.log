@@ -1,0 +1,115 @@
+extract: 1321757 drive ways in Australia
+extract pass 137s for 112 places
+Mooloolaba (2157109): 2965 nodes, 3854 edges
+Glenvale (8349317): 2652 nodes, 3469 edges
+Richmond (2151649): 11986 nodes, 17907 edges
+Port Macquarie (2152659): 1822 nodes, 2309 edges
+Mareeba (2158767): 673 nodes, 858 edges
+Cairns City (11703914): 2890 nodes, 4160 edges
+Mount Lawley (6941710): 8059 nodes, 12265 edges
+Glenhaven (2165303): 4226 nodes, 5235 edges
+Rozelle (8015348): 8273 nodes, 11555 edges
+Keysborough (2161532): 6888 nodes, 9205 edges
+Goulburn (2164837): 1570 nodes, 2127 edges
+Greenfields (8348609): 3446 nodes, 4770 edges
+East Lismore (6697124): 1476 nodes, 1876 edges
+Bossley Park (8347730): 4712 nodes, 6004 edges
+Inverell (2162662): 550 nodes, 721 edges
+Yarrawonga (2142447): 828 nodes, 1084 edges
+Mullaloo (2079189): 5506 nodes, 7505 edges
+Tweed Heads (2145765): 1698 nodes, 2268 edges
+Nicholls (8349185): 6519 nodes, 8856 edges
+Salisbury Downs (9973264): 6290 nodes, 8509 edges
+Elermore Vale (10103846): 4516 nodes, 6039 edges
+South Hobart (10062597): 2465 nodes, 3203 edges
+Wyoming (8348757): 2442 nodes, 2966 edges
+Alice Springs (2077895): 1124 nodes, 1474 edges
+Williams Landing (8643474): 8541 nodes, 11865 edges
+Lara (2160560): 1389 nodes, 1745 edges
+Springwood (2148582): 519 nodes, 622 edges
+East Brisbane (2207258): 8321 nodes, 11950 edges
+West Wodonga (11694936): 3059 nodes, 4059 edges
+Leongatha (2160339): 545 nodes, 710 edges
+Warwick (2144502): 908 nodes, 1247 edges
+Strathdale (8349016): 3895 nodes, 5348 edges
+Roxburgh Park (8347896): 6413 nodes, 8477 edges
+Loganholme (2159734): 3725 nodes, 4733 edges
+Gosnells (2070571): 4939 nodes, 6654 edges
+Blackwater (2175403): 326 nodes, 486 edges
+Port Augusta (2063056): 876 nodes, 1196 edges
+Rutherford (2150791): 1641 nodes, 2173 edges
+Tinana (8348944): 1125 nodes, 1511 edges
+Mudgeeraba (2156403): 3372 nodes, 4217 edges
+Warrandyte (2144583): 2591 nodes, 3021 edges
+Wollongong city centre (11523847): 2001 nodes, 2692 edges
+Whyalla Stuart (8520183): 1376 nodes, 2061 edges
+Hamilton (2164025): 764 nodes, 1091 edges
+Port Lincoln (2063036): 948 nodes, 1294 edges
+Caboolture South (9958151): 3952 nodes, 4960 edges
+Lennox Head (8310731): 454 nodes, 563 edges
+Eagle Vale (8348532): 5173 nodes, 6825 edges
+Lithgow (2160053): 691 nodes, 881 edges
+Sheidow Park (8349010): 4007 nodes, 5146 edges
+Jerrabomberra (8348605): 2456 nodes, 3355 edges
+Blue Haven (8347723): 1675 nodes, 2120 edges
+Cobram (2171173): 523 nodes, 679 edges
+Douglas (8348255): 4371 nodes, 5769 edges
+Officer (2154481): 4985 nodes, 6744 edges
+Mittagong (2157373): 1122 nodes, 1483 edges
+Waikiki (8349111): 4454 nodes, 6076 edges
+West Busselton (11695440): 1309 nodes, 1752 edges
+Gunnedah (2164206): 596 nodes, 814 edges
+Spearwood (2061224): 5032 nodes, 6995 edges
+Wendouree (2144139): 4476 nodes, 6377 edges
+Lake Albert (2160774): 1534 nodes, 2000 edges
+Rye (2150765): 1620 nodes, 2176 edges
+Eaton (2078313): 2319 nodes, 3133 edges
+Tuncurry (2145869): 880 nodes, 1126 edges
+Glen Innes (2165291): 343 nodes, 480 edges
+Whittlesea (2143747): 365 nodes, 453 edges
+Lawnton (2160484): 4929 nodes, 6285 edges
+Northam (2064550): 528 nodes, 721 edges
+Beaconsfield (8349207): 2793 nodes, 3492 edges
+Wingham (2143380): 293 nodes, 373 edges
+Park Avenue (8348795): 3155 nodes, 4381 edges
+Yamba (2142648): 457 nodes, 562 edges
+Howard Springs (8310720): 821 nodes, 1062 edges
+Newman (2064768): 374 nodes, 497 edges
+Melton West (7932573): 3914 nodes, 5107 edges
+Woodend (2143103): 532 nodes, 670 edges
+Beaudesert (2176495): 517 nodes, 649 edges
+Hastings (2163837): 1067 nodes, 1368 edges
+Noosa Heads (2155135): 1250 nodes, 1630 edges
+Redbank Plains (7932670): 3577 nodes, 4731 edges
+Point Vernon (2152812): 1453 nodes, 1899 edges
+Strathalbyn (2060951): 585 nodes, 711 edges
+Moe (2157343): 1199 nodes, 1644 edges
+Grafton (2164771): 876 nodes, 1180 edges
+Moree (2156927): 501 nodes, 647 edges
+Esperance (2071860): 724 nodes, 949 edges
+Biloela (2175819): 389 nodes, 546 edges
+Cooma (2170577): 488 nodes, 633 edges
+Atherton (2177541): 606 nodes, 796 edges
+Gymea Bay (2205979): 2973 nodes, 3844 edges
+Coomera (11694935): 3279 nodes, 4445 edges
+Newport (2155412): 1326 nodes, 1684 edges
+Roma (2151187): 454 nodes, 641 edges
+Bundaberg (2173323): 2945 nodes, 4066 edges
+North Nowra (11704267): 1541 nodes, 1923 edges
+Kilmore (2161415): 627 nodes, 781 edges
+Torquay (2146218): 1292 nodes, 1746 edges
+Port Pirie (2063030): 1005 nodes, 1422 edges
+Ayr (2177413): 643 nodes, 932 edges
+Willetton (8348101): 8238 nodes, 11317 edges
+Bateau Bay (8310668): 1941 nodes, 2544 edges
+Oxley (2154050): 5038 nodes, 6796 edges
+Golden Beach (7303640): 2385 nodes, 3177 edges
+Cessnock (2171845): 979 nodes, 1303 edges
+Deer Park (2169145): 9137 nodes, 12728 edges
+Halls Head (8349062): 3223 nodes, 4484 edges
+Yeppoon city centre (11523849): 1449 nodes, 1827 edges
+Wangaratta (2144764): 1321 nodes, 1761 edges
+Revesby (2151697): 4581 nodes, 6181 edges
+Murwillumbah (2156049): 524 nodes, 665 edges
+Joondalup (6695255): 8185 nodes, 11385 edges
+frame 1495 places; networks forward 100, backward 12

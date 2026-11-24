@@ -1,6 +1,8 @@
-"""The registered stage A analysis, run once (prereg/pilot.md section 5, amendment 1).
+"""The registered analysis of stage A or of one stage B family, run once (prereg/pilot.md
+section 5, amendments 1 and 2).
 
-  python -m dsp.report
+  python -m dsp.report                                   # stage A (configs/stage_a.yaml)
+  python -m dsp.report --config configs/stage_b_f2.yaml  # stage B, F2 (likewise F3)
 
 1. Refuses a dirty tree, a changed or uncommitted registration, or an existing analysis.json.
 2. Checks that every unit of the registered design exists, and that each one ran in experiment
@@ -85,21 +87,31 @@ def _jsonable(o):
     raise TypeError(type(o))
 
 
-def run(folder, cfg: dict, registered: dict, fig_dir, meta: dict | None = None) -> dict:
+def is_stage_a(cfg: dict) -> bool:
+    return cfg.get("results_dir") is None
+
+
+def figure_names(cfg: dict) -> tuple[str, str]:
+    return FIGURES if is_stage_a(cfg) else (f"{cfg['results_dir']}_curves.png", f"{cfg['results_dir']}_contrasts.png")
+
+
+def run(folder, cfg: dict, registered: dict, fig_dir, meta: dict | None = None,
+        config_name: str = CONFIG) -> dict:
     """Checks, then the analysis, once. Returns the saved document (JSON keys are strings)."""
     folder = pathlib.Path(folder)
     out = folder / "analysis.json"
     if out.exists():
         raise SystemExit(f"{out} exists: the registered analysis runs once")
-    units = check_units(folder, cfg, registered)
-    res = analysis.analyse(folder)
+    units = check_units(folder, cfg, registered, config_name)
+    res = analysis.analyse(folder, original_window=is_stage_a(cfg))
     doc = {"meta": {**(meta or {}), "units": units, "registered": registered,
                     "analysed_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}, **res}
     text = json.dumps(doc, indent=1, default=_jsonable)
     out.write_bytes(text.encode())
     doc = json.loads(text)
     figures(doc, pathlib.Path(fig_dir), cfg)
-    (folder / "analysis_summary.md").write_bytes(summary_markdown(doc).encode("utf-8"))
+    title = "Stage A" if is_stage_a(cfg) else f"Stage B, {cfg['family']}"
+    (folder / "analysis_summary.md").write_bytes(summary_markdown(doc, title).encode("utf-8"))
     return doc
 
 
@@ -125,8 +137,8 @@ def h1_reading(r: dict) -> str:
     return "inconclusive"
 
 
-def summary_markdown(doc: dict) -> str:
-    L = ["# Stage A: registered analysis", "",
+def summary_markdown(doc: dict, title: str = "Stage A") -> str:
+    L = [f"# {title}: registered analysis", "",
          f"Analysed {doc['meta']['analysed_utc']} at commit {doc['meta'].get('git_commit', 'n/a')}; "
          f"{doc['meta']['units']['n_units']} units. Primary metric: held-out reach per seed averaged over "
          f"the evaluations after the final {analysis.PRIMARY_WINDOW} iterations; paired over seeds; Holm.", "",
@@ -205,7 +217,7 @@ def figures(doc: dict, fig_dir: pathlib.Path, cfg: dict) -> None:
     for ax, D in zip(axes, Ds):
         _style(ax)
         ax.axvspan(n_iter - analysis.PRIMARY_WINDOW + 0.5, n_iter + 0.5, color=GRID, alpha=0.6, lw=0)
-        if n_iter > analysis.ORIGINAL_N_ITERATIONS:
+        if is_stage_a(cfg) and n_iter > analysis.ORIGINAL_N_ITERATIONS:
             ax.axvline(analysis.ORIGINAL_N_ITERATIONS, color=INK2, lw=0.8, ls=(0, (3, 3)))
         for arm, (col, label) in ARM_STYLE.items():
             c = curves.get(f"{arm}@{D}")
@@ -223,11 +235,12 @@ def figures(doc: dict, fig_dir: pathlib.Path, cfg: dict) -> None:
     h, lab = axes[-1].get_legend_handles_labels()
     fig.legend(h, lab, loc="upper center", ncol=len(lab), frameon=False, fontsize=8, labelcolor=INK,
                bbox_to_anchor=(0.5, 1.02))
+    note = (f" Dashed: the originally registered budget ({analysis.ORIGINAL_N_ITERATIONS} iterations)."
+            if is_stage_a(cfg) else "")
     fig.text(0.5, -0.04, f"Mean over seeds with 95% CI. Shaded: the primary window (final {analysis.PRIMARY_WINDOW} "
-             f"evaluations). Dashed: the originally registered budget ({analysis.ORIGINAL_N_ITERATIONS} iterations).",
-             ha="center", color=INK2, fontsize=8)
+             f"evaluations).{note}", ha="center", color=INK2, fontsize=8)
     fig.tight_layout(rect=(0, 0, 1, 0.92))
-    fig.savefig(fig_dir / FIGURES[0], dpi=160, bbox_inches="tight", facecolor=SURFACE)
+    fig.savefig(fig_dir / figure_names(cfg)[0], dpi=160, bbox_inches="tight", facecolor=SURFACE)
     plt.close(fig)
 
     # 2. Contrasts: H1 with its 90% (TOST) and 95% CIs and the margin; H3; H4.
@@ -257,7 +270,7 @@ def figures(doc: dict, fig_dir: pathlib.Path, cfg: dict) -> None:
     fig.text(0.5, -0.05, f"Paired over seeds; dot = mean, thin line = 95% CI, thick line (H1) = 90% CI used by the TOST; "
              f"shaded (H1) = equivalence margin +-{analysis.MARGIN:.2f}.", ha="center", color=INK2, fontsize=8)
     fig.tight_layout()
-    fig.savefig(fig_dir / FIGURES[1], dpi=160, bbox_inches="tight", facecolor=SURFACE)
+    fig.savefig(fig_dir / figure_names(cfg)[1], dpi=160, bbox_inches="tight", facecolor=SURFACE)
     plt.close(fig)
 
 
@@ -265,17 +278,21 @@ def main() -> None:
     from dsp import run as driver
     from dsp import stack
     ap = argparse.ArgumentParser()
-    ap.add_argument("--folder", default="results/stage_a")
+    ap.add_argument("--config", default=CONFIG)
     ap.add_argument("--figures", default="reports/figures")
     a = ap.parse_args()
     if stack.git_dirty():
         raise SystemExit("refusing to run the registered analysis from a dirty tree; commit first")
-    cfg = yaml.safe_load(open(ROOT / CONFIG))
-    registered = driver.check_preregistered((CONFIG, f"{a.folder}/instances.json"))
-    meta = {"git_commit": stack.git_commit(), "git_dirty": False,
+    config = a.config.replace("\\", "/")
+    cfg = yaml.safe_load(open(ROOT / config))
+    if cfg.get("instances_file") or int(cfg.get("model", {}).get("n_layers", 2)) != 2:
+        raise SystemExit("the depth axis has its own runner: python -m dsp.depth_report")
+    folder = f"results/{cfg.get('results_dir', 'stage_a')}"
+    registered = driver.check_preregistered((config, f"{folder}/instances.json"))
+    meta = {"git_commit": stack.git_commit(), "git_dirty": False, "config": config,
             "sha256sums_sha256": stack.sha256_file(ROOT / "prereg" / "SHA256SUMS")}
-    doc = run(ROOT / a.folder, cfg, registered, ROOT / a.figures, meta)
-    print(summary_markdown(doc))
+    doc = run(ROOT / folder, cfg, registered, ROOT / a.figures, meta, config_name=config)
+    print(summary_markdown(doc, "Stage A" if is_stage_a(cfg) else f"Stage B, {cfg['family']}"))
 
 
 if __name__ == "__main__":
