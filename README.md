@@ -16,6 +16,8 @@ only.
 | M2 pre-registration (hash recorded), runtime benchmark | done (`reports/m2_report.md`); registered at `a3e7c50` |
 | Amendment 1: 60 seeds, 100 iterations, AUC and oscillation | committed before any stage A unit (`prereg/amendments/2026-11-22_seeds60_budget100.md`) |
 | M3 stage A run and pre-registered analysis | done: 1,560 units (`633b5bf`), analysis run once (`2668272`); report `reports/m3_report.md` |
+| Amendment 2: stage B (F2 random geometric and F3 OSM roads; depth axis L = 4, 8) | registered before any stage B unit (`prereg/amendments/2026-11-25_stage_b.md`); code at `578453d`; estimated 19 h (priority 1) and 18 h (priority 2) on CPU |
+| Stage B runs | not started: waiting for the investigator's go |
 
 ## Layout
 

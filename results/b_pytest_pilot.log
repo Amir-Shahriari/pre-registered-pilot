@@ -1,0 +1,10 @@
+........................................................................ [ 71%]
+.............................                                            [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\torch\jit\_script.py:1488
+.venv\Lib\site-packages\torch\jit\_script.py:1488
+  C:\Users\amirh\Desktop\demo-signal-pilot\.venv\Lib\site-packages\torch\jit\_script.py:1488: DeprecationWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+101 passed, 2 warnings in 102.72s (0:01:42)

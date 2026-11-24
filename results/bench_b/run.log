@@ -1,0 +1,145 @@
+d=16 seed  0: point set 1, R 8, diameter 16, 190 nodes, mean degree 6.44, query Node_124->Node_62 (16 hops)
+d=16 seed  1: point set 0, R 8, diameter 16, 149 nodes, mean degree 6.40, query Node_115->Node_135 (16 hops)
+d=32 seed  0: point set 1, R 16, diameter 32, 570 nodes, mean degree 6.02, query Node_211->Node_474 (32 hops)
+d=32 seed  1: point set 0, R 16, diameter 32, 452 nodes, mean degree 5.97, query Node_104->Node_153 (32 hops)
+d=48 seed  0: point set 1, R 24, diameter 48, 1391 nodes, mean degree 6.03, query Node_265->Node_1137 (48 hops)
+d=48 seed  1: point set 0, R 24, diameter 48, 1047 nodes, mean degree 6.04, query Node_422->Node_761 (48 hops)
+d=16 seed  0: place 8348101 centre 8234 (attempt 0), R 8, diameter 16, 71 nodes, mean degree 2.51, query Node_30->Node_61 (16 hops)
+d=16 seed  1: place 8310668 centre 522 (attempt 2), R 8, diameter 16, 98 nodes, mean degree 2.35, query Node_78->Node_19 (16 hops)
+d=32 seed  0: place 8348101 centre 1133 (attempt 4), R 18, diameter 32, 545 nodes, mean degree 2.54, query Node_461->Node_441 (32 hops)
+d=32 seed  1: place 8310668 centre 522 (attempt 2), R 18, diameter 32, 460 nodes, mean degree 2.53, query Node_371->Node_413 (32 hops)
+d=48 seed  0: place 8348101 centre 291 (attempt 11), R 24, diameter 48, 1643 nodes, mean degree 2.66, query Node_148->Node_1552 (48 hops)
+d=48 seed  1: place 8310668 centre 472 (attempt 1), R 27, diameter 48, 846 nodes, mean degree 2.61, query Node_409->Node_527 (48 hops)
+114 short units (12 iterations) on 31 workers
+[   156s] 1/114 ['F1', 32, 'A0_cold', 0] 134s
+[   156s] 2/114 ['F3', 48, 'A0_cold', 1] 135s
+[   171s] 3/114 ['F3', 48, 'A3_goal_adjacent', 1] 149s
+[   174s] 4/114 ['F3', 48, 'A2_pretrain_once', 1] 152s
+[   176s] 5/114 ['F1', 16, 'A0_cold', 0] 154s
+[   178s] 6/114 ['F3', 48, 'A5_matched_count', 1] 156s
+[   181s] 7/114 ['F3', 48, 'A4_full_route', 1] 159s
+[   183s] 8/114 ['F1', 16, 'A0_cold', 1] 161s
+[   185s] 9/114 ['F1', 16, 'A3_goal_adjacent', 0] 163s
+[   188s] 10/114 ['F1', 16, 'A3_goal_adjacent', 1] 166s
+[   192s] 11/114 ['F1', 16, 'A2_pretrain_once', 0] 170s
+[   192s] 12/114 ['F1', 16, 'A5_matched_count', 0] 170s
+[   193s] 13/114 ['F1', 16, 'A4_full_route', 0] 170s
+[   193s] 14/114 ['F1', 16, 'A4_full_route', 1] 171s
+[   196s] 15/114 ['F1', 16, 'A5_matched_count', 1] 174s
+[   196s] 16/114 ['F1', 16, 'A2_pretrain_once', 1] 174s
+[   197s] 17/114 ['F2', 48, 'A0_cold', 1] 176s
+[   206s] 18/114 ['F3', 48, 'A0_cold', 0] 191s
+[   216s] 19/114 ['F2', 48, 'A3_goal_adjacent', 1] 194s
+[   220s] 20/114 ['F3', 48, 'A3_goal_adjacent', 0] 204s
+[   220s] 21/114 ['F2', 48, 'A0_cold', 0] 204s
+[   223s] 22/114 ['F2', 48, 'A2_pretrain_once', 1] 202s
+[   225s] 23/114 ['F2', 48, 'A4_full_route', 1] 204s
+[   225s] 24/114 ['F2', 48, 'A5_matched_count', 1] 204s
+[   227s] 25/114 ['F3', 48, 'A2_pretrain_once', 0] 212s
+[   229s] 26/114 ['F3', 48, 'A4_full_route', 0] 213s
+[   229s] 27/114 ['F3', 48, 'A5_matched_count', 0] 213s
+[   240s] 28/114 ['F2', 48, 'A3_goal_adjacent', 0] 220s
+[   248s] 29/114 ['F2', 48, 'A5_matched_count', 0] 227s
+[   248s] 30/114 ['F2', 48, 'A2_pretrain_once', 0] 229s
+[   248s] 31/114 ['F2', 48, 'A4_full_route', 0] 228s
+[   307s] 32/114 ['F1', 32, 'A2_pretrain_once', 0] 151s
+[   310s] 33/114 ['F1', 32, 'A0_cold', 1] 134s
+[   317s] 34/114 ['F1', 48, 'A0_cold', 0] 129s
+[   324s] 35/114 ['F1', 32, 'A3_goal_adjacent', 0] 167s
+[   327s] 36/114 ['F1', 32, 'A2_pretrain_once', 1] 149s
+[   327s] 37/114 ['F1', 32, 'A3_goal_adjacent', 1] 146s
+[   333s] 38/114 ['F1', 32, 'A4_full_route', 0] 162s
+[   335s] 39/114 ['F1', 32, 'A4_full_route', 1] 152s
+[   336s] 40/114 ['F1', 32, 'A5_matched_count', 1] 151s
+[   336s] 41/114 ['F1', 32, 'A5_matched_count', 0] 162s
+[   336s] 42/114 ['F1', 48, 'A0_cold', 1] 140s
+[   345s] 43/114 ['F1', 48, 'A2_pretrain_once', 0] 153s
+[   345s] 44/114 ['F1', 48, 'A3_goal_adjacent', 0] 153s
+[   350s] 45/114 ['F1', 48, 'A4_full_route', 0] 157s
+[   350s] 46/114 ['F1', 48, 'A5_matched_count', 0] 157s
+[   354s] 47/114 ['F1', 48, 'A2_pretrain_once', 1] 158s
+[   356s] 48/114 ['F1', 48, 'A3_goal_adjacent', 1] 159s
+[   377s] 49/114 ['F1', 48, 'A4_full_route', 1] 171s
+[   381s] 50/114 ['F1', 48, 'A5_matched_count', 1] 165s
+[   456s] 51/114 ['L4', 48, 'A0_cold', 0] 227s
+[   473s] 52/114 ['L4', 48, 'A3_goal_adjacent', 0] 243s
+[   479s] 53/114 ['L4', 16, 'A0_cold', 0] 259s
+[   482s] 54/114 ['L4', 16, 'A0_cold', 1] 257s
+[   484s] 55/114 ['L4', 48, 'A0_cold', 1] 236s
+[   485s] 56/114 ['L4', 16, 'A3_goal_adjacent', 0] 265s
+[   489s] 57/114 ['F3', 32, 'A0_cold', 0] 112s
+[   489s] 58/114 ['L4', 16, 'A3_goal_adjacent', 1] 264s
+[   491s] 59/114 ['F2', 32, 'A0_cold', 0] 146s
+[   492s] 60/114 ['L4', 16, 'A4_full_route', 0] 269s
+[   498s] 61/114 ['L4', 16, 'A4_full_route', 1] 270s
+[   498s] 62/114 ['L4', 48, 'A4_full_route', 0] 259s
+[   501s] 63/114 ['L4', 48, 'A3_goal_adjacent', 1] 253s
+[   510s] 64/114 ['F3', 32, 'A2_pretrain_once', 0] 128s
+[   512s] 65/114 ['F2', 32, 'A2_pretrain_once', 0] 162s
+[   519s] 66/114 ['F2', 32, 'A3_goal_adjacent', 0] 168s
+[   519s] 67/114 ['L4', 48, 'A4_full_route', 1] 271s
+[   527s] 68/114 ['F2', 32, 'A5_matched_count', 0] 170s
+[   531s] 69/114 ['F2', 32, 'A4_full_route', 0] 176s
+[   575s] 70/114 ['F3', 32, 'A0_cold', 1] 93s
+[   581s] 71/114 ['F3', 32, 'A3_goal_adjacent', 0] 125s
+[   592s] 72/114 ['F3', 32, 'A3_goal_adjacent', 1] 107s
+[   594s] 73/114 ['F3', 32, 'A2_pretrain_once', 1] 110s
+[   605s] 74/114 ['F3', 32, 'A5_matched_count', 1] 116s
+[   609s] 75/114 ['F3', 32, 'A4_full_route', 0] 136s
+[   611s] 76/114 ['F2', 16, 'A0_cold', 0] 101s
+[   611s] 77/114 ['F3', 32, 'A4_full_route', 1] 122s
+[   613s] 78/114 ['F2', 32, 'A0_cold', 1] 122s
+[   614s] 79/114 ['F3', 32, 'A5_matched_count', 0] 134s
+[   620s] 80/114 ['F2', 16, 'A0_cold', 1] 90s
+[   627s] 81/114 ['F2', 32, 'A2_pretrain_once', 1] 135s
+[   635s] 82/114 ['F2', 16, 'A2_pretrain_once', 0] 122s
+[   635s] 83/114 ['F2', 16, 'A3_goal_adjacent', 0] 117s
+[   637s] 84/114 ['F2', 32, 'A3_goal_adjacent', 1] 139s
+[   640s] 85/114 ['F2', 16, 'A4_full_route', 0] 122s
+[   645s] 86/114 ['F2', 32, 'A5_matched_count', 1] 144s
+[   645s] 87/114 ['F2', 32, 'A4_full_route', 1] 147s
+[   646s] 88/114 ['F2', 16, 'A5_matched_count', 0] 120s
+[   672s] 89/114 ['F3', 16, 'A0_cold', 0] 58s
+[   672s] 90/114 ['F2', 16, 'A2_pretrain_once', 1] 97s
+[   672s] 91/114 ['F3', 16, 'A0_cold', 1] 67s
+[   681s] 92/114 ['F3', 16, 'A2_pretrain_once', 1] 72s
+[   681s] 93/114 ['F2', 16, 'A3_goal_adjacent', 1] 100s
+[   683s] 94/114 ['F3', 16, 'A2_pretrain_once', 0] 63s
+[   688s] 95/114 ['F3', 16, 'A3_goal_adjacent', 1] 77s
+[   689s] 96/114 ['F3', 16, 'A5_matched_count', 1] 76s
+[   690s] 97/114 ['F2', 16, 'A5_matched_count', 1] 96s
+[   690s] 98/114 ['F3', 16, 'A4_full_route', 1] 79s
+[   691s] 99/114 ['F2', 16, 'A4_full_route', 1] 99s
+[   691s] 100/114 ['F3', 16, 'A3_goal_adjacent', 0] 64s
+[   701s] 101/114 ['F3', 16, 'A5_matched_count', 0] 66s
+[   702s] 102/114 ['F3', 16, 'A4_full_route', 0] 67s
+[   709s] 103/114 ['L8', 16, 'A0_cold', 0] 402s
+[   716s] 104/114 ['L8', 48, 'A0_cold', 0] 383s
+[   719s] 105/114 ['L8', 48, 'A0_cold', 1] 383s
+[   719s] 106/114 ['L8', 16, 'A3_goal_adjacent', 0] 409s
+[   720s] 107/114 ['L8', 48, 'A3_goal_adjacent', 0] 385s
+[   722s] 108/114 ['L8', 16, 'A4_full_route', 0] 405s
+[   724s] 109/114 ['L8', 16, 'A0_cold', 1] 400s
+[   726s] 110/114 ['L8', 48, 'A3_goal_adjacent', 1] 390s
+[   728s] 111/114 ['L8', 48, 'A4_full_route', 0] 392s
+[   729s] 112/114 ['L8', 16, 'A3_goal_adjacent', 1] 402s
+[   731s] 113/114 ['L8', 16, 'A4_full_route', 1] 403s
+[   735s] 114/114 ['L8', 48, 'A4_full_route', 1] 391s
+{
+ "summed_unit_hours": {
+  "F2": 331.36189141642126,
+  "F3": 260.72084928386727,
+  "L4": 217.3717422951687,
+  "L8": 336.0391128767785
+ },
+ "wall_hours_at_workers": {
+  "F2": 10.68909327149746,
+  "F3": 8.410349976898944,
+  "L4": 7.011991686940926,
+  "L8": 10.839971383121888
+ },
+ "wall_hours_priority": {
+  "P1 (F2 + F3)": 19.0994432483964,
+  "P2 (depth L = 4, 8)": 17.851963070062812
+ }
+}
