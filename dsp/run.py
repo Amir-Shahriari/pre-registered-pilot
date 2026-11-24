@@ -59,9 +59,14 @@ def load_config(path: str, profile: str | None) -> tuple[dict, dict]:
 
 
 def seed_indices(cfg: dict, profile: str | None) -> list[int]:
+    """A profile's seed indices; else the config's explicit `seeds.indices` (amendment 3, the F3
+    thesis-rate sensitivity arm); else seeds first .. first + n - 1."""
     if profile:
         return list(cfg["profiles"][profile]["seed_indices"])
-    return list(range(cfg["seeds"]["first"], cfg["seeds"]["first"] + cfg["seeds"]["n"]))
+    S = cfg["seeds"]
+    if "indices" in S:
+        return [int(i) for i in S["indices"]]
+    return list(range(S["first"], S["first"] + S["n"]))
 
 
 def check_preregistered(required: tuple[str, ...] = ()) -> dict:

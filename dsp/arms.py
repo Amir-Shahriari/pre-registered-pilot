@@ -62,7 +62,9 @@ SELECT_SEED_OFFSET = 7919        # A5's draw stream: seed + offset, separate fro
 REQUIRED_ARMS = {"F1": PRIMARY_ARMS,
                  "F2": ("A0_cold", "A2_pretrain_once", "A3_goal_adjacent", "A4_full_route", "A5_matched_count"),
                  "F3": ("A0_cold", "A2_pretrain_once", "A3_goal_adjacent", "A4_full_route", "A5_matched_count"),
-                 "depth": ("A0_cold", "A3_goal_adjacent", "A4_full_route")}
+                 "depth": ("A0_cold", "A3_goal_adjacent", "A4_full_route"),
+                 # amendment 3: F3 at the thesis perturbation rates, secondary
+                 "F3_thesis_rates": ("A3_goal_adjacent", "A4_full_route")}
 
 
 def check_config(cfg: dict) -> None:
@@ -72,7 +74,8 @@ def check_config(cfg: dict) -> None:
         raise ValueError("pretrain_dqfd uses the thesis batch size; config differs")
     if not cfg["reward"]["mask_visited"]:
         raise ValueError("this design uses the visited-node mask for every arm")
-    design = "depth" if int(cfg.get("model", {}).get("n_layers", 2)) != 2 else cfg.get("family", "F1")
+    design = cfg.get("design") or ("depth" if int(cfg.get("model", {}).get("n_layers", 2)) != 2
+                                   else cfg.get("family", "F1"))
     need = REQUIRED_ARMS[design]
     if not set(need) <= set(cfg["arms"]) <= set(ARMS):
         raise ValueError(f"arms {cfg['arms']}: need {need}, allowed {ARMS}")

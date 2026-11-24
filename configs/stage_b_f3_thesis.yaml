@@ -1,0 +1,92 @@
+# Stage B, priority 1, secondary (amendment 3, prereg/amendments/2026-11-26_f3_thesis_rates.md):
+# F3 at the thesis perturbation rates. The same instances as configs/stage_b_f3.yaml (same places,
+# centres, queries, weights and calibration), for up to 20 seeds whose d = 16 and d = 48 instances
+# also pass the evaluation-feasibility rule at the thesis rates (scripts/build_f3_thesis_rates.py),
+# arms A3 and A4 only. Pairs with the main F3 units of the same seed indices: only the perturbation
+# rates differ.
+
+name: demo_signal_pilot_stage_b_f3_thesis_rates
+design: F3_thesis_rates
+family: F3                     # hop-ball subgraphs of OSM drive networks (dsp/families.py)
+results_dir: stage_b_f3_thesis
+instances_file: results/stage_b_f3_thesis/instances.json   # selected from results/stage_b_f3/instances.json
+
+places:                        # sampling frame and data (scripts/f3_fetch.py, data/f3/)
+  gazetteer: geonames_cities5000   # https://download.geonames.org/export/dump/cities5000.zip (CC BY 4.0)
+  country: AU
+  feature_class: P             # populated places
+  min_population: 5000
+  order_seed: 20261125         # one seeded permutation of the frame (sorted by geonameid first)
+  direction: forward           # experiment walks the permutation forward; dev profiles walk it backward
+  min_separation_km: 20.0      # a place is skipped if within this distance of an accepted place
+  bbox_half_m: 5000            # OSMnx drive network in the box centre +/- 5 km, simplified
+  max_places_tried: 400
+
+weights:                       # thesis edge-weight model AND the thesis perturbation rates (as F1 and F2)
+  max_distance: 30.0
+  max_time: 15.0
+  deactivate_prob: 0.15
+  node_deactivate_prob: 0.05
+
+diameters: [16, 48]
+
+instances:
+  master_seed: 20261125
+  max_attempts: 20             # centre nodes tried per (place, diameter): the k-th nearest node to
+                               # the place's gazetteer point, k = 0, 1, ...
+  eval_check_states: 20        # acceptance (dsp/instances._eval_ok): >= n_heldout_starts band candidates on
+  eval_min_share: 0.6          # the base graph, and in >= 60% of 20 perturbation states >= n_heldout_starts
+                               # of them active and able to reach the goal. The experiment redraws up to 21
+                               # states per evaluation: at 60%, all 21 fail with probability 0.4^21 = 4e-9
+
+seeds:                         # the selected seed indices of the main F3 design (filled from the selection)
+  indices: []
+
+arms: [A3_goal_adjacent, A4_full_route]
+
+model:
+  n_layers: 2                  # thesis GraphSAGE depth
+
+train:                         # = stage A (amendment 1)
+  n_iterations: 100
+  episodes_per_iteration: 200
+  grad_steps_per_episode: 4
+  batch_size: 64
+  hidden_dim: 64
+  lr: 1.0e-4
+  gamma: 0.99
+  target_update_interval: 100
+  epsilon_start: 0.40
+  epsilon_end: 0.05
+  epsilon_decay_iterations: 10
+  expert_ratio: 0.30
+  expert_fill: true
+  pre_seed_n_states: 3
+  pre_seed_k_paths: 3
+  oracle_pool: classical_only
+  her_k: 4
+  n_pretrain: 1000
+
+reward:
+  mask_visited: true
+  beta: 5.0
+  calib_paths: 25
+  calib_rng_seed: 7
+
+eval:
+  budgets: [300, 1000]
+  primary_budget: 300
+  n_heldout_starts: 40
+  heldout_band: [0.5, 1.0]
+  max_eval_redraws: 20
+  checkpoint_every: 1
+  primary_window: 10
+
+device: cpu
+runtime:
+  threads_per_run: 1
+  workers: 31
+
+selection:                     # scripts/build_f3_thesis_rates.py
+  max_seeds: 20                # the first seeds, in index order, whose d = 16 and d = 48 instances pass the
+                               # acceptance rule (eval_check_states, eval_min_share) at the thesis rates

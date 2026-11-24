@@ -37,8 +37,8 @@ SURFACE, INK, INK2, GRID = "#fcfcfb", "#1f1f1e", "#5f5e5a", "#e1e0d9"
 
 def expected_units(cfg: dict) -> list[tuple[int, int, str]]:
     from dsp.arms import arm_runs_at
-    first, n = cfg["seeds"]["first"], cfg["seeds"]["n"]
-    return [(D, s, a) for D in cfg["diameters"] for s in range(first, first + n)
+    from dsp.run import seed_indices
+    return [(D, s, a) for D in cfg["diameters"] for s in seed_indices(cfg, None)
             for a in cfg["arms"] if arm_runs_at(cfg, a, D)]
 
 
