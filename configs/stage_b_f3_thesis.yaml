@@ -41,7 +41,7 @@ instances:
                                # with probability 0.75^201 = 8e-26
 
 seeds:                         # the selected seed indices of the main F3 design (filled from the selection)
-  indices: []
+  indices: [0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 13, 15, 16, 18, 19, 20, 23, 24, 25]   # scripts/build_f3_thesis_rates.py at b7d377f
 
 arms: [A3_goal_adjacent, A4_full_route]
 
