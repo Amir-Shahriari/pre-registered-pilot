@@ -35,9 +35,10 @@ instances:
   max_attempts: 20             # centre nodes tried per (place, diameter): the k-th nearest node to
                                # the place's gazetteer point, k = 0, 1, ...
   eval_check_states: 20        # acceptance (dsp/instances._eval_ok): >= n_heldout_starts band candidates on
-  eval_min_share: 0.6          # the base graph, and in >= 60% of 20 perturbation states >= n_heldout_starts
-                               # of them active and able to reach the goal. The experiment redraws up to 21
-                               # states per evaluation: at 60%, all 21 fail with probability 0.4^21 = 4e-9
+  eval_min_share: 0.25         # this arm only (amendment 3): >= 25% of 20 perturbation states usable at the
+                               # thesis rates. At 60% only 4 of the 60 F3 seeds qualify (instances_rule060.json).
+                               # With up to 200 redraws per evaluation (eval.max_eval_redraws below), all fail
+                               # with probability 0.75^201 = 8e-26
 
 seeds:                         # the selected seed indices of the main F3 design (filled from the selection)
   indices: []
@@ -78,7 +79,7 @@ eval:
   primary_budget: 300
   n_heldout_starts: 40
   heldout_band: [0.5, 1.0]
-  max_eval_redraws: 20
+  max_eval_redraws: 200        # this arm only (amendment 3); the evaluation state is still the first qualifying one
   checkpoint_every: 1
   primary_window: 10
 

@@ -18,8 +18,15 @@ def test_sensitivity_config_differs_from_f3_only_where_declared():
     arms.check_config(c)
     assert c["weights"] == {k: a["grid"][k] for k in c["weights"]}      # the thesis rates
     assert c["arms"] == ["A3_goal_adjacent", "A4_full_route"] and c["diameters"] == [16, 48]
-    for k in ("family", "places", "instances", "model", "train", "reward", "eval", "device", "runtime"):
+    for k in ("family", "places", "model", "train", "reward", "device", "runtime"):
         assert c[k] == f3[k], k
+    # this arm only: a lower feasibility share with a higher redraw cap (amendment 3)
+    drop = lambda d, key: {k: v for k, v in d.items() if k != key}  # noqa: E731
+    assert drop(c["instances"], "eval_min_share") == drop(f3["instances"], "eval_min_share")
+    assert c["instances"]["eval_min_share"] == 0.25
+    assert drop(c["eval"], "max_eval_redraws") == drop(f3["eval"], "max_eval_redraws")
+    assert c["eval"]["max_eval_redraws"] == 200
+    assert (1 - c["instances"]["eval_min_share"]) ** (c["eval"]["max_eval_redraws"] + 1) < 1e-20
     assert instances_path(c, ROOT / "results" / "x", None) == ROOT / "results" / "stage_b_f3_thesis" / "instances.json"
 
 
