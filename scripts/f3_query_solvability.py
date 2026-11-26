@@ -63,7 +63,7 @@ def main() -> None:
     doc = {"meta": {"n_states": N_STATES, "configs": RATES, "created_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                     "stack": stack.stack_record(__import__("torch").device("cpu"))},
            "summary": sensitivity.solvability_summary(per), "per_instance": per}
-    OUT.write_text(json.dumps(doc, indent=1))
+    OUT.write_bytes(json.dumps(doc, indent=1).encode())      # LF, as .gitattributes stores it
     print(json.dumps(doc["summary"], indent=1))
 
 
