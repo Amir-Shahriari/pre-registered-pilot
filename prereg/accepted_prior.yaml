@@ -1,0 +1,24 @@
+# Amendment 4 (prereg/amendments/2026-11-26_preseed_cap_floor.md).
+# Units that ran under an earlier registration and that a registered analysis may still use.
+# dsp.report.check_units accepts such a unit only if:
+#   - its recorded registration equals prereg/SHA256SUMS at `commit` exactly (read from git and
+#     checked against `sha256sums_sha256`);
+#   - its config is listed under `configs`;
+#   - every file whose hash differs between that registration and the one in force is listed
+#     under `changed`, and no listed file is the unit's config.
+# Every change below leaves the F2 and F3 units' behaviour and inputs unchanged (reasons inline).
+- commit: c82d53b
+  sha256sums_sha256: 280a250a31e71c0382117817c191f2d63125d5f2f1d9f3196950dff1ca37a689
+  configs:
+    - configs/stage_b_f2.yaml
+    - configs/stage_b_f3.yaml
+  changed:
+    - dsp/arms.py                       # pre-seed cap read from train.max_preseed_states; default 20 = the value these units ran with
+    - dsp/report.py                     # check_units: this acceptance rule; analysis unchanged
+    - dsp/sensitivity.py                # floor guard and solvability for the sensitivity arm only
+    - configs/stage_b_f3_thesis.yaml    # sensitivity arm only: train.max_preseed_states 200
+    - prereg/amendments/2026-11-26_preseed_cap_floor.md   # added: amendment 4
+    - prereg/accepted_prior.yaml        # added: this file
+    - results/stage_b_f3_thesis/query_solvability.json    # added: topology only
+    - results/stage_b_f2/units.sha256   # added: manifest of the 900 F2 units (68f991c)
+    - results/stage_b_f3/units.sha256   # added: manifest of the 900 F3 units (68f991c)
