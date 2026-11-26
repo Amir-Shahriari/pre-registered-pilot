@@ -1,0 +1,352 @@
+{
+ "meta": {
+  "git_commit": "ea337872d00c5478fb8ec25855046d34834a72d6",
+  "git_dirty": false,
+  "sha256sums_sha256": "51506e33ea95fae81af07795b0e42bdb7c9215c76b0a843886c8629c98e3f551",
+  "units": {
+   "n_units": 80,
+   "unit_git_commits": {
+    "bd63025ceef83e7753a868e400a1f63e4bd012c8": 80
+   },
+   "devices": {
+    "cpu": 80
+   },
+   "registrations": {
+    "in_force": 80
+   },
+   "summed_unit_hours": 20.10957535392708
+  },
+  "main_f3_units": {
+   "n_units": 900,
+   "unit_git_commits": {
+    "c82d53be608a70a5232135bf2bc73858eeea57c5": 900
+   },
+   "devices": {
+    "cpu": 900
+   },
+   "registrations": {
+    "in_force": 0,
+    "earlier:c82d53b": 900
+   },
+   "summed_unit_hours": 225.58687928630246
+  },
+  "n_seeds": 20,
+  "margin": 0.1,
+  "floor": 0.1,
+  "registered": {
+   "prereg/pilot.yaml": "8e18a76c0f8ced784ac4b97a320a78a2127935780c01802deb3a60137149b52e",
+   "prereg/pilot.md": "06404cce00802441f852571bf20d97b282a61de3db0b6bd8ef4fadbba3d37d10",
+   "prereg/amendments/2026-11-22_seeds60_budget100.md": "9f3cdcaf558f3355708530a30ddf7c4880f65f6eeb6914729d64482736cbab81",
+   "prereg/amendments/2026-11-25_stage_b.md": "936b499041a684ec274d57abbb3a9bd555428e0acb26a00276f3600993e1ff35",
+   "prereg/amendments/2026-11-26_f3_thesis_rates.md": "d1366cd0ebb54440576b232957ed9d68b39b79f25c7bd1d17c0186c789178323",
+   "configs/stage_a.yaml": "4f7c50779e2dc89b593f01328a95aa1407db0cf7862fb3cb99766d7bd1ce54dc",
+   "results/stage_a/instances.json": "011c022aa641b39cca798d517449540f0a8e34ee991270a10537b4fa65419f16",
+   "results/stage_a/instances_check_a1.json": "bc07186af975f5126d8b00fd76b183b694e8a4554e0fe962f83ac5e8db0659b2",
+   "requirements-lock.txt": "2afcdd3e48c14ddda9842b65d58beb47f0c54829f9b3ef15b15cb6c6671a2694",
+   "reports/m2_budget_rule.md": "dbb90b33070584144fb3ce0017bf017faf29b83deabdbd8bb4ed65c8824bd80e",
+   "results/dev/dev_summary.json": "d80da78b715f2b568109f9f16dbd912176d280737a22021b664c29e3e08827a9",
+   "results/dev/power.json": "f5717e7e5ab10ed65e9b8959b0f6ca4473ee1182a8e7e6e25805ab2556797542",
+   "results/dev/power_n60.json": "e31a7da53d9697b4d1166c5829924fbd2559e7a7dbe14c016a5e53f4aeccd093",
+   "results/benchmark.json": "66f9854f96ad34fbc0691c8a5fcb9020036367c0e16f258176d49016d6af9e9c",
+   "results/runtime_estimate.json": "6b04a69556e64f9222605688818f18274449f69661a98ede323ee42551197cce",
+   "results/runtime_estimate_a1.json": "35d8128f4e521d5fa3e8940cbddbdf6fcaf07120cde12bb4c5adc0695498ce58",
+   "dsp/__init__.py": "7f2723d7ef8990e680ddb14786a675357a4ed5de324597062a3621c3fbdf61a4",
+   "dsp/analysis.py": "f246aa3d025eddf371b496025495b116015a7f1f6ba933894babd5776f829e04",
+   "dsp/arms.py": "8737df33f0cf6332e81ea3b76d8e400c11903a17acb74747e9546bd5742d1e68",
+   "dsp/demos.py": "2e4ce2146bb72acd4bc98c0eed690b66578bf5e5f1fdc41c582c58ead6fddc5d",
+   "dsp/device.py": "c636fad3ddce9abcc51e74957f0a6b3679c0664c13a2d2bdcd0d3dbc6d7ca186",
+   "dsp/evaluate.py": "faf99f0f2d2888f988bd3551e17283a57ec7c2eef8b1aa315061aeb6e3b4e77b",
+   "dsp/fastdqn.py": "060b8b7a4714b4bb947a2a820d1d6a3948401bf48df4edbf1f64c612fd4c073c",
+   "dsp/gpucheck.py": "a5fa21215a623e24d60d06a6a35454a7ca93fc369d2ab613cce96260ba748138",
+   "dsp/graphs.py": "195d1423516d6e837bccac93fc9576b7fc33359e44767c318b4a725c5e8698b4",
+   "dsp/instances.py": "1742c64fccffa9af7be4ddea56896e212ca518468db50c8c916fe5c4526658e9",
+   "dsp/reward.py": "f2d26ec5f58949eb385cc395df028568952f8bdbbf94b6f5d2a6c1bd86b12620",
+   "dsp/report.py": "fd9cbf9a7fc3b0bf316051e91fc9de903e3c352ffc2759bccb7eb9cbe0b694f3",
+   "dsp/run.py": "1b297e350fda6032632ed0126c6b16b8a217320fb309f6a3033d608eb14444f9",
+   "dsp/stack.py": "b454b85be7248427ed2eeea8efb1c66064ce6e2a1bf1660ce9ec6d80f9c85032",
+   "src/qwarm/__init__.py": "e5868020dc46293752ecb8bbd913ffc8dbce14bb969a6fa347adfec47c6a945e",
+   "src/qwarm/agents/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "src/qwarm/agents/gnn_dqn.py": "f86087254a3d733881d0d1b0c3a9bcf2811bbdbe02fa2f60a1231058263b7dd8",
+   "src/qwarm/agents/tabular_q.py": "a02b80beedced69d20ca78ae27d57f7c7794612b720e50babcf6a838c0f0d6bd",
+   "src/qwarm/env/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "src/qwarm/env/dynamic_graph.py": "d46488d0114656a18729b1cf2fe8fddcdb6c5f4f19def349681957ca941696ea",
+   "src/qwarm/env/pathfinding_env.py": "f420c775824898223532501f7713eb469f1de6e8b9934212dc3668555778a12b",
+   "src/qwarm/env/pyg_adapter.py": "2cdf644f8920b07fa7ab8c1ae8ab7eb2132502eb8f3e566b44185fbeecd8d08a",
+   "src/qwarm/eval/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "src/qwarm/eval/convergence_time.py": "1b79c6856f3d28d92955a8b624f7b26c704327b858c62f5bdc63fd778373af2d",
+   "src/qwarm/eval/fleet_benchmark.py": "bc4456658488b36c751530594422e94fe60c1bad9b0c1cd9f940d14f4fbc460c",
+   "src/qwarm/eval/geometry.py": "30bc085615d98f2c2cb25e9cb4aa4acf3d84ff82258648f5333b99d5894a3dc8",
+   "src/qwarm/eval/metrics.py": "7211cfc0d68803517ba1502cbbfcdc44ab615c79d9e17f201d8ba69d1cdf23ff",
+   "src/qwarm/eval/path_evaluator.py": "31a7fe2ac417d746843750bac63f30fe89e6e885fb65e6e9908911ef19242327",
+   "src/qwarm/eval/scenario_sampler.py": "07210858fae8754a0de04d0ac9715a6ced1a6345c536f5ccaa7b66774b7302a0",
+   "src/qwarm/eval/statistics.py": "a83673b33f563dfa65ae4ca7c62e1b1fbb298573377ab8a1e79e3bf1970bab02",
+   "src/qwarm/eval/transfer_benchmark.py": "604dc49f8071519c0d8ad3ed39e2c18b88d5122610406fb3d7e40e25c499a3f3",
+   "src/qwarm/experts/__init__.py": "333b2bcd45ddda469bb8f62d47965c23b708b972aac3d929f86d1e799ef4d5f2",
+   "src/qwarm/experts/library.py": "1841914f2e56e6b262fdc5e672cc155e8a1f901e225ed3d48bf8a520b142424f",
+   "src/qwarm/oracles/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "src/qwarm/oracles/_cost.py": "ae2c6b441f17816206824431af25a08b22a814e364ca1d73e4c873ccf86c0ade",
+   "src/qwarm/oracles/classical_astar.py": "12606ee1b9889c608f83b71c19a01e63c474ae388cd5136be082c33ebd0bb19a",
+   "src/qwarm/oracles/classical_dijkstra.py": "6b2bd01eab8d5693d9351ccd93d52a1d8d2c29a85321a28f5ba985609e082e38",
+   "src/qwarm/oracles/expert_cache.py": "054b6334d4175ec9cbb54d1c5aac5cd002adf3062eed3491880aefe1fd15785b",
+   "src/qwarm/oracles/faithful_qaoa.py": "30574b71e63dc7d9db42592370bccae7074d91624fba370a560a5258a1a6f600",
+   "src/qwarm/oracles/pool.py": "704dbc1c4f63479a5300d5dd641a1be58a788787fd8f133ed99d9734b3d5b326",
+   "src/qwarm/oracles/quantum_astar.py": "ddc40821bd32d4cad62db7cb0ffa89755bf1f2a37619e80ea473ee752ec4c093",
+   "src/qwarm/oracles/quantum_inspired_stochastic.py": "e69f44f906e526ced946bf9c3db2edb9e59a3310343b76ab31335aefdb4c064d",
+   "src/qwarm/oracles/quantum_modified_dijkstra.py": "4da6913fc0b0beabc0164baf6a8ddb46273accf2fdfd958e96119719a9c1a5cf",
+   "src/qwarm/replay/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "src/qwarm/replay/expert_library.py": "566f63ec3811c21419685d607182ef9fffd110c29855154d6aa7621bc5073a2f",
+   "src/qwarm/replay/expert_replay_buffer.py": "1d4690b4a840fdf857396c6649cbea4d7a0a9c30e1ac23288c9fa8a0fa39c0bf",
+   "src/qwarm/training/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "src/qwarm/training/expert_seeding.py": "0e1965380af6d4aa8f39d3aa75ecc4a865ed29725c40854795c42abff8cab23b",
+   "src/qwarm/training/her.py": "e40ef2dd043f21ab872826b6dddcc82125122587f08e8dc357377a318ab2c769",
+   "src/qwarm/training/train_gnn_dqn.py": "9f99175add9fbf39fa052c153a2ee58707eff0e07c8d3094d607429f2a87aaa4",
+   "src/qwarm/training/train_tabular.py": "48e0cecf0c5484843a5f050cd56feec76b1947c433ca21eaa389861966d92185",
+   "src/qwarm/utils/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "src/qwarm/utils/compile.py": "c0d3163c50c86ec6470d9cd24b716e975e56b9178b8833775a7a903e4f97767b",
+   "src/qwarm/utils/device.py": "7cd7ebbf597de7426a5a7bdaf9594ed123a2e22a8a577182b54cf48098d018c0",
+   "src/qwarm/utils/logging.py": "603cd23b506de58f6e0a34d1bba05c8b2873923d38135a7a61fbb17cd34b26d5",
+   "src/qwarm/utils/seeding.py": "a4191e93b8c065be983ffdb17280fae75bfc4ecbabe70e96d2d896a82d322209",
+   "vendor/thesis_scripts/run_goaladj_ablation.py": "e8a991248f5a6720a8a1e36ea487abbc40e81b6dec7a13067dfb9a7dffe7384a",
+   "vendor/thesis_scripts/run_persistence_ablation.py": "42c9778437fa9a38685c5f368ddccb5fcecfda02db15935b8156ae0f68a6b661",
+   "vendor/thesis_scripts/run_sweep_50x50.py": "f7d6b83025ccffbc1fa395d68d3dc6abf7e8f9543693179cd2d14978e44696db",
+   "configs/stage_b_f2.yaml": "d5e9887206a0b1f9260e346e6a5a0b1613323793f68b0339304c418c93b98179",
+   "configs/stage_b_f3.yaml": "7408d0de0dbf3a1439c9990606edca2b1f12e1fb89466c1d0900c3be40bf2a27",
+   "configs/stage_b_depth_L4.yaml": "33ecaf637f5b23393e9e2bb084cd9e31ad4160db0f369cee94bac12f7308a12f",
+   "configs/stage_b_depth_L8.yaml": "a46d255f206a365b2b6e0facdd76b4b4ffdf6c47eb2aa0ae4f65e79db45ccca9",
+   "results/stage_b_f2/instances.json": "84752da528da05295641b522a22199a593a780ef9457eff6b3feecffd81c0dad",
+   "results/stage_b_f3/instances.json": "f5861c1c7b0bcabe467588e3cca678cf2f0c1ce84577a318c4ebbc498cfae428",
+   "results/stage_a/units.sha256": "a8e567e7e3957403d2270648590c3b5d2b684186e852eb3d7c0d36af5129dce6",
+   "data/f3/manifest.json": "617e6cc1ee8260a49b44359558cdabea0c4a9405890225c2881620ab1bc4b783",
+   "data/f3/frame.tsv": "6751fb1089fc607763b022c51c321b3dfe670ce2cbd0e9cc5cc12dab9a74af5d",
+   "results/f3_connectivity.json": "f5154213396f54d5bb1002dfe78ff3235b77c092fa49b1ca1474a7680b7dde9b",
+   "results/power_b.json": "b5013a787d9ab8c398ac583ff3770544105a22e1c2d47a3d674e254f2449c498",
+   "results/runtime_estimate_b.json": "a18074ed1ddcc136c643ae9ccf90315fff6c67d33fe4751d7c7b527f617c2b92",
+   "results/bench_b/short_units.json": "ccc5237cb57681efc585a0e52756ffe57a4c3c62dcfe6514295dfaebe4c803ec",
+   "dsp/families.py": "fe57139cd2f43de6e6ed0b31c378516ba31f7d824967769b4a811eb4372d310a",
+   "dsp/depth.py": "d0f2fa3f3cf81d15f0238f2ba7319fad71cc654197a734782f76839701098972",
+   "dsp/depth_report.py": "5649c1d2662994450e89bf19aa8566b79ed385758ca4be02a7706eb8a1b39480",
+   "configs/stage_b_f3_thesis.yaml": "bff8ab7ac2cb076246177ee5cda92ec505526ea201de4dcdbba175cb872cbc36",
+   "results/stage_b_f3_thesis/instances.json": "7ed5f33c19b586fe824ee455f12a6c716cc7f72418e3b81197801133ac678e72",
+   "results/stage_b_f3_thesis/instances_rule060.json": "d4db2a8056fb4e29e806fdca74e3dcef9520daee1eb8fb0226708daddc3047f3",
+   "dsp/sensitivity.py": "1bf80b30f5d4525ec6af54e153b6fb0f366640d49cc3a31f6db22cd3ad1b7d70",
+   "prereg/amendments/2026-11-26_preseed_cap_floor.md": "60cf33c3c81b052221925a7ca33114b930d7e4ec799dc605084c6e3e4f2306d1",
+   "prereg/accepted_prior.yaml": "dd26e10ee975f7f49a340dfad353bb50357e7de424a9387b379a7940ba4db9ca",
+   "results/stage_b_f3_thesis/query_solvability.json": "15bef5d33b59f08f6c2e80557679eeb428b57ecb5858ca3987dadf8183243789",
+   "results/stage_b_f2/units.sha256": "6e39dfd32c2fb8d101880c10d1341458d888df9273ca2d03198cbeda0fa11fbd",
+   "results/stage_b_f3/units.sha256": "3a558f665d1462f3902d44a6d1f397f8f02de48d3c15facab1d13905da88b50e"
+  },
+  "analysed_utc": "2026-11-26T04:17:18Z"
+ },
+ "comparison": {
+  "16": {
+   "n": 20,
+   "thesis": {
+    "mean_A3": 0.17825,
+    "mean_A4": 0.359125,
+    "A3_minus_A4": {
+     "n": 20,
+     "mean": -0.18087499999999998,
+     "sd": 0.19049843727774554,
+     "se": 0.0425967455360519,
+     "p": 0.00043676544447551877,
+     "ci95": [
+      -0.2700310130464664,
+      -0.0917189869535336
+     ]
+    },
+    "tost": {
+     "n": 20,
+     "mean": -0.18087499999999998,
+     "sd": 0.19049843727774554,
+     "p_lower": 0.9635452224925122,
+     "p_upper": 1.302050912699282e-06,
+     "p_tost": 0.9635452224925122,
+     "ci90": [
+      -0.2545304303704137,
+      -0.10721956962958626
+     ]
+    },
+    "equivalent_unadjusted": false
+   },
+   "half": {
+    "mean_A3": 0.514,
+    "mean_A4": 0.570875,
+    "A3_minus_A4": {
+     "n": 20,
+     "mean": -0.05687500000000001,
+     "sd": 0.12065848662542075,
+     "se": 0.026980057815669,
+     "p": 0.048534938702425694,
+     "ci95": [
+      -0.11334490999752211,
+      -0.0004050900024779036
+     ]
+    }
+   },
+   "change_in_A3_minus_A4": {
+    "n": 20,
+    "mean": -0.12400000000000003,
+    "sd": 0.19412658648146933,
+    "se": 0.04340802436125571,
+    "p": 0.010095045249249177,
+    "ci95": [
+     -0.2148540391424501,
+     -0.033145960857549964
+    ]
+   },
+   "arm_change_thesis_minus_half": {
+    "A3_goal_adjacent": {
+     "n": 20,
+     "mean": -0.33575,
+     "sd": 0.18556474965841296,
+     "se": 0.04149353944639422,
+     "p": 1.4145780266603052e-07,
+     "ci95": [
+      -0.4225969761638431,
+      -0.24890302383615687
+     ]
+    },
+    "A4_full_route": {
+     "n": 20,
+     "mean": -0.21174999999999997,
+     "sd": 0.1688274188881091,
+     "se": 0.037750958509964384,
+     "p": 2.0779893281957866e-05,
+     "ci95": [
+      -0.29076366423832545,
+      -0.13273633576167448
+     ]
+    }
+   },
+   "reading": {
+    "equivalent": false,
+    "change_ci_includes_0": false,
+    "floor": false,
+    "halving_supported": false,
+    "label": "dependent on the perturbation rate"
+   }
+  },
+  "48": {
+   "n": 20,
+   "thesis": {
+    "mean_A3": 0.0,
+    "mean_A4": 0.011375,
+    "A3_minus_A4": {
+     "n": 20,
+     "mean": -0.011375,
+     "sd": 0.02135962435605034,
+     "se": 0.004776157203398873,
+     "p": 0.02784812244357597,
+     "ci95": [
+      -0.02137161191434936,
+      -0.0013783880856506406
+     ]
+    },
+    "tost": {
+     "n": 20,
+     "mean": -0.011375,
+     "sd": 0.02135962435605034,
+     "p_lower": 6.19190497750575e-14,
+     "p_upper": 9.60610752766844e-16,
+     "p_tost": 6.19190497750575e-14,
+     "ci90": [
+      -0.01963361013338113,
+      -0.003116389866618871
+     ]
+    },
+    "equivalent_unadjusted": true
+   },
+   "half": {
+    "mean_A3": 0.0022500000000000003,
+    "mean_A4": 0.07399999999999998,
+    "A3_minus_A4": {
+     "n": 20,
+     "mean": -0.07174999999999998,
+     "sd": 0.11650079060043463,
+     "se": 0.026050368721504034,
+     "p": 0.012617324708447859,
+     "ci95": [
+      -0.12627404836031375,
+      -0.017225951639686217
+     ]
+    }
+   },
+   "change_in_A3_minus_A4": {
+    "n": 20,
+    "mean": 0.060375,
+    "sd": 0.0994037321919263,
+    "se": 0.022227350239833136,
+    "p": 0.013700145630994504,
+    "ci95": [
+     0.013852621282270952,
+     0.10689737871772904
+    ]
+   },
+   "arm_change_thesis_minus_half": {
+    "A3_goal_adjacent": {
+     "n": 20,
+     "mean": -0.0022500000000000003,
+     "sd": 0.00697269109115208,
+     "se": 0.0015591411265923232,
+     "p": 0.1652768259945761,
+     "ci95": [
+      -0.005513319882175002,
+      0.0010133198821750023
+     ]
+    },
+    "A4_full_route": {
+     "n": 20,
+     "mean": -0.062625,
+     "sd": 0.0995531959094708,
+     "se": 0.02226077134309307,
+     "p": 0.011098584905512379,
+     "ci95": [
+      -0.10921732989077695,
+      -0.016032670109223053
+     ]
+    }
+   },
+   "reading": {
+    "equivalent": true,
+    "change_ci_includes_0": false,
+    "floor": true,
+    "halving_supported": false,
+    "label": "uninformative (both arms below 0.10)"
+   }
+  }
+ },
+ "query_solvability": {
+  "file": "results/stage_b_f3_thesis/query_solvability.json",
+  "n_states": 200,
+  "summary": {
+   "16": {
+    "thesis": {
+     "median": 0.3425,
+     "min": 0.125,
+     "max": 0.635,
+     "n_below_0.10": 0
+    },
+    "half": {
+     "median": 0.71,
+     "min": 0.335,
+     "max": 0.95,
+     "n_below_0.10": 0
+    }
+   },
+   "48": {
+    "thesis": {
+     "median": 0.095,
+     "min": 0.01,
+     "max": 0.635,
+     "n_below_0.10": 10
+    },
+    "half": {
+     "median": 0.5325,
+     "min": 0.2,
+     "max": 0.915,
+     "n_below_0.10": 0
+    }
+   }
+  }
+ }
+}
