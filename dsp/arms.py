@@ -94,17 +94,27 @@ def arm_runs_at(cfg: dict, arm: str, D: int) -> bool:
 MAX_PRESEED_STATES = 20
 
 
-def preseed_routes(g, oracles, queries, T: dict, k_paths: int, env_kwargs: dict) -> tuple[list, int]:
+def preseed_cap(T: dict) -> int:
+    """The fallback cap: MAX_PRESEED_STATES unless the train block sets max_preseed_states
+    (amendment 4: the F3 thesis-rate arm only, 200)."""
+    cap = int(T.get("max_preseed_states", MAX_PRESEED_STATES))
+    if cap < int(T["pre_seed_n_states"]):
+        raise ValueError(f"max_preseed_states {cap} < pre_seed_n_states {T['pre_seed_n_states']}")
+    return cap
+
+
+def preseed_routes(g, oracles, queries, T: dict, k_paths: int, env_kwargs: dict,
+                   max_states: int = MAX_PRESEED_STATES) -> tuple[list, int]:
     """The thesis pre-seed library over T["pre_seed_n_states"] perturbation states. If it is
     empty (the query is unsolvable in all of them, e.g. a corner goal cut off), the smallest
-    larger number of states, up to MAX_PRESEED_STATES, that yields at least one route. A no-op
+    larger number of states, up to max_states, that yields at least one route. A no-op
     whenever the thesis library is non-empty (every stage A instance). discover_all_paths
     restores the graph and its random state, so the training stream is unaffected."""
-    for n in range(int(T["pre_seed_n_states"]), MAX_PRESEED_STATES + 1):
+    for n in range(int(T["pre_seed_n_states"]), max_states + 1):
         lib = preseed_library(g, oracles, queries, n, k_paths, T["gamma"], env_kwargs)
         if lib:
             return lib, n
-    raise RuntimeError(f"no solver route in {MAX_PRESEED_STATES} perturbation states")
+    raise RuntimeError(f"no solver route in {max_states} perturbation states")
 
 
 def first_success(log: list[int]) -> int | None:
@@ -234,7 +244,8 @@ def run_arm(arm: str, inst: dict, cfg: dict, device: torch.device) -> dict:
         logs = train([], False, her_k=T["her_k"])
     else:
         oracles = build_oracle_pool(g.nodes, g.graph, T["oracle_pool"], seed)
-        lib, n_states = preseed_routes(g, oracles, queries, T, k_paths, env_kwargs)
+        lib, n_states = preseed_routes(g, oracles, queries, T, k_paths, env_kwargs,
+                                       max_states=preseed_cap(T))
         for entry in lib:
             buf.add_route(entry["transitions"], "preseed")
         extra["preseed_routes"] = len(lib)

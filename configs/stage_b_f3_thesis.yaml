@@ -63,6 +63,9 @@ train:                         # = stage A (amendment 1)
   expert_ratio: 0.30
   expert_fill: true
   pre_seed_n_states: 3
+  max_preseed_states: 200      # this arm only (amendment 4): the pre-seed fallback may look up to 200 states for a
+                               # first solver route (stage A default 20). At the thesis rates seeds 16 and 24 at d = 48
+                               # have their first route in states 29 and 41; all 40 instances have one by state 41
   pre_seed_k_paths: 3
   oracle_pool: classical_only
   her_k: 4

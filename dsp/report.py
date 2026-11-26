@@ -15,8 +15,10 @@ section 5, amendments 1 and 2).
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import pathlib
+import subprocess
 import time
 from collections import Counter
 
@@ -46,7 +48,43 @@ def unit_path(folder, D: int, seed: int, arm: str) -> pathlib.Path:
     return pathlib.Path(folder) / "units" / f"d{D}" / f"s{seed}_{arm}.json"
 
 
-def check_units(folder, cfg: dict, registered: dict, config_name: str = CONFIG) -> dict:
+ACCEPTED_PRIOR = "prereg/accepted_prior.yaml"
+
+
+def accepted_priors(registered: dict) -> list[dict]:
+    """Earlier registrations whose units an analysis may still use (amendment 4). Read only from
+    a file the registration in force covers; each entry's record is SHA256SUMS at its commit,
+    taken from git and checked against the hash the entry declares."""
+    if ACCEPTED_PRIOR not in registered:
+        return []
+    out = []
+    for e in yaml.safe_load((ROOT / ACCEPTED_PRIOR).read_text()):
+        blob = subprocess.check_output(["git", "show", f"{e['commit']}:prereg/SHA256SUMS"], cwd=ROOT)
+        if hashlib.sha256(blob).hexdigest() != e["sha256sums_sha256"]:
+            raise SystemExit(f"{ACCEPTED_PRIOR}: SHA256SUMS at {e['commit']} does not match its declared hash")
+        record = {line.split()[1]: line.split()[0] for line in blob.decode().splitlines() if line.strip()}
+        out.append({**e, "record": record, "changed": list(e["changed"])})
+    return out
+
+
+def _earlier_registration(prereg: dict, registered: dict, config_name: str, accepted: list[dict]) -> str | None:
+    """The commit of a declared earlier registration this unit ran under, or None. The unit's
+    record must equal it exactly, it must cover this config, and every file whose hash differs
+    from the registration in force must be declared as changed."""
+    for e in accepted:
+        if config_name not in e["configs"] or prereg != e["record"]:
+            continue
+        diff = {f for f in set(prereg) | set(registered) if prereg.get(f) != registered.get(f)}
+        if diff == set(e["changed"]) and config_name not in diff:
+            return e["commit"]
+    return None
+
+
+def check_units(folder, cfg: dict, registered: dict, config_name: str = CONFIG,
+                accepted: list[dict] | None = None) -> dict:
+    if accepted is None:
+        accepted = accepted_priors(registered)
+    regs = Counter({"in_force": 0})
     exp = expected_units(cfg)
     paths = {unit_path(folder, *u) for u in exp}
     missing = [u for u in exp if not unit_path(folder, *u).exists()]
@@ -62,8 +100,13 @@ def check_units(folder, cfg: dict, registered: dict, config_name: str = CONFIG) 
         row = u["row"]
         if u["mode"] != "experiment":
             raise SystemExit(f"{where}: not an experiment unit ({u['mode']})")
-        if u["prereg"] != registered:
-            raise SystemExit(f"{where}: ran under a different registration than the one in force")
+        if u["prereg"] == registered:
+            regs["in_force"] += 1
+        else:
+            prior = _earlier_registration(u["prereg"], registered, config_name, accepted)
+            if prior is None:
+                raise SystemExit(f"{where}: ran under a different registration than the one in force")
+            regs[f"earlier:{prior}"] += 1
         if u["config_sha256"] != registered[config_name]:
             raise SystemExit(f"{where}: config hash differs from the registered config")
         if u["stack"]["git_dirty"]:
@@ -76,7 +119,7 @@ def check_units(folder, cfg: dict, registered: dict, config_name: str = CONFIG) 
         devices[row["device_used"]] += 1
         wall += float(u.get("wall_s", 0.0))
     return {"n_units": len(exp), "unit_git_commits": dict(commits), "devices": dict(devices),
-            "summed_unit_hours": wall / 3600}
+            "registrations": dict(regs), "summed_unit_hours": wall / 3600}
 
 
 def _jsonable(o):

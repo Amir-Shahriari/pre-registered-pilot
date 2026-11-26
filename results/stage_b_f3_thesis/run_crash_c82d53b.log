@@ -1,0 +1,31 @@
+keep-awake: system sleep blocked while the command runs
+80 units | 31 workers | device cpu | 1 thread(s) per run | commit c82d53b | experiment
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "C:\Users\amirh\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\multiprocessing\pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amirh\Desktop\demo-signal-pilot\dsp\run.py", line 159, in _work
+    row = arms.run_arm(arm, inst, cfg, dev)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amirh\Desktop\demo-signal-pilot\dsp\arms.py", line 237, in run_arm
+    lib, n_states = preseed_routes(g, oracles, queries, T, k_paths, env_kwargs)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amirh\Desktop\demo-signal-pilot\dsp\arms.py", line 107, in preseed_routes
+    raise RuntimeError(f"no solver route in {MAX_PRESEED_STATES} perturbation states")
+RuntimeError: no solver route in 20 perturbation states
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\amirh\Desktop\demo-signal-pilot\dsp\run.py", line 258, in <module>
+    main()
+  File "C:\Users\amirh\Desktop\demo-signal-pilot\dsp\run.py", line 250, in main
+    for r in pool.imap_unordered(_work, tasks):
+  File "C:\Users\amirh\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\multiprocessing\pool.py", line 873, in next
+    raise value
+RuntimeError: no solver route in 20 perturbation states
