@@ -20,7 +20,8 @@ only.
 | Amendment 3: F3 at the thesis perturbation rates (secondary, 80 units); OSM extract provenance; run order | registered before any stage B unit (`prereg/amendments/2026-11-26_f3_thesis_rates.md`) |
 | Amendment 4: F3 thesis-rate arm crash (pre-seed cap 20), cap 200 and floor guard; units under an earlier registration | registered before any stage B outcome was read (`prereg/amendments/2026-11-26_preseed_cap_floor.md`, `bd63025`) |
 | Stage B priority 1 | done: F2 and F3 900 + 900 units (`68f991c`), F3 thesis-rate 80 units (`7f135f3`); registered analyses run once (`ad2710d`, `ea33787`, `7edf69a`); report `reports/stage_b_p1_report.md` |
-| Stage B priority 2 (depth) | queued only after the investigator approves |
+| Amendment 5: size-matched follow-up (F1 lattices at F2's node counts, 144 / 529 / 1,225; F3 at d = 16 with 200 iterations; primary readings (a) structure and (b) size; floor guard on every H1 reading; structural features) | design approved and committed (`83b16c7`); registered before any follow-up unit (`prereg/amendments/2026-11-27_size_matched_followup.md`); estimated 10.5 h on CPU |
+| Stage B priority 2 (depth) | deferred by amendment 5; runs only after the investigator approves |
 
 ## Layout
 
@@ -34,9 +35,13 @@ only.
   - `fastdqn.py`: the batched update, tested equal to the thesis agent.
   - `evaluate.py`, `reward.py`: thesis evaluation and reward calibration.
   - `run.py`: the resumable driver.
+  - `families.py`, `sensitivity.py`, `depth.py`, `depth_report.py`: stage B families, the F3
+    thesis-rate reading, the depth axis.
+  - `features.py`, `followup.py`: amendment 5's structural features and analyses
+    (`python -m dsp.followup f1s | f3l | features`).
 - `configs/stage_a.yaml`: the stage A design (60 iterations, CPU, 31 workers), plus the dev,
   smoke and bench profiles (dev instances only).
-- `prereg/`: the pre-registration (`pilot.md`, `pilot.yaml`, `SHA256SUMS` over 68 files).
+- `prereg/`: the pre-registration (`pilot.md`, `pilot.yaml`, `amendments/`, `SHA256SUMS`).
 - `scripts/dev_curves.py`, `scripts/power_table.py`, `scripts/benchmark_summary.py`,
   `scripts/runtime_estimate.py`: M2 budget rule, power, device benchmark, runtime estimate.
 - `scripts/verify_gpu.py`: writes `results/m0/gpu_check.json`.

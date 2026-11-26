@@ -28,6 +28,18 @@ def family(cfg: dict) -> str:
     return cfg.get("family", "F1")
 
 
+def f1_grid(cfg: dict, target: int) -> dict:
+    """The F1 lattice for target diameter `target`. Stage A and the depth axis: cfg["grid"] at
+    every diameter (25 x 25). Amendment 5 (F1-S): `grid.side_by_diameter` gives a square lattice
+    per diameter (12, 23, 35 at 16, 32, 48)."""
+    grid = dict(cfg["grid"])
+    sides = grid.pop("side_by_diameter", None)
+    if sides is None:
+        return grid
+    side = int({int(k): v for k, v in sides.items()}[int(target)])
+    return {**grid, "width": side, "height": side}
+
+
 def grid_seed_sequence(master_seed: int, seed_index: int, n: int) -> list[int]:
     return [int(x) for x in np.random.default_rng([master_seed, seed_index]).integers(0, 2**31, size=n)]
 
@@ -89,22 +101,26 @@ def make_instance(cfg: dict, seed_index: int, target: int) -> dict:
                            f"in {ic['max_attempts']} attempts")
     if family(cfg) != "F1":
         raise ValueError(f"make_instance: family {family(cfg)} is built per place (make_instances)")
+    grid = f1_grid(cfg, target)
     tried = []
     for attempt, gs in enumerate(grid_seed_sequence(ic["master_seed"], seed_index, ic["max_attempts"])):
-        res = chords_for_diameter(cfg["grid"], gs, target, max_chords=ic["max_chords"])
+        res = chords_for_diameter(grid, gs, target, max_chords=ic["max_chords"])
         tried.append({"grid_seed": gs, "n_chords": res["n_chords"], "diameter": res["diameter"]})
         if res["exact"]:
             break
     else:
         raise RuntimeError(f"seed index {seed_index}: no exact diameter {target} in "
                            f"{ic['max_attempts']} grid seeds")
-    g = build_f1(cfg["grid"], gs, res["n_chords"])
+    g = build_f1(grid, gs, res["n_chords"])
     rng = np.random.default_rng([ic["master_seed"], seed_index, target, 1])
     start, goal, hops = diametral_pair(g, rng)
-    return {"seed_index": seed_index, "target_diameter": target, "grid_seed": gs,
+    inst = {"seed_index": seed_index, "target_diameter": target, "grid_seed": gs,
             "attempt": attempt, "grid_seeds_tried": tried, "n_chords": res["n_chords"],
             "diameter": res["diameter"], **graph_summary(g), "start": start, "goal": goal,
             "query_hops": hops, "master_seed": ic["master_seed"]}
+    if "side_by_diameter" in cfg["grid"]:          # amendment 5: the instance records its lattice
+        inst["grid_side"] = int(grid["width"])
+    return inst
 
 
 def _f3_place(cfg: dict, gid: str) -> tuple[dict[int, dict] | None, dict]:
@@ -161,7 +177,10 @@ def make_f3_instances(cfg: dict, idxs: list[int]) -> tuple[list[dict], list[dict
 
 def build_instance_graph(cfg: dict, inst: dict):
     if family(cfg) == "F1":
-        return build_f1(cfg["grid"], inst["grid_seed"], inst["n_chords"])
+        grid = f1_grid(cfg, inst["target_diameter"])
+        if "grid_side" in inst and int(inst["grid_side"]) != int(grid["width"]):
+            raise ValueError(f"instance lattice side {inst['grid_side']} differs from the config's {grid['width']}")
+        return build_f1(grid, inst["grid_seed"], inst["n_chords"])
     from dsp.families import GeoDynamicGraph
     W = cfg["weights"]
     return GeoDynamicGraph(inst["graph"]["coords"], inst["graph"]["edges"],

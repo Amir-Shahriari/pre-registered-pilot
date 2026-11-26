@@ -1,0 +1,93 @@
+# Amendment 5 (prereg/amendments/2026-11-27_size_matched_followup.md): F3-L, road graphs at d = 16
+# with 200 iterations. The 60 F3 d = 16 instances and training seeds of configs/stage_b_f3.yaml,
+# read in place; arms A3 and A4. Only the budget (200 iterations, not 100), the diameters, the
+# arms and the results folder differ. Epsilon decays over the first 10 iterations and is then held,
+# so the extra 100 iterations only add training.
+
+name: demo_signal_pilot_followup_f3_long
+design: F3_long
+family: F3                     # hop-ball subgraphs of OSM drive networks (dsp/families.py)
+results_dir: followup_f3_long
+instances_file: results/stage_b_f3/instances.json   # F3's, unchanged (d = 16 used)
+
+places:                        # sampling frame and data (scripts/f3_fetch.py, data/f3/), as F3
+  gazetteer: geonames_cities5000   # https://download.geonames.org/export/dump/cities5000.zip (CC BY 4.0)
+  country: AU
+  feature_class: P             # populated places
+  min_population: 5000
+  order_seed: 20261125         # one seeded permutation of the frame (sorted by geonameid first)
+  direction: forward           # experiment walks the permutation forward; dev profiles walk it backward
+  min_separation_km: 20.0      # a place is skipped if within this distance of an accepted place
+  bbox_half_m: 5000            # OSMnx drive network in the box centre +/- 5 km, simplified
+  max_places_tried: 400
+
+weights:                       # as F3: thesis edge-weight model, perturbation at half the thesis rates
+  max_distance: 30.0
+  max_time: 15.0
+  deactivate_prob: 0.075
+  node_deactivate_prob: 0.025
+
+diameters: [16]                # of F3's instances
+
+instances:
+  master_seed: 20261125        # F3's (the instances file must carry it)
+  max_attempts: 20
+  eval_check_states: 20
+  eval_min_share: 0.6
+
+seeds:                         # seed index i: the i-th accepted F3 place, and the training seed
+  first: 0
+  n: 60
+
+arms: [A3_goal_adjacent, A4_full_route]
+
+model:
+  n_layers: 2                  # thesis GraphSAGE depth
+
+train:                         # = F3 (stage A, amendment 1) except the budget
+  n_iterations: 200            # amendment 5: 40,000 episodes (F3: 100)
+  episodes_per_iteration: 200
+  grad_steps_per_episode: 4
+  batch_size: 64
+  hidden_dim: 64
+  lr: 1.0e-4
+  gamma: 0.99
+  target_update_interval: 100
+  epsilon_start: 0.40
+  epsilon_end: 0.05
+  epsilon_decay_iterations: 10
+  expert_ratio: 0.30
+  expert_fill: true
+  pre_seed_n_states: 3
+  pre_seed_k_paths: 3
+  oracle_pool: classical_only
+  her_k: 4
+  n_pretrain: 1000
+
+reward:
+  mask_visited: true
+  beta: 5.0
+  calib_paths: 25
+  calib_rng_seed: 7
+
+eval:
+  budgets: [300, 1000]
+  primary_budget: 300
+  n_heldout_starts: 40
+  heldout_band: [0.5, 1.0]
+  max_eval_redraws: 20
+  checkpoint_every: 1
+  primary_window: 10           # primary metric: iterations 191-200
+
+device: cpu
+runtime:
+  threads_per_run: 1
+  workers: 31
+
+profiles:                      # dev places only (F3's bench instances, the frame walked backward): never test conditions
+  smoke:                       # pipeline check before registration, tiny budget, never analysed
+    instances_file: results/stage_b_f3_bench/instances.json
+    seed_indices: [0, 1]
+    n_iterations: 12
+    episodes_per_iteration: 20
+    checkpoint_every: 1

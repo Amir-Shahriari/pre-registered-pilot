@@ -1,0 +1,80 @@
+# Amendment 5 (prereg/amendments/2026-11-27_size_matched_followup.md): F1-S, lattices at F2's node
+# counts. Stage A's F1 mechanism (thesis DynamicGraph, nested shortcut chords, chord count chosen by
+# search on the exact hop diameter), perturbation, budget, reward, evaluation, agent and device.
+# Only the lattice side per diameter, the master seed, the attempts, the arms and the results
+# folder differ from configs/stage_a.yaml.
+
+name: demo_signal_pilot_followup_f1_sized
+design: F1_sized
+results_dir: followup_f1_sized
+
+grid:                          # F1: square lattice + random shortcuts (thesis DynamicGraph n_chords)
+  side_by_diameter: {16: 12, 32: 23, 48: 35}   # 144 / 529 / 1,225 nodes (F2 medians 147.5 / 528 / 1,217.5)
+  max_distance: 30.0
+  max_time: 15.0
+  deactivate_prob: 0.15        # per-iteration perturbation, thesis calibration (as stage A)
+  node_deactivate_prob: 0.05
+
+diameters: [16, 32, 48]        # targets; every instance hits its target exactly
+
+instances:
+  master_seed: 20261126        # not stage A's (20261122) and not a dev seed
+  max_attempts: 100            # grid seeds tried per (seed index, diameter); 35 x 35 hits d = 48 in ~17%
+  max_chords: 8000
+
+seeds:                         # seed index i: instance (master_seed, i, D), training seed i
+  first: 0
+  n: 60
+
+arms: [A0_cold, A3_goal_adjacent, A4_full_route, A5_matched_count]
+
+model:
+  n_layers: 2                  # thesis GraphSAGE depth
+
+train:                         # = stage A (amendment 1)
+  n_iterations: 100
+  episodes_per_iteration: 200
+  grad_steps_per_episode: 4
+  batch_size: 64
+  hidden_dim: 64
+  lr: 1.0e-4
+  gamma: 0.99
+  target_update_interval: 100
+  epsilon_start: 0.40
+  epsilon_end: 0.05
+  epsilon_decay_iterations: 10
+  expert_ratio: 0.30
+  expert_fill: true
+  pre_seed_n_states: 3
+  pre_seed_k_paths: 3
+  oracle_pool: classical_only
+  her_k: 4
+  n_pretrain: 1000
+
+reward:
+  mask_visited: true
+  beta: 5.0
+  calib_paths: 25
+  calib_rng_seed: 7
+
+eval:
+  budgets: [300, 1000]
+  primary_budget: 300
+  n_heldout_starts: 40
+  heldout_band: [0.5, 1.0]
+  max_eval_redraws: 20
+  checkpoint_every: 1
+  primary_window: 10
+
+device: cpu
+runtime:
+  threads_per_run: 1
+  workers: 31
+
+profiles:                      # dev instances (master seed differs from the experiment's): never test conditions
+  smoke:                       # pipeline check before registration, tiny budget, never analysed
+    master_seed: 99991126
+    seed_indices: [0, 1]
+    n_iterations: 10
+    episodes_per_iteration: 20
+    checkpoint_every: 1

@@ -1,0 +1,202 @@
+{
+ "instances": [
+  {
+   "seed_index": 0,
+   "target_diameter": 16,
+   "grid_seed": 1786347331,
+   "attempt": 0,
+   "grid_seeds_tried": [
+    {
+     "grid_seed": 1786347331,
+     "n_chords": 6,
+     "diameter": 16
+    }
+   ],
+   "n_chords": 6,
+   "diameter": 16,
+   "n_nodes": 144,
+   "n_edges": 270,
+   "mean_degree": 3.75,
+   "start": "Node_132",
+   "goal": "Node_49",
+   "query_hops": 16,
+   "master_seed": 99991126,
+   "grid_side": 12,
+   "calibration": {
+    "cost_scale": 10.640624746299727,
+    "E_Cstar_norm": 7.08,
+    "goal_bonus": 35.4,
+    "beta": 5.0,
+    "n_paths": 25,
+    "rng_seed": 7
+   }
+  },
+  {
+   "seed_index": 1,
+   "target_diameter": 16,
+   "grid_seed": 553888,
+   "attempt": 0,
+   "grid_seeds_tried": [
+    {
+     "grid_seed": 553888,
+     "n_chords": 7,
+     "diameter": 16
+    }
+   ],
+   "n_chords": 7,
+   "diameter": 16,
+   "n_nodes": 144,
+   "n_edges": 270,
+   "mean_degree": 3.75,
+   "start": "Node_109",
+   "goal": "Node_12",
+   "query_hops": 16,
+   "master_seed": 99991126,
+   "grid_side": 12,
+   "calibration": {
+    "cost_scale": 9.801190063457122,
+    "E_Cstar_norm": 7.119999999999999,
+    "goal_bonus": 35.599999999999994,
+    "beta": 5.0,
+    "n_paths": 25,
+    "rng_seed": 7
+   }
+  },
+  {
+   "seed_index": 0,
+   "target_diameter": 32,
+   "grid_seed": 1786347331,
+   "attempt": 0,
+   "grid_seeds_tried": [
+    {
+     "grid_seed": 1786347331,
+     "n_chords": 4,
+     "diameter": 32
+    }
+   ],
+   "n_chords": 4,
+   "diameter": 32,
+   "n_nodes": 529,
+   "n_edges": 1016,
+   "mean_degree": 3.8412098298676747,
+   "start": "Node_11",
+   "goal": "Node_527",
+   "query_hops": 32,
+   "master_seed": 99991126,
+   "grid_side": 23,
+   "calibration": {
+    "cost_scale": 10.847846692328718,
+    "E_Cstar_norm": 14.24,
+    "goal_bonus": 71.2,
+    "beta": 5.0,
+    "n_paths": 25,
+    "rng_seed": 7
+   }
+  },
+  {
+   "seed_index": 1,
+   "target_diameter": 32,
+   "grid_seed": 553888,
+   "attempt": 0,
+   "grid_seeds_tried": [
+    {
+     "grid_seed": 553888,
+     "n_chords": 3,
+     "diameter": 32
+    }
+   ],
+   "n_chords": 3,
+   "diameter": 32,
+   "n_nodes": 529,
+   "n_edges": 1015,
+   "mean_degree": 3.8374291115311907,
+   "start": "Node_23",
+   "goal": "Node_507",
+   "query_hops": 32,
+   "master_seed": 99991126,
+   "grid_side": 23,
+   "calibration": {
+    "cost_scale": 9.647418457198887,
+    "E_Cstar_norm": 16.320000000000004,
+    "goal_bonus": 81.60000000000002,
+    "beta": 5.0,
+    "n_paths": 25,
+    "rng_seed": 7
+   }
+  },
+  {
+   "seed_index": 0,
+   "target_diameter": 48,
+   "grid_seed": 1917027017,
+   "attempt": 1,
+   "grid_seeds_tried": [
+    {
+     "grid_seed": 1786347331,
+     "n_chords": 5,
+     "diameter": 44
+    },
+    {
+     "grid_seed": 1917027017,
+     "n_chords": 4,
+     "diameter": 48
+    }
+   ],
+   "n_chords": 4,
+   "diameter": 48,
+   "n_nodes": 1225,
+   "n_edges": 2384,
+   "mean_degree": 3.8922448979591837,
+   "start": "Node_701",
+   "goal": "Node_1225",
+   "query_hops": 48,
+   "master_seed": 99991126,
+   "grid_side": 35,
+   "calibration": {
+    "cost_scale": 10.03971853477356,
+    "E_Cstar_norm": 20.759999999999994,
+    "goal_bonus": 103.79999999999997,
+    "beta": 5.0,
+    "n_paths": 25,
+    "rng_seed": 7
+   }
+  },
+  {
+   "seed_index": 1,
+   "target_diameter": 48,
+   "grid_seed": 193385564,
+   "attempt": 1,
+   "grid_seeds_tried": [
+    {
+     "grid_seed": 553888,
+     "n_chords": 3,
+     "diameter": 43
+    },
+    {
+     "grid_seed": 193385564,
+     "n_chords": 4,
+     "diameter": 48
+    }
+   ],
+   "n_chords": 4,
+   "diameter": 48,
+   "n_nodes": 1225,
+   "n_edges": 2384,
+   "mean_degree": 3.8922448979591837,
+   "start": "Node_525",
+   "goal": "Node_1191",
+   "query_hops": 48,
+   "master_seed": 99991126,
+   "grid_side": 35,
+   "calibration": {
+    "cost_scale": 9.57861838138412,
+    "E_Cstar_norm": 24.199999999999996,
+    "goal_bonus": 120.99999999999997,
+    "beta": 5.0,
+    "n_paths": 25,
+    "rng_seed": 7
+   }
+  }
+ ],
+ "git_commit": "83b16c77a18fa38d699901b79144acac09fb55ba",
+ "git_dirty": true
+}

@@ -1,0 +1,75 @@
+{
+ "meta": {
+  "n_states": 20,
+  "n_heldout_starts": 40,
+  "git_commit": "83b16c77a18fa38d699901b79144acac09fb55ba",
+  "git_dirty": true
+ },
+ "all_ok": true,
+ "min_share_states_ok": 0.85,
+ "worst": {
+  "D": 32,
+  "seed": 1,
+  "n_nodes": 529,
+  "n_chords": 3,
+  "band_candidates_base": 372,
+  "min_state_count": 0,
+  "share_states_ok": 0.85
+ },
+ "rows": [
+  {
+   "D": 16,
+   "seed": 0,
+   "n_nodes": 144,
+   "n_chords": 6,
+   "band_candidates_base": 84,
+   "min_state_count": 76,
+   "share_states_ok": 1.0
+  },
+  {
+   "D": 16,
+   "seed": 1,
+   "n_nodes": 144,
+   "n_chords": 7,
+   "band_candidates_base": 100,
+   "min_state_count": 0,
+   "share_states_ok": 0.95
+  },
+  {
+   "D": 32,
+   "seed": 0,
+   "n_nodes": 529,
+   "n_chords": 4,
+   "band_candidates_base": 350,
+   "min_state_count": 0,
+   "share_states_ok": 0.95
+  },
+  {
+   "D": 32,
+   "seed": 1,
+   "n_nodes": 529,
+   "n_chords": 3,
+   "band_candidates_base": 372,
+   "min_state_count": 0,
+   "share_states_ok": 0.85
+  },
+  {
+   "D": 48,
+   "seed": 0,
+   "n_nodes": 1225,
+   "n_chords": 4,
+   "band_candidates_base": 924,
+   "min_state_count": 0,
+   "share_states_ok": 0.9
+  },
+  {
+   "D": 48,
+   "seed": 1,
+   "n_nodes": 1225,
+   "n_chords": 4,
+   "band_candidates_base": 916,
+   "min_state_count": 860,
+   "share_states_ok": 1.0
+  }
+ ]
+}
