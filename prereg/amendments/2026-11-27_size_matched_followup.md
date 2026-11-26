@@ -1,8 +1,10 @@
 # Amendment 5 (2026-11-27): size-matched follow-up, a floor guard for every H1 reading, structural features
 
-- **Status:** approved by the investigator on 2026-11-27. This text fixes the design before any
-  code for it is written. It counts as registered once `prereg/SHA256SUMS` covers it, together
-  with the code, configs, instances and features. That happens before any F1-S or F3-L unit runs.
+- **Status: registered.** The investigator approved on 2026-11-27, and the design was committed
+  at `83b16c7` before any code for it was written. `prereg/SHA256SUMS` covers this text, the code,
+  both configs, the F1-S instances and the features in the registration commit, before any F1-S
+  or F3-L unit ran.
+- **Implementation:** see section 8.
 - **Replaces priority 2 as the next step.** The depth axis (amendment 2) is deferred, not
   withdrawn. It stays registered and runs only if the investigator approves it later. It makes no
   H1 equivalence reading, so the floor guard (section 2.3) does not change it.
@@ -289,6 +291,38 @@ Building instances and features takes under 30 minutes.
 6. Run each analysis once, from a clean tree: `python -m dsp.followup f1s`, then `f3l`, then
    `features`.
 7. Stop and report. Then make the shareable page for the supervisor.
+
+## 8. Implementation (before registration)
+
+**Code at `3126264`**
+- `dsp/instances.py`: `grid.side_by_diameter` gives the lattice per diameter. Configs without it
+  build exactly as before, which a test checks on a stage A instance.
+- `dsp/arms.py`: the required arms of the `F1_sized` and `F3_long` designs.
+- `dsp/features.py` and `dsp/followup.py`.
+- `scripts/structural_features.py` and `scripts/f1s_eval_check.py`.
+
+**Tests**
+- `tests/test_amendment5.py`: 29 tests, all passing.
+- Full suite: 317 passed and 1 failed. The failure is the GPU timing test
+  `tests_thesis/test_batch_infer.py::test_batch_infer_gpu2_1000q_under_100ms`, which has failed
+  since M1.
+
+**Smoke run** (dev instances only, master seed 99991126 and F3's backward-walk bench places):
+- 24 F1-S units at 10 iterations and 4 F3-L units at 12 iterations (`results/followup_*_smoke`);
+- the F1-S analysis run end to end on them, with the manifest-verified F1, F2 and F3 units.
+
+**F1-S instances** (`results/followup_f1_sized/instances.json`, built from the clean tree at
+`3126264`):
+- all 180 hit their diameter exactly;
+- 2–10 chords, median 4, at every D;
+- at most 14 of the 100 grid-seed attempts were needed.
+
+**Held-out feasibility** (`results/followup_f1_sized/eval_check.json`):
+- every instance has at least 55 band candidates;
+- at least 75% of perturbation states are usable, so all 21 draws of an evaluation fail with
+  probability below 10⁻¹².
+
+**Features:** `results/followup_features/features.json`, 820 instances, from the same clean tree.
 
 ## Machine-readable summary
 
