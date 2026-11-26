@@ -18,9 +18,8 @@ only.
 | M3 stage A run and pre-registered analysis | done: 1,560 units (`633b5bf`), analysis run once (`2668272`); report `reports/m3_report.md` |
 | Amendment 2: stage B (F2 random geometric and F3 OSM roads; depth axis L = 4, 8) | registered before any stage B unit (`prereg/amendments/2026-11-25_stage_b.md`); code at `578453d`; estimated 19 h (priority 1) and 18 h (priority 2) on CPU |
 | Amendment 3: F3 at the thesis perturbation rates (secondary, 80 units); OSM extract provenance; run order | registered before any stage B unit (`prereg/amendments/2026-11-26_f3_thesis_rates.md`) |
-| Stage B priority 1: F2 and F3 units | done: 900 + 900 units at `c82d53b`, committed with manifests (`68f991c`); not yet analysed |
-| Amendment 4: F3 thesis-rate arm crash (pre-seed cap 20), cap 200 and floor guard; units under an earlier registration | registered before any stage B outcome was read (`prereg/amendments/2026-11-26_preseed_cap_floor.md`) |
-| Stage B priority 1: F3 thesis-rate units (80), then the three registered analyses | next |
+| Amendment 4: F3 thesis-rate arm crash (pre-seed cap 20), cap 200 and floor guard; units under an earlier registration | registered before any stage B outcome was read (`prereg/amendments/2026-11-26_preseed_cap_floor.md`, `bd63025`) |
+| Stage B priority 1 | done: F2 and F3 900 + 900 units (`68f991c`), F3 thesis-rate 80 units (`7f135f3`); registered analyses run once (`ad2710d`, `ea33787`, `7edf69a`); report `reports/stage_b_p1_report.md` |
 | Stage B priority 2 (depth) | queued only after the investigator approves |
 
 ## Layout
