@@ -233,7 +233,7 @@ The pitch (`proposal_pitch.md`, not under git) was not edited. Flagged for your 
    - "Full routes reached more held-out starts" remains true.
    - "A goal signal alone was not enough on roads" now depends on the budget, at least at d = 16.
 4. **Claim 4** ("4–7% cheaper routes") is about stage A's lattice. On size-matched lattices it is
-   6–8%, within the 4–11% stated for all families.
+   6–8%. Across all families, full routes were cheaper in 9 of 11 testable cells (4–11%).
 5. **"Next: a size-matched follow-up (under way)"** is now done and needs updating.
 6. **Supported:** "What they need to contain depends on the graph." Reading (a) shows a
    structure effect at d = 32 that size does not explain.

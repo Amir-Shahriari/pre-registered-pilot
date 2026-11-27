@@ -37,7 +37,7 @@ unchanged at `6e81cde`:
   the only term whose coefficient excludes 0.
 
 So route multiplicity, as measured here, describes the families. It does not explain why one graph
-in a cell needs full routes more than another.
+in a cell benefits from full routes more than another.
 
 ## 1. The four features (base graph, training query s → t)
 
