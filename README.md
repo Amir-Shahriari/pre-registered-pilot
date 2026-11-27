@@ -20,7 +20,7 @@ only.
 | Amendment 3: F3 at the thesis perturbation rates (secondary, 80 units); OSM extract provenance; run order | registered before any stage B unit (`prereg/amendments/2026-11-26_f3_thesis_rates.md`) |
 | Amendment 4: F3 thesis-rate arm crash (pre-seed cap 20), cap 200 and floor guard; units under an earlier registration | registered before any stage B outcome was read (`prereg/amendments/2026-11-26_preseed_cap_floor.md`, `bd63025`) |
 | Stage B priority 1 | done: F2 and F3 900 + 900 units (`68f991c`), F3 thesis-rate 80 units (`7f135f3`); registered analyses run once (`ad2710d`, `ea33787`, `7edf69a`); report `reports/stage_b_p1_report.md` |
-| Amendment 5: size-matched follow-up (F1 lattices at F2's node counts, 144 / 529 / 1,225; F3 at d = 16 with 200 iterations; primary readings (a) structure and (b) size; floor guard on every H1 reading; structural features) | design approved and committed (`83b16c7`); registered before any follow-up unit (`prereg/amendments/2026-11-27_size_matched_followup.md`); estimated 10.5 h on CPU |
+| Amendment 5: size-matched follow-up (F1 lattices at F2's node counts, 144 / 529 / 1,225; F3 at d = 16 with 200 iterations; primary readings (a) structure and (b) size; floor guard on every H1 reading; structural features) | done: registered before any follow-up unit (`prereg/amendments/2026-11-27_size_matched_followup.md`, `64b9545`); F1-S 720 + F3-L 120 units (`823ae19`); analyses run once (`448b6e8`, `f5231f3`, `98fc53c`); report `reports/followup_a5_report.md` |
 | Stage B priority 2 (depth) | deferred by amendment 5; runs only after the investigator approves |
 
 ## Layout
