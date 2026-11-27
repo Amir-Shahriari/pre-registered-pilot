@@ -1,8 +1,8 @@
 # Amendment 6 (2026-11-27): route-level features and the A4 − A3 gap (exploratory, no training)
 
-- **Status: design and code committed; registration pending.** Registration adds this text, the
-  code and the features file to `prereg/SHA256SUMS` before any route feature is related to any
-  outcome.
+- **Status: registered.** The design and code were committed at `9109fc8`. `prereg/SHA256SUMS`
+  covers this text, the code and the features file in the registration commit, before any route
+  feature is related to any outcome.
 - **No new training runs.** Every outcome comes from units already analysed, read through their
   registered SHA-256 manifests.
 - **Exploratory throughout.** There is no confirmatory claim and no multiplicity correction. The
@@ -154,3 +154,24 @@ The reading is computed by the code from the analysis output. The report states 
    whose hash then differs. Commit and push.
 4. Run `python -m dsp.route_analysis` once from the clean tree. Commit its output unchanged.
 5. Report, then stop.
+
+## 7. Implementation (before registration)
+
+**Code at `9109fc8`:**
+- `dsp/routes.py`: the four features;
+- `dsp/route_analysis.py`: analyses (a)–(d) and the reading;
+- `scripts/route_features.py`: writes the features file.
+
+**Tests:**
+- `tests/test_amendment6.py`: 13 tests, all passing. Among them:
+  - known values on hand-built graphs;
+  - the training route equals the environment's own solver route on a dev lattice;
+  - the parametrised analyses reproduce amendment 5's functions exactly.
+- **Full suite:** 330 passed. The GPU timing test that has failed since M1 was deselected.
+
+**Features:** `results/route_features/features.json`, 820 instances.
+- **Provenance:** written from the clean tree at `9109fc8` in 7 s. It records the stack and the
+  hash of every instance file it read.
+- **Values looked at:** only per-cell medians, with no outcomes.
+- **A ceiling:** `heldout_route_sharing` is at its ceiling of 1 in the median F2 and F3 cell, so
+  it can carry little within-cell signal there.

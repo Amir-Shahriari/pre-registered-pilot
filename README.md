@@ -21,6 +21,7 @@ only.
 | Amendment 4: F3 thesis-rate arm crash (pre-seed cap 20), cap 200 and floor guard; units under an earlier registration | registered before any stage B outcome was read (`prereg/amendments/2026-11-26_preseed_cap_floor.md`, `bd63025`) |
 | Stage B priority 1 | done: F2 and F3 900 + 900 units (`68f991c`), F3 thesis-rate 80 units (`7f135f3`); registered analyses run once (`ad2710d`, `ea33787`, `7edf69a`); report `reports/stage_b_p1_report.md` |
 | Amendment 5: size-matched follow-up (F1 lattices at F2's node counts, 144 / 529 / 1,225; F3 at d = 16 with 200 iterations; primary readings (a) structure and (b) size; floor guard on every H1 reading; structural features) | done: registered before any follow-up unit (`prereg/amendments/2026-11-27_size_matched_followup.md`, `64b9545`); F1-S 720 + F3-L 120 units (`823ae19`); analyses run once (`448b6e8`, `f5231f3`, `98fc53c`); report `reports/followup_a5_report.md` |
+| Amendment 6: route-level features (path multiplicity) against the gap; exploratory, no training | registered before any route feature was related to an outcome (`prereg/amendments/2026-11-27_route_features.md`); code at `9109fc8` |
 | Stage B priority 2 (depth) | deferred by amendment 5; runs only after the investigator approves |
 
 ## Layout
@@ -39,6 +40,8 @@ only.
     thesis-rate reading, the depth axis.
   - `features.py`, `followup.py`: amendment 5's structural features and analyses
     (`python -m dsp.followup f1s | f3l | features`).
+  - `routes.py`, `route_analysis.py`: amendment 6's route-level features and analysis
+    (`python -m dsp.route_analysis`).
 - `configs/stage_a.yaml`: the stage A design (60 iterations, CPU, 31 workers), plus the dev,
   smoke and bench profiles (dev instances only).
 - `prereg/`: the pre-registration (`pilot.md`, `pilot.yaml`, `amendments/`, `SHA256SUMS`).

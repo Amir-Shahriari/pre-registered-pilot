@@ -8,6 +8,7 @@
 #     under `changed`, and no listed file is the unit's config.
 # Every change below leaves the F2 and F3 units' behaviour and inputs unchanged (reasons inline).
 # Amendment 5 (prereg/amendments/2026-11-27_size_matched_followup.md) extends the list below.
+# Amendment 6 (prereg/amendments/2026-11-27_route_features.md) extends it again (analysis only).
 - commit: c82d53b
   sha256sums_sha256: 280a250a31e71c0382117817c191f2d63125d5f2f1d9f3196950dff1ca37a689
   configs:
@@ -34,3 +35,9 @@
     - results/followup_f1_sized/instances.json # added: F1-S instances (topology only)
     - results/followup_features/features.json # added: structural features (topology only)
     - results/stage_b_f3_thesis/units.sha256 # added: manifest of the 80 thesis-rate units (7f135f3)
+    - dsp/route_analysis.py               # added: amendment 6 analysis
+    - dsp/routes.py                       # added: amendment 6, route-level features (base graph only)
+    - prereg/amendments/2026-11-27_route_features.md # added: amendment 6
+    - results/followup_f1_sized/units.sha256 # added: manifest of the 720 F1-S units (823ae19)
+    - results/followup_features/analysis.json # added: amendment 5 feature analysis (98fc53c), amendment 6's baselines
+    - results/route_features/features.json # added: route-level features (base graph only)
