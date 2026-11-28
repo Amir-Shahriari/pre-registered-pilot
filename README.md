@@ -22,7 +22,8 @@ only.
 | Stage B priority 1 | done: F2 and F3 900 + 900 units (`68f991c`), F3 thesis-rate 80 units (`7f135f3`); registered analyses run once (`ad2710d`, `ea33787`, `7edf69a`); report `reports/stage_b_p1_report.md` |
 | Amendment 5: size-matched follow-up (F1 lattices at F2's node counts, 144 / 529 / 1,225; F3 at d = 16 with 200 iterations; primary readings (a) structure and (b) size; floor guard on every H1 reading; structural features) | done: registered before any follow-up unit (`prereg/amendments/2026-11-27_size_matched_followup.md`, `64b9545`); F1-S 720 + F3-L 120 units (`823ae19`); analyses run once (`448b6e8`, `f5231f3`, `98fc53c`); report `reports/followup_a5_report.md` |
 | Amendment 6: route-level features (path multiplicity) against the gap; exploratory, no training | done: registered before any route feature was related to an outcome (`prereg/amendments/2026-11-27_route_features.md`, `10bc3e9`); analysis run once (`6e81cde`); reading "path multiplicity does not explain the gap"; report `reports/amendment6_report.md` |
-| Stage B priority 2 (depth) | deferred by amendment 5; runs only after the investigator approves |
+| Stage B priority 2 (depth on the 625-node lattice) | withdrawn by amendment 8, never run |
+| Amendment 8: depth axis retargeted to F2 and F1-S at d = 32 (L = 2, 4, 8; A3, A4; 120 seeds; P1 F2 slope per doubling, P2 F2 minus F1-S, Holm; substitution only if A3 rises) | approved 2026-11-29 (`prereg/amendments/2026-11-29_depth_retargeted.md`); 1,200 new units, about 24 h on CPU |
 
 ## Layout
 
@@ -42,6 +43,8 @@ only.
     (`python -m dsp.followup f1s | f3l | features`).
   - `routes.py`, `route_analysis.py`: amendment 6's route-level features and analysis
     (`python -m dsp.route_analysis`).
+  - `depth_followup.py`: amendment 8's depth analysis (`python -m dsp.depth_followup`); instances
+    from `scripts/depth_instances.py`.
 - `configs/stage_a.yaml`: the stage A design (60 iterations, CPU, 31 workers), plus the dev,
   smoke and bench profiles (dev instances only).
 - `prereg/`: the pre-registration (`pilot.md`, `pilot.yaml`, `amendments/`, `SHA256SUMS`).

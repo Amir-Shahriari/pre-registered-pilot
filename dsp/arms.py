@@ -67,7 +67,9 @@ REQUIRED_ARMS = {"F1": PRIMARY_ARMS,
                  "F3_thesis_rates": ("A3_goal_adjacent", "A4_full_route"),
                  # amendment 5: F1 lattices at F2's node counts, and F3 d = 16 at 200 iterations
                  "F1_sized": ("A0_cold", "A3_goal_adjacent", "A4_full_route", "A5_matched_count"),
-                 "F3_long": ("A3_goal_adjacent", "A4_full_route")}
+                 "F3_long": ("A3_goal_adjacent", "A4_full_route"),
+                 # amendment 8: the depth axis retargeted to F2 and F1-S at d = 32
+                 "depth_followup": ("A3_goal_adjacent", "A4_full_route")}
 
 
 def check_config(cfg: dict) -> None:
