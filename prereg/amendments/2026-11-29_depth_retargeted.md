@@ -231,6 +231,23 @@ With 60 seeds (ρ = 0) these would be 0.089, 0.73 / 0.21 and 0.35. A null would 
 4. **Failures:** as stage A. A crashed unit is rerun from scratch. A unit that fails twice is
    reported and handled under `pilot.md` section 7.
 
+## Registration facts (topology and dev only, before any amendment 8 unit)
+
+- **Instances** were built at `bb21d27` from a clean tree (`scripts/depth_instances.py`).
+  - **F2:** 120 instances with 283–730 nodes (seeds 60–119: 362–730). Seeds 0–59 equal stage B's
+    d = 32 instances.
+  - **F1-S:** 120 instances, all with 529 nodes and 2–9 chords. Seeds 0–59 equal amendment 5's
+    d = 32 instances.
+  - **F1-S held-out feasibility** (`results/followup_depth_f1s/eval_check.json`): every instance
+    is usable, with at least 195 band candidates and at least 75% of perturbation states usable.
+- **Smoke:** all six configs' smoke profiles ran at `bb21d27` on dev instances (master seed
+  99991126; 2 seeds × 2 arms each, 10 iterations of 20 episodes). Every unit completed and
+  recorded its depth and family (`results/followup_depth_*_smoke/`).
+  - The analysis code path (secondary outputs, summary, figure) was exercised on those dev units,
+    padded to 120 seeds. They are never analysed.
+- **Tests:** `tests/test_amendment8.py` passes. This includes the L = 2 equivalence of the new and
+  original configs on dev units, for both families.
+
 ## Machine-readable summary
 
 ```yaml

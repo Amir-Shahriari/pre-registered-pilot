@@ -9,6 +9,7 @@
 # Every change below leaves the F2 and F3 units' behaviour and inputs unchanged (reasons inline).
 # Amendment 5 (prereg/amendments/2026-11-27_size_matched_followup.md) extends the list below.
 # Amendment 6 (prereg/amendments/2026-11-27_route_features.md) extends it again (analysis only).
+# Amendment 8 (prereg/amendments/2026-11-29_depth_retargeted.md) extends it again: new design files only.
 - commit: c82d53b
   sha256sums_sha256: 280a250a31e71c0382117817c191f2d63125d5f2f1d9f3196950dff1ca37a689
   configs:
@@ -16,7 +17,8 @@
     - configs/stage_b_f3.yaml
   changed:
     - dsp/arms.py                       # pre-seed cap read from train.max_preseed_states; default 20 = the value these units ran with;
-                                        # amendment 5: the arms required by the F1_sized and F3_long designs
+                                        # amendment 5: the arms required by the F1_sized and F3_long designs;
+                                        # amendment 8: the arms required by the depth_followup design
     - dsp/report.py                     # check_units: this acceptance rule; analysis unchanged
     - dsp/sensitivity.py                # floor guard and solvability for the sensitivity arm only
     - configs/stage_b_f3_thesis.yaml    # sensitivity arm only: train.max_preseed_states 200
@@ -41,3 +43,14 @@
     - results/followup_f1_sized/units.sha256 # added: manifest of the 720 F1-S units (823ae19)
     - results/followup_features/analysis.json # added: amendment 5 feature analysis (98fc53c), amendment 6's baselines
     - results/route_features/features.json # added: route-level features (base graph only)
+    - prereg/amendments/2026-11-29_depth_retargeted.md # added: amendment 8
+    - dsp/depth_followup.py                         # added: amendment 8 analysis
+    - results/followup_depth_f2/instances.json      # added: amendment 8 F2 d32 instances, seeds 0-119 (topology only)
+    - results/followup_depth_f1s/instances.json     # added: amendment 8 F1-S d32 instances, seeds 0-119 (topology only)
+    - results/followup_depth_f1s/eval_check.json    # added: amendment 8 F1-S held-out feasibility (topology only)
+    - configs/followup_depth_f2_L2.yaml             # added: amendment 8 design
+    - configs/followup_depth_f2_L4.yaml             # added: amendment 8 design
+    - configs/followup_depth_f2_L8.yaml             # added: amendment 8 design
+    - configs/followup_depth_f1s_L2.yaml            # added: amendment 8 design
+    - configs/followup_depth_f1s_L4.yaml            # added: amendment 8 design
+    - configs/followup_depth_f1s_L8.yaml            # added: amendment 8 design
