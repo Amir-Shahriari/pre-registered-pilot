@@ -23,7 +23,7 @@ only.
 | Amendment 5: size-matched follow-up (F1 lattices at F2's node counts, 144 / 529 / 1,225; F3 at d = 16 with 200 iterations; primary readings (a) structure and (b) size; floor guard on every H1 reading; structural features) | done: registered before any follow-up unit (`prereg/amendments/2026-11-27_size_matched_followup.md`, `64b9545`); F1-S 720 + F3-L 120 units (`823ae19`); analyses run once (`448b6e8`, `f5231f3`, `98fc53c`); report `reports/followup_a5_report.md` |
 | Amendment 6: route-level features (path multiplicity) against the gap; exploratory, no training | done: registered before any route feature was related to an outcome (`prereg/amendments/2026-11-27_route_features.md`, `10bc3e9`); analysis run once (`6e81cde`); reading "path multiplicity does not explain the gap"; report `reports/amendment6_report.md` |
 | Stage B priority 2 (depth on the 625-node lattice) | withdrawn by amendment 8, never run |
-| Amendment 8: depth axis retargeted to F2 and F1-S at d = 32 (L = 2, 4, 8; A3, A4; 120 seeds; P1 F2 slope per doubling, P2 F2 minus F1-S, Holm; substitution only if A3 rises) | registered before any amendment 8 unit (`prereg/amendments/2026-11-29_depth_retargeted.md`); 1,200 new units, about 24 h on CPU; running |
+| Amendment 8: depth axis retargeted to F2 and F1-S at d = 32 (L = 2, 4, 8; A3, A4; 120 seeds; P1 F2 slope per doubling, P2 F2 minus F1-S, Holm; substitution only if A3 rises) | registered before any amendment 8 unit (`prereg/amendments/2026-11-29_depth_retargeted.md`); 1,200 units (`08789bc`); analysis run once (results/followup_depth/); reading P1 "depth widens the gap", P2 "no evidence that depth changes the structure difference" |
 
 ## Layout
 
