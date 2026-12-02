@@ -1,5 +1,5 @@
 # Amendment 10 (prereg/amendments/2026-12-02_embedding_measures.md): amendment 8's F2 L = 4 design
-# (configs/followup_depth_f2_L4.yaml) with final weights saved (save.final_weights) and 30 new seeds (120-149, new instances
+# (configs/followup_depth_f2_L4.yaml) with final weights saved (save.final_weights) and 60 new seeds (120-179, new instances
 # from the same generator: results/followup_embed_f2/instances.json). Only name, design,
 # results_dir, instances_file, seeds and save differ from configs/followup_depth_f2_L4.yaml.
 
@@ -29,7 +29,7 @@ instances:
 
 seeds:                         # seed index i: its instance and the training seed
   first: 120
-  n: 30
+  n: 60
 
 arms: [A3_goal_adjacent, A4_full_route]
 

@@ -17,17 +17,29 @@
 - **Cells:** F2 at d = 32; L = 2, 4, 8; arms A3 and A4. Everything else is amendment 8's F2 configs,
   plus `save.final_weights`.
 - **Seeds:** 0–119, the same instances and training seeds as amendment 8.
-  - **Paired control:** amendment 8's F2 units (no marker) are the paired control, read through
-    their manifests. No control units are rerun.
-  - **Caveat:** the extra input column changes the first layer's shape and hence its random
-    initialisation. The marker is therefore not the only difference between paired units, even
-    with the same seed.
+
+### Design note: the first-layer initialisation caveat, and its control (investigator, 2026-12-02)
+
+- **The problem:** adding an input column changes the shape of the first SAGE layer's weights. So
+  the same seed draws different initial weights for the whole network (the random stream shifts).
+  Against amendment 8's 4-column units, a marked unit would therefore differ in two things: the
+  marker's information and the initial weights.
+- **The control:** a **zero-marker control arm**. It gets the same 5-column input, with the marker
+  column fixed at 0 for every node.
+  - Marked and control units of a seed then have identical shapes, so with the same seed they draw
+    identical initial weights. (The draft code must confirm this with a test: weights equal at
+    step 0.)
+  - Their only difference is the marker column's value at the goal node.
+- **Consequence:** amendment 8's units can no longer serve as the paired control. Amendment 11
+  needs its own control runs: two marker conditions (marked, zero) × A3/A4 × L = 2, 4, 8 per seed.
+- **Secondary, descriptive:** the zero-marker control against amendment 8's 4-column units. This
+  estimates how much the initialisation change alone moves the gap slope.
 
 ## Prediction (proposed)
 
 - **P (H3):** the per-seed gap slope per doubling (A4 − A3 on log2 L) is smaller with the marker
-  than without.
-- **Test:** the paired mean difference (marker − no marker) over the 120 seeds, one-sided in
+  than in the zero-marker control.
+- **Test:** the paired mean difference (marked − zero-marker control) over the seeds, one-sided in
   direction but reported two-sided.
 - **Readings (proposed):**
   - **"goal marking removes the depth widening":** the difference's CI is below 0, and the marked
@@ -48,18 +60,23 @@
   - **At 30 seeds,** only a difference of about 0.07 is detectable: more than twice the effect.
   - **Recommendation:** 120 seeds.
 
-## CPU estimate
+## CPU estimate (with the zero-marker control)
 
-- **Units:** 120 seeds × 3 depths × 2 arms = 720 units, F2 only.
-- **Per seed:** amendment 8's F2 timings give 11,760 core-seconds (A3 + A4, L = 2, 4, 8, at
-  16-worker speed). The fifth input column adds negligible cost.
-- **Total:** 120 × 11,760 = 1.41 M core-seconds.
-  - **At 31 workers:** 1.41 M / 16 / 1.29 ≈ 19 h, plus the tail: **≈ 20–22 h**.
-  - **At 60 seeds:** ≈ 10–11 h, but then only a difference of about 0.047 per doubling is
-    detectable, which is larger than the effect.
+- **Per seed:** 2 marker conditions × 2 arms × 3 depths = 12 units. That is 2 × 11,760 = 23,520
+  core-seconds at 16-worker speed (amendment 8's F2 timings; the fifth input column adds
+  negligible cost).
+- **At 120 seeds:** 1,440 units, 2.82 M core-seconds. On 31 workers, 2.82 M / 16 / 1.29 ≈ 37 h,
+  plus the tail: **≈ 38–42 h**.
+- **At 60 seeds:** 720 units, **≈ 19–21 h**. The minimum detectable slope difference is then about
+  0.046 per doubling at a within-seed correlation of 0, which is larger than the whole effect
+  (0.027). A positive correlation between marked and control slopes of the same seed (the same
+  instance and the same initial weights) would lower it; amendment 10 cannot estimate that.
+- **Recommendation:** 120 seeds if the answer must distinguish "removes" from "reduces". The cost
+  is about two days of CPU.
 
 ## Code it would need (not written)
 
 - an input-feature switch (`model.goal_marker: true`) in the encoder input construction;
 - tests showing that with the switch off, every unit is unchanged;
-- a paired analysis reading amendment 8's F2 units through their manifests.
+- the zero-marker control (`model.goal_marker: zero`), with a test that marked and control units of a seed start from identical weights;
+- a paired analysis of marked against zero-marker units, plus the descriptive comparison with amendment 8's units.

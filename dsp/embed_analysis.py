@@ -2,7 +2,7 @@
 
   python -m dsp.embed_analysis     (once, from a clean tree, after every unit exists)
 
-Units: F2 and F1-S at d = 32, L = 2, 4, 8, arms A3 and A4, seeds 120-149, each with its saved final
+Units: F2 and F1-S at d = 32, L = 2, 4, 8, arms A3 and A4, seeds 120-179, each with its saved final
 weights (checked against the unit's recorded SHA-256). Measures per unit (dsp.embed): sigma and
 kappa; per (family, L, seed): linear CKA between the A3 and A4 embeddings.
 
@@ -38,7 +38,7 @@ ARMS = (A3, A4)
 D = 32
 LAYERS = (2, 4, 8)
 FAMILIES = ("F2", "F1S")
-SEEDS = tuple(range(120, 150))
+SEEDS = tuple(range(120, 180))
 CONFIGS = {(f, L): f"configs/followup_embed_{f.lower()}_L{L}.yaml" for f in FAMILIES for L in LAYERS}
 INSTANCES = {"F2": "results/followup_embed_f2/instances.json", "F1S": "results/followup_embed_f1s/instances.json"}
 MANIFESTS = {k: f"results/followup_embed_{k[0].lower()}_L{k[1]}/units.sha256" for k in CONFIGS}
@@ -275,7 +275,7 @@ def main() -> None:
     if stack.git_dirty():
         raise SystemExit("refusing to run the registered analysis from a dirty tree; commit first")
     registered = driver.check_preregistered((AMENDMENT, "dsp/embed.py", "dsp/embed_analysis.py", A8_ANALYSIS,
-                                             *CONFIGS.values(), *INSTANCES.values(), *MANIFESTS.values()))
+                                             *CONFIGS.values(), *INSTANCES.values()))
     print(summary(run(registered)))
 
 

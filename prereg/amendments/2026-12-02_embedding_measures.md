@@ -2,8 +2,8 @@
 
 - **Status: design and code committed; registration pending the investigator's approval of the
   CPU estimate (section 7).**
-- **New training runs: 360 units.** F2 and F1-S at d = 32; L = 2, 4, 8; A3 and A4; seeds 120–149
-  (new instances).
+- **New training runs: 720 units.** F2 and F1-S at d = 32; L = 2, 4, 8; A3 and A4; seeds 120–179
+  (new instances). The investigator chose 60 seeds on 2026-12-02 (section 6).
 - **Every unit saves its final weights.** This is the standing rule from 2026-12-02 (README).
 - **Three pre-registered predictions** (section 4), Holm-corrected together. The relation to the
   gap is exploratory. Runs are blind, and the registered analysis runs once.
@@ -39,12 +39,15 @@ equals amendment 8's `configs/followup_depth_<f>_L<L>.yaml` in every key except 
 `results_dir`, `instances_file`, `seeds` and `save` (tested in `tests/test_amendment10.py`). Every
 key that builds, trains or evaluates a unit is therefore amendment 8's.
 
-**Seeds 120–149: new instances.**
+**Seeds 120–179: new instances.**
 - They come from the same registered generators and master seed (20261126), built by
   `scripts/embed_instances.py`.
 - Before writing anything, the script rebuilds seeds 0–2 and requires them to equal amendment 8's
   instances field for field. This proves the generator is amendment 8's.
 - F1-S also gets amendment 5's held-out feasibility check.
+- **Widened from 30 to 60 seeds** before registration. The rebuilt file must reproduce the
+  committed 30-seed build (`f4fd712`) for seeds 120–149, field for field, and the seed 0–2 check
+  is repeated.
 
 **Saving weights** (`save.final_weights: true`).
 - **When:** after the final evaluation, the unit saves:
@@ -121,21 +124,23 @@ its estimate has the predicted sign.
   direction against amendment 8's gap means (`results/followup_depth/analysis.json`), and the
   per-family gap slope per doubling.
 
-## 6. Power (from amendment 8's per-seed spread)
+## 6. Power (from amendment 8's per-seed spread), and the seed count
 
-**Smallest effects detectable with 80% power at n = 30 per family:**
-- **Welch (P1, P3):** Hedges' g ≈ 0.95 at the strictest Holm level (0.05/8), 0.74 at 0.05.
-- **One-sample slope (P2):** d_z ≈ 0.70 at the strictest level, 0.53 at 0.05.
-- These are large effects. P1 and P3 compare a 529-node lattice with random geometric graphs, so
-  large differences are plausible but not known.
-- **No pilot embedding exists to size them.** With 60 seeds the thresholds fall to g ≈ 0.66 and
-  d_z ≈ 0.48 (section 7 gives the time).
+**Seed count: 60 per family.** The investigator chose it on 2026-12-02 over the 30 first proposed.
+No earlier embedding data exists to size the effects, and at 30 seeds a moderate effect would
+likely read "not confirmed".
+
+**Smallest effects detectable with 80% power at n = 60 per family:**
+- **Welch (P1, P3):** Hedges' g ≈ 0.66 at the strictest Holm level (0.05/8), 0.52 at 0.05.
+- **One-sample slope (P2):** d_z ≈ 0.48 at the strictest level, 0.37 at 0.05.
+- **For comparison, at n = 30:** g ≈ 0.95 / 0.74 and d_z ≈ 0.70 / 0.53.
+- **Power limits stated in advance:** a "not confirmed" or "mixed" reading cannot rule out effects
+  below these sizes. The report states this next to every reading.
 
 **Sanity check, from amendment 8's per-seed gap SDs (0.12–0.18):**
-- With 30 seeds, the F2 gaps' CIs exclude 0 with probability ≥ 0.99 at every L, and the F2 gap
-  slope is positive with probability ≈ 0.95.
-- The F1-S gaps are small: amendment 8 found 0.012 at L = 2. Their sign at n = 30 is close to a
-  coin flip at L = 2, which is why the sanity check is report-only.
+- With 60 seeds, the F2 gaps' CIs exclude 0 with probability ≈ 1 at every L.
+- The F1-S gaps are small: amendment 8 found 0.012 at L = 2. Their sign at L = 2 stays uncertain,
+  which is why the sanity check is report-only.
 
 ## 7. CPU estimate
 
@@ -150,15 +155,12 @@ its estimate has the predicted sign.
 | F1-S, L = 4 | 1,683 s | 1,712 s |
 | F1-S, L = 8 | 2,576 s | 2,608 s |
 
-**At 30 seeds:**
-- **Total:** 360 units, 22,811 core-seconds per seed (both families, all L, both arms), so
-  684,000 core-seconds at 16-worker speed.
-- **At 16 workers:** 684,000 / 16 = 11.9 h.
+**At 60 seeds:**
+- **Total:** 720 units, 22,811 core-seconds per seed (both families, all L, both arms), so
+  1.37 M core-seconds at 16-worker speed.
 - **At 31 workers:** the CPU benchmark (`results/benchmark.json`) gives 1.29× the throughput of 16
-  workers (each unit 1.39× slower), so 11.9 / 1.29 ≈ 9.2 h. Add about 1 h for the tail of L = 8
-  units, giving **≈ 10 h (range 9–12 h)**.
-- **With 60 seeds:** ≈ 19–21 h.
-- **Saving weights:** negligible time; disk about 90 MB at 30 seeds (150–355 KB per unit).
+  workers, so **≈ 19–21 h**. At 30 seeds it would have been ≈ 10 h.
+- **Saving weights:** negligible time; disk about 180 MB (150–355 KB per unit).
 - **Analysis:** minutes, CPU only.
 
 ## 8. Run order
@@ -168,15 +170,18 @@ its estimate has the predicted sign.
    Topology only. Commit.
 3. Run a smoke check on dev instances (the `smoke` profile; never analysed): pipeline and weight
    files. Not committed as data.
-4. **The investigator approves the seed count and the estimate.**
-5. Register: add this text, the code, the six configs and the two instance files to
+4. **The investigator approved 60 seeds and the estimate (2026-12-02).**
+5. Register: add this text, the code, the six configs, the two instance files (and the F1-S
+   eval check) and amendment 8's analysis output (the sanity reference) to
    `prereg/SHA256SUMS`. Extend `prereg/accepted_prior.yaml`'s c82d53b entry by exactly the files
    whose hash then differs (`dsp/run.py` and `dsp/arms.py` change; both leave earlier units'
    behaviour unchanged when `save.final_weights` is absent). Commit.
 6. Run the units blind:
    `python -m dsp.run units --config configs/followup_embed_<f>_L<L>.yaml --workers 31`, all six
    cells, longest first.
-7. Commit the units, the weight files and `units.sha256` per folder (listing both).
+7. Commit the units, the weight files and `units.sha256` per folder (listing both). The
+   manifests are written after the runs, so they are not in `prereg/SHA256SUMS`. The analysis
+   checks every unit and weight file against them and against each unit's recorded weight hash.
 8. Run `python -m dsp.embed_analysis` once. Commit its output unchanged.
 9. Report, then stop.
 

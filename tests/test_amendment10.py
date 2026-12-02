@@ -49,7 +49,7 @@ def test_config_differs_from_amendment8_only_where_registered(fam, L):
     differ = {k for k in set(new) | set(old) if new.get(k) != old.get(k)}
     assert differ == {"name", "design", "results_dir", "instances_file", "seeds", "save"}
     assert new["save"] == {"final_weights": True}
-    assert seed_indices(new, None) == list(range(120, 150))
+    assert seed_indices(new, None) == list(range(120, 180))
     assert new["design"] == "embed_followup" and new["model"]["n_layers"] == L
     arms.check_config(new)
 
@@ -132,7 +132,7 @@ def test_goal_component_ignores_other_components():
 
 
 # ------------------------------------------------------------ statistics and readings
-def _m(sig_gap=0.3, cka_gap=0.2, kappa_slope=-0.1, n=30, seed=0):
+def _m(sig_gap=0.3, cka_gap=0.2, kappa_slope=-0.1, n=60, seed=0):
     rng = np.random.default_rng(seed)
     m = {}
     for fam in ("F2", "F1S"):
