@@ -11,6 +11,8 @@
 # Amendment 6 (prereg/amendments/2026-11-27_route_features.md) extends it again (analysis only).
 # Amendment 8 (prereg/amendments/2026-11-29_depth_retargeted.md) extends it again: new design files only.
 # Amendment 9 (prereg/amendments/2026-12-02_wl_curvature.md) extends it again (analysis only).
+# Amendment 10 (prereg/amendments/2026-12-02_embedding_measures.md) extends it again: dsp/run.py and
+# dsp/arms.py save weights only when a config sets save.final_weights (no earlier config does).
 - commit: c82d53b
   sha256sums_sha256: 280a250a31e71c0382117817c191f2d63125d5f2f1d9f3196950dff1ca37a689
   configs:
@@ -18,6 +20,7 @@
     - configs/stage_b_f3.yaml
   changed:
     - dsp/arms.py                       # pre-seed cap read from train.max_preseed_states; default 20 = the value these units ran with;
+                                        # amendment 10: final_weights, only with save.final_weights; the embed_followup design's arms;
                                         # amendment 5: the arms required by the F1_sized and F3_long designs;
                                         # amendment 8: the arms required by the depth_followup design
     - dsp/report.py                     # check_units: this acceptance rule; analysis unchanged
@@ -59,3 +62,17 @@
     - dsp/wl_analysis.py                            # added: amendment 9 analysis
     - prereg/amendments/2026-12-02_wl_curvature.md  # added: amendment 9
     - results/wl_features/features.json             # added: amendment 9 features (base graph only)
+    - dsp/run.py                                    # amendment 10: writes the weights file only when a row carries one (save.final_weights)
+    - dsp/embed.py                                  # added: amendment 10 measures
+    - dsp/embed_analysis.py                         # added: amendment 10 analysis
+    - prereg/amendments/2026-12-02_embedding_measures.md # added: amendment 10
+    - configs/followup_embed_f2_L2.yaml             # added: amendment 10 design
+    - configs/followup_embed_f2_L4.yaml             # added: amendment 10 design
+    - configs/followup_embed_f2_L8.yaml             # added: amendment 10 design
+    - configs/followup_embed_f1s_L2.yaml            # added: amendment 10 design
+    - configs/followup_embed_f1s_L4.yaml            # added: amendment 10 design
+    - configs/followup_embed_f1s_L8.yaml            # added: amendment 10 design
+    - results/followup_embed_f2/instances.json      # added: amendment 10 F2 instances, seeds 120-179 (topology only)
+    - results/followup_embed_f1s/instances.json     # added: amendment 10 F1-S instances, seeds 120-179 (topology only)
+    - results/followup_embed_f1s/eval_check.json    # added: amendment 10 F1-S held-out feasibility (topology only)
+    - results/followup_depth/analysis.json          # added: amendment 8 analysis output, amendment 10's sanity reference

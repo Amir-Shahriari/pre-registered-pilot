@@ -1,7 +1,8 @@
 # Amendment 10 (2026-12-02): embedding measures with saved weights (a subset retrain of amendment 8)
 
-- **Status: design and code committed; registration pending the investigator's approval of the
-  CPU estimate (section 7).**
+- **Status: registered.** Design and code at `936faf4` and `4c17fce` (60 seeds); instances at
+  `f8785a0` (F2) and `c31dbc8` (F1-S). `prereg/SHA256SUMS` covers this text, the code, the six
+  configs and the instance files in the registration commit, before any amendment 10 unit has run.
 - **New training runs: 720 units.** F2 and F1-S at d = 32; L = 2, 4, 8; A3 and A4; seeds 120–179
   (new instances). The investigator chose 60 seeds on 2026-12-02 (section 6).
 - **Every unit saves its final weights.** This is the standing rule from 2026-12-02 (README).
