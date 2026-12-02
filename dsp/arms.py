@@ -69,7 +69,9 @@ REQUIRED_ARMS = {"F1": PRIMARY_ARMS,
                  "F1_sized": ("A0_cold", "A3_goal_adjacent", "A4_full_route", "A5_matched_count"),
                  "F3_long": ("A3_goal_adjacent", "A4_full_route"),
                  # amendment 8: the depth axis retargeted to F2 and F1-S at d = 32
-                 "depth_followup": ("A3_goal_adjacent", "A4_full_route")}
+                 "depth_followup": ("A3_goal_adjacent", "A4_full_route"),
+                 # amendment 10: amendment 8's subset with final weights saved
+                 "embed_followup": ("A3_goal_adjacent", "A4_full_route")}
 
 
 def check_config(cfg: dict) -> None:
@@ -189,6 +191,26 @@ def checkpoint_summary(ev: dict, n_done: int, budgets: list[int]) -> dict:
             "cost": [r["cost"] for r in h], "dijkstra_cost": [r["dijkstra_cost"] for r in h]}
 
 
+def final_weights(agent, g, src: str, dst: str, ev: dict) -> dict:
+    """Amendment 10: the trained networks and the evaluation state, for embedding measures later.
+
+    Called after the final evaluation, so g is at the evaluation state (its digest is recorded and
+    checked). Building the PyG view draws no random numbers, so outcomes are unchanged. The
+    run driver pops this from the row and writes it next to the unit file (dsp.run._work)."""
+    from qwarm.env.pyg_adapter import dynamic_graph_to_pyg
+    from dsp.evaluate import graph_state_digest
+    if graph_state_digest(g) != ev["eval_state_digest"]:
+        raise RuntimeError("graph is not at the evaluation state")
+    data = dynamic_graph_to_pyg(g, device=torch.device("cpu"))
+    cpu = lambda m: {k: v.detach().cpu().clone() for k, v in m.state_dict().items()}
+    return {"encoder": cpu(agent._encoder_raw), "q_head": cpu(agent._q_head_raw),
+            "n_layers": int(agent.n_layers), "hidden_dim": int(agent.hidden_dim),
+            "eval_state": {"node_ids": list(data.idx_to_node_id), "x": data.x.clone(),
+                           "edge_index": data.edge_index.clone()},
+            "eval_state_digest": ev["eval_state_digest"], "start": src, "goal": dst,
+            "heldout_starts": [r["start"] for r in ev["heldout"]]}
+
+
 def run_arm(arm: str, inst: dict, cfg: dict, device: torch.device) -> dict:
     if arm not in ARMS:
         raise ValueError(arm)
@@ -281,6 +303,8 @@ def run_arm(arm: str, inst: dict, cfg: dict, device: torch.device) -> dict:
         "checkpoint_eval_s": ckpt_s[0], "iter_train_s": iter_train_s, "curve": curve,
         "device_used": str(next(agent._encoder_raw.parameters()).device),
     }
+    if cfg.get("save", {}).get("final_weights"):
+        row["_weights"] = final_weights(agent, g, src, dst, ev)
     del agent
     gc.collect()
     if torch.cuda.is_available():

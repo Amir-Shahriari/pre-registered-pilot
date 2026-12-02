@@ -1,0 +1,84 @@
+# Amendment 10 (prereg/amendments/2026-12-02_embedding_measures.md): amendment 8's F1S L = 4 design
+# (configs/followup_depth_f1s_L4.yaml) with final weights saved (save.final_weights) and 30 new seeds (120-149, new instances
+# from the same generator: results/followup_embed_f1s/instances.json). Only name, design,
+# results_dir, instances_file, seeds and save differ from configs/followup_depth_f1s_L4.yaml.
+
+name: demo_signal_pilot_followup_embed_f1s_L4
+design: embed_followup
+results_dir: followup_embed_f1s_L4
+instances_file: results/followup_embed_f1s/instances.json
+
+grid:
+  side_by_diameter: {16: 12, 32: 23, 48: 35}
+  max_distance: 30.0
+  max_time: 15.0
+  deactivate_prob: 0.15
+  node_deactivate_prob: 0.05
+
+diameters: [32]
+
+instances:
+  master_seed: 20261126
+  max_attempts: 100
+  max_chords: 8000
+
+seeds:                         # seed index i: its instance and the training seed
+  first: 120
+  n: 30
+
+arms: [A3_goal_adjacent, A4_full_route]
+
+model:
+  n_layers: 4
+
+train:                         # = amendment 5 F1-S (= stage A after amendment 1)
+  n_iterations: 100
+  episodes_per_iteration: 200
+  grad_steps_per_episode: 4
+  batch_size: 64
+  hidden_dim: 64
+  lr: 1.0e-4
+  gamma: 0.99
+  target_update_interval: 100
+  epsilon_start: 0.40
+  epsilon_end: 0.05
+  epsilon_decay_iterations: 10
+  expert_ratio: 0.30
+  expert_fill: true
+  pre_seed_n_states: 3
+  pre_seed_k_paths: 3
+  oracle_pool: classical_only
+  her_k: 4
+  n_pretrain: 1000
+
+reward:
+  mask_visited: true
+  beta: 5.0
+  calib_paths: 25
+  calib_rng_seed: 7
+
+eval:
+  budgets: [300, 1000]
+  primary_budget: 300
+  n_heldout_starts: 40
+  heldout_band: [0.5, 1.0]
+  max_eval_redraws: 20
+  checkpoint_every: 1
+  primary_window: 10
+
+save:
+  final_weights: true         # amendment 10: encoder, Q head and evaluation state per unit
+
+device: cpu
+runtime:
+  threads_per_run: 1
+  workers: 31
+
+profiles:                      # dev instances (master seed 99991126): never test conditions
+  smoke:                       # pipeline check before registration, tiny budget, never analysed
+    master_seed: 99991126
+    instances_file: results/followup_f1_sized_smoke/instances.json   # amendment 5's dev instances (d = 32, seeds 0, 1)
+    seed_indices: [0, 1]
+    n_iterations: 10
+    episodes_per_iteration: 20
+    checkpoint_every: 1

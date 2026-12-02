@@ -159,12 +159,22 @@ def _work(task: tuple) -> dict:
     row = arms.run_arm(arm, inst, cfg, dev)
     if row["device_used"].split(":")[0] != dev.type:
         raise RuntimeError(f"model ran on {row['device_used']}, asked for {dev}")
+    weights = row.pop("_weights", None)         # amendment 10: save.final_weights
+    out_path = pathlib.Path(out_path)
+    weights_rec = {}
+    if weights is not None:
+        import hashlib
+        import torch
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        wp, wtmp = out_path.with_suffix(".pt"), out_path.with_suffix(".pt.tmp")
+        torch.save(weights, wtmp)
+        os.replace(wtmp, wp)
+        weights_rec = {"weights_file": wp.name, "weights_sha256": hashlib.sha256(wp.read_bytes()).hexdigest()}
     unit = {"mode": mode, "row": row, "instance": inst, "config_sha256": cfg_sha,
             "config_overrides": overrides, "config": cfg, "prereg": prereg,
             "stack": {**stack.stack_record(dev, seeds=[inst["seed_index"]]), **_WORKER["threads"]},
             "wall_s": time.time() - t0,
-            "finished_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
-    out_path = pathlib.Path(out_path)
+            "finished_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), **weights_rec}
     out_path.parent.mkdir(parents=True, exist_ok=True)
     tmp = out_path.with_suffix(".tmp")
     tmp.write_bytes(json.dumps(unit, indent=1).encode())
