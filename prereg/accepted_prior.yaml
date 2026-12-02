@@ -10,6 +10,7 @@
 # Amendment 5 (prereg/amendments/2026-11-27_size_matched_followup.md) extends the list below.
 # Amendment 6 (prereg/amendments/2026-11-27_route_features.md) extends it again (analysis only).
 # Amendment 8 (prereg/amendments/2026-11-29_depth_retargeted.md) extends it again: new design files only.
+# Amendment 9 (prereg/amendments/2026-12-02_wl_curvature.md) extends it again (analysis only).
 - commit: c82d53b
   sha256sums_sha256: 280a250a31e71c0382117817c191f2d63125d5f2f1d9f3196950dff1ca37a689
   configs:
@@ -54,3 +55,7 @@
     - configs/followup_depth_f1s_L2.yaml            # added: amendment 8 design
     - configs/followup_depth_f1s_L4.yaml            # added: amendment 8 design
     - configs/followup_depth_f1s_L8.yaml            # added: amendment 8 design
+    - dsp/wl.py                                     # added: amendment 9, WL redundancy and curvature (base graph only)
+    - dsp/wl_analysis.py                            # added: amendment 9 analysis
+    - prereg/amendments/2026-12-02_wl_curvature.md  # added: amendment 9
+    - results/wl_features/features.json             # added: amendment 9 features (base graph only)

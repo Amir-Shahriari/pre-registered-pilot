@@ -1,6 +1,9 @@
 # Amendment 9 (2026-12-02): WL structural redundancy and curvature (descriptive, no training)
 
-- **Status: design and code committed; registration pending.**
+- **Status: registered.** The design and code were committed at `b0f0487`, and the features file
+  at `b3b0f8b` (only the row count and the absence of NaN were checked). `prereg/SHA256SUMS`
+  covers this text, the code and the features file in the registration commit, before any
+  feature value is looked at or related to any outcome.
 - **No new training runs.** Every outcome comes from units already analysed, read through their
   registered SHA-256 manifests.
 - **One pre-registered prediction** (section 3), about feature values only. Everything relating
