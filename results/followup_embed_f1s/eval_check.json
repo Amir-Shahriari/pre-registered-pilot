@@ -2,8 +2,8 @@
  "meta": {
   "n_states": 20,
   "n_heldout_starts": 40,
-  "git_commit": "936faf4e8b3166cf6ae2cfd5f26c093603278020",
-  "git_dirty": false
+  "git_commit": "f8785a05a45ed5b2aa8ee5b6cffb295ce6775c88",
+  "git_dirty": true
  },
  "all_ok": true,
  "min_band_candidates": 206,
@@ -287,6 +287,276 @@
    "band_candidates_base": 392,
    "min_state_count": 0,
    "share_states_ok": 0.85
+  },
+  {
+   "D": 32,
+   "seed": 150,
+   "n_nodes": 529,
+   "n_chords": 5,
+   "band_candidates_base": 221,
+   "min_state_count": 0,
+   "share_states_ok": 0.9
+  },
+  {
+   "D": 32,
+   "seed": 151,
+   "n_nodes": 529,
+   "n_chords": 6,
+   "band_candidates_base": 392,
+   "min_state_count": 0,
+   "share_states_ok": 0.8
+  },
+  {
+   "D": 32,
+   "seed": 152,
+   "n_nodes": 529,
+   "n_chords": 3,
+   "band_candidates_base": 388,
+   "min_state_count": 356,
+   "share_states_ok": 1.0
+  },
+  {
+   "D": 32,
+   "seed": 153,
+   "n_nodes": 529,
+   "n_chords": 4,
+   "band_candidates_base": 388,
+   "min_state_count": 0,
+   "share_states_ok": 0.95
+  },
+  {
+   "D": 32,
+   "seed": 154,
+   "n_nodes": 529,
+   "n_chords": 5,
+   "band_candidates_base": 327,
+   "min_state_count": 304,
+   "share_states_ok": 1.0
+  },
+  {
+   "D": 32,
+   "seed": 155,
+   "n_nodes": 529,
+   "n_chords": 2,
+   "band_candidates_base": 289,
+   "min_state_count": 0,
+   "share_states_ok": 0.95
+  },
+  {
+   "D": 32,
+   "seed": 156,
+   "n_nodes": 529,
+   "n_chords": 4,
+   "band_candidates_base": 385,
+   "min_state_count": 0,
+   "share_states_ok": 0.85
+  },
+  {
+   "D": 32,
+   "seed": 157,
+   "n_nodes": 529,
+   "n_chords": 2,
+   "band_candidates_base": 338,
+   "min_state_count": 310,
+   "share_states_ok": 1.0
+  },
+  {
+   "D": 32,
+   "seed": 158,
+   "n_nodes": 529,
+   "n_chords": 3,
+   "band_candidates_base": 290,
+   "min_state_count": 0,
+   "share_states_ok": 0.9
+  },
+  {
+   "D": 32,
+   "seed": 159,
+   "n_nodes": 529,
+   "n_chords": 10,
+   "band_candidates_base": 265,
+   "min_state_count": 0,
+   "share_states_ok": 0.85
+  },
+  {
+   "D": 32,
+   "seed": 160,
+   "n_nodes": 529,
+   "n_chords": 4,
+   "band_candidates_base": 379,
+   "min_state_count": 0,
+   "share_states_ok": 0.85
+  },
+  {
+   "D": 32,
+   "seed": 161,
+   "n_nodes": 529,
+   "n_chords": 3,
+   "band_candidates_base": 321,
+   "min_state_count": 0,
+   "share_states_ok": 0.85
+  },
+  {
+   "D": 32,
+   "seed": 162,
+   "n_nodes": 529,
+   "n_chords": 4,
+   "band_candidates_base": 367,
+   "min_state_count": 0,
+   "share_states_ok": 0.9
+  },
+  {
+   "D": 32,
+   "seed": 163,
+   "n_nodes": 529,
+   "n_chords": 4,
+   "band_candidates_base": 392,
+   "min_state_count": 0,
+   "share_states_ok": 0.95
+  },
+  {
+   "D": 32,
+   "seed": 164,
+   "n_nodes": 529,
+   "n_chords": 3,
+   "band_candidates_base": 291,
+   "min_state_count": 0,
+   "share_states_ok": 0.95
+  },
+  {
+   "D": 32,
+   "seed": 165,
+   "n_nodes": 529,
+   "n_chords": 4,
+   "band_candidates_base": 308,
+   "min_state_count": 0,
+   "share_states_ok": 0.85
+  },
+  {
+   "D": 32,
+   "seed": 166,
+   "n_nodes": 529,
+   "n_chords": 2,
+   "band_candidates_base": 327,
+   "min_state_count": 0,
+   "share_states_ok": 0.95
+  },
+  {
+   "D": 32,
+   "seed": 167,
+   "n_nodes": 529,
+   "n_chords": 4,
+   "band_candidates_base": 378,
+   "min_state_count": 0,
+   "share_states_ok": 0.85
+  },
+  {
+   "D": 32,
+   "seed": 168,
+   "n_nodes": 529,
+   "n_chords": 4,
+   "band_candidates_base": 392,
+   "min_state_count": 0,
+   "share_states_ok": 0.95
+  },
+  {
+   "D": 32,
+   "seed": 169,
+   "n_nodes": 529,
+   "n_chords": 5,
+   "band_candidates_base": 392,
+   "min_state_count": 0,
+   "share_states_ok": 0.85
+  },
+  {
+   "D": 32,
+   "seed": 170,
+   "n_nodes": 529,
+   "n_chords": 5,
+   "band_candidates_base": 309,
+   "min_state_count": 276,
+   "share_states_ok": 1.0
+  },
+  {
+   "D": 32,
+   "seed": 171,
+   "n_nodes": 529,
+   "n_chords": 3,
+   "band_candidates_base": 377,
+   "min_state_count": 0,
+   "share_states_ok": 0.95
+  },
+  {
+   "D": 32,
+   "seed": 172,
+   "n_nodes": 529,
+   "n_chords": 2,
+   "band_candidates_base": 280,
+   "min_state_count": 0,
+   "share_states_ok": 0.8
+  },
+  {
+   "D": 32,
+   "seed": 173,
+   "n_nodes": 529,
+   "n_chords": 3,
+   "band_candidates_base": 293,
+   "min_state_count": 0,
+   "share_states_ok": 0.95
+  },
+  {
+   "D": 32,
+   "seed": 174,
+   "n_nodes": 529,
+   "n_chords": 3,
+   "band_candidates_base": 298,
+   "min_state_count": 0,
+   "share_states_ok": 0.85
+  },
+  {
+   "D": 32,
+   "seed": 175,
+   "n_nodes": 529,
+   "n_chords": 2,
+   "band_candidates_base": 321,
+   "min_state_count": 0,
+   "share_states_ok": 0.9
+  },
+  {
+   "D": 32,
+   "seed": 176,
+   "n_nodes": 529,
+   "n_chords": 4,
+   "band_candidates_base": 392,
+   "min_state_count": 0,
+   "share_states_ok": 0.8
+  },
+  {
+   "D": 32,
+   "seed": 177,
+   "n_nodes": 529,
+   "n_chords": 5,
+   "band_candidates_base": 291,
+   "min_state_count": 0,
+   "share_states_ok": 0.85
+  },
+  {
+   "D": 32,
+   "seed": 178,
+   "n_nodes": 529,
+   "n_chords": 6,
+   "band_candidates_base": 392,
+   "min_state_count": 0,
+   "share_states_ok": 0.95
+  },
+  {
+   "D": 32,
+   "seed": 179,
+   "n_nodes": 529,
+   "n_chords": 3,
+   "band_candidates_base": 368,
+   "min_state_count": 340,
+   "share_states_ok": 1.0
   }
  ]
 }
