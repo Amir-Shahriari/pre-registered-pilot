@@ -24,6 +24,19 @@ only.
 | Amendment 6: route-level features (path multiplicity) against the gap; exploratory, no training | done: registered before any route feature was related to an outcome (`prereg/amendments/2026-11-27_route_features.md`, `10bc3e9`); analysis run once (`6e81cde`); reading "path multiplicity does not explain the gap"; report `reports/amendment6_report.md` |
 | Stage B priority 2 (depth on the 625-node lattice) | withdrawn by amendment 8, never run |
 | Amendment 8: depth axis retargeted to F2 and F1-S at d = 32 (L = 2, 4, 8; A3, A4; 120 seeds; P1 F2 slope per doubling, P2 F2 minus F1-S, Holm; substitution only if A3 rises) | registered before any amendment 8 unit (`prereg/amendments/2026-11-29_depth_retargeted.md`); 1,200 units (`08789bc`); analysis run once (results/followup_depth/); reading P1 "depth widens the gap", P2 "no evidence that depth changes the structure difference" |
+| Amendment 9: WL structural redundancy (goal-marker initial colour, L = 2, 4, 8) and Balanced Forman curvature; one pre-registered prediction (F1 > F2 > F3); exploratory relation to the gap; no training | registered before any feature value was looked at (`prereg/amendments/2026-12-02_wl_curvature.md`, `39ee012`); analysis run once (`8badaef`); reading "ranking partly confirmed" (2 of 9); report `reports/amendment9_report.md` |
+
+## Standing rules for future amendments
+
+- **Save final model checkpoints (investigator, 2026-12-02).** Every amendment that trains units must
+  save each unit's final model `state_dict`, next to the unit file, and list it in the unit
+  manifest. Embedding-level measures (goal contrast kappa_L, CKA) can then be computed later
+  without retraining. Amendments 1–8 saved no weights: their "checkpoints" are evaluation
+  records only.
+- **Read node features for what they are.** The agent's node inputs are normalised coordinates,
+  the active flag and the node penalty (`src/qwarm/env/pyg_adapter.py`); the goal enters only the
+  Q head. Structural measures such as WL redundancy (amendment 9) therefore describe topology,
+  not what the trained network fails to distinguish.
 
 ## Layout
 
