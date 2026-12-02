@@ -1,0 +1,292 @@
+{
+ "meta": {
+  "n_states": 20,
+  "n_heldout_starts": 40,
+  "git_commit": "936faf4e8b3166cf6ae2cfd5f26c093603278020",
+  "git_dirty": false
+ },
+ "all_ok": true,
+ "min_band_candidates": 206,
+ "min_share_states_ok": 0.75,
+ "worst": {
+  "D": 32,
+  "seed": 146,
+  "n_nodes": 529,
+  "n_chords": 7,
+  "band_candidates_base": 392,
+  "min_state_count": 0,
+  "share_states_ok": 0.75
+ },
+ "rows": [
+  {
+   "D": 32,
+   "seed": 120,
+   "n_nodes": 529,
+   "n_chords": 3,
+   "band_candidates_base": 215,
+   "min_state_count": 0,
+   "share_states_ok": 0.95
+  },
+  {
+   "D": 32,
+   "seed": 121,
+   "n_nodes": 529,
+   "n_chords": 7,
+   "band_candidates_base": 290,
+   "min_state_count": 0,
+   "share_states_ok": 0.95
+  },
+  {
+   "D": 32,
+   "seed": 122,
+   "n_nodes": 529,
+   "n_chords": 3,
+   "band_candidates_base": 377,
+   "min_state_count": 0,
+   "share_states_ok": 0.95
+  },
+  {
+   "D": 32,
+   "seed": 123,
+   "n_nodes": 529,
+   "n_chords": 7,
+   "band_candidates_base": 365,
+   "min_state_count": 0,
+   "share_states_ok": 0.9
+  },
+  {
+   "D": 32,
+   "seed": 124,
+   "n_nodes": 529,
+   "n_chords": 5,
+   "band_candidates_base": 291,
+   "min_state_count": 0,
+   "share_states_ok": 0.9
+  },
+  {
+   "D": 32,
+   "seed": 125,
+   "n_nodes": 529,
+   "n_chords": 3,
+   "band_candidates_base": 371,
+   "min_state_count": 0,
+   "share_states_ok": 0.95
+  },
+  {
+   "D": 32,
+   "seed": 126,
+   "n_nodes": 529,
+   "n_chords": 6,
+   "band_candidates_base": 387,
+   "min_state_count": 0,
+   "share_states_ok": 0.9
+  },
+  {
+   "D": 32,
+   "seed": 127,
+   "n_nodes": 529,
+   "n_chords": 2,
+   "band_candidates_base": 301,
+   "min_state_count": 271,
+   "share_states_ok": 1.0
+  },
+  {
+   "D": 32,
+   "seed": 128,
+   "n_nodes": 529,
+   "n_chords": 6,
+   "band_candidates_base": 377,
+   "min_state_count": 0,
+   "share_states_ok": 0.85
+  },
+  {
+   "D": 32,
+   "seed": 129,
+   "n_nodes": 529,
+   "n_chords": 4,
+   "band_candidates_base": 392,
+   "min_state_count": 0,
+   "share_states_ok": 0.8
+  },
+  {
+   "D": 32,
+   "seed": 130,
+   "n_nodes": 529,
+   "n_chords": 5,
+   "band_candidates_base": 334,
+   "min_state_count": 0,
+   "share_states_ok": 0.8
+  },
+  {
+   "D": 32,
+   "seed": 131,
+   "n_nodes": 529,
+   "n_chords": 6,
+   "band_candidates_base": 206,
+   "min_state_count": 181,
+   "share_states_ok": 1.0
+  },
+  {
+   "D": 32,
+   "seed": 132,
+   "n_nodes": 529,
+   "n_chords": 3,
+   "band_candidates_base": 392,
+   "min_state_count": 362,
+   "share_states_ok": 1.0
+  },
+  {
+   "D": 32,
+   "seed": 133,
+   "n_nodes": 529,
+   "n_chords": 6,
+   "band_candidates_base": 291,
+   "min_state_count": 0,
+   "share_states_ok": 0.95
+  },
+  {
+   "D": 32,
+   "seed": 134,
+   "n_nodes": 529,
+   "n_chords": 2,
+   "band_candidates_base": 270,
+   "min_state_count": 0,
+   "share_states_ok": 0.95
+  },
+  {
+   "D": 32,
+   "seed": 135,
+   "n_nodes": 529,
+   "n_chords": 3,
+   "band_candidates_base": 376,
+   "min_state_count": 0,
+   "share_states_ok": 0.95
+  },
+  {
+   "D": 32,
+   "seed": 136,
+   "n_nodes": 529,
+   "n_chords": 2,
+   "band_candidates_base": 292,
+   "min_state_count": 0,
+   "share_states_ok": 0.85
+  },
+  {
+   "D": 32,
+   "seed": 137,
+   "n_nodes": 529,
+   "n_chords": 4,
+   "band_candidates_base": 289,
+   "min_state_count": 0,
+   "share_states_ok": 0.85
+  },
+  {
+   "D": 32,
+   "seed": 138,
+   "n_nodes": 529,
+   "n_chords": 3,
+   "band_candidates_base": 377,
+   "min_state_count": 0,
+   "share_states_ok": 0.95
+  },
+  {
+   "D": 32,
+   "seed": 139,
+   "n_nodes": 529,
+   "n_chords": 4,
+   "band_candidates_base": 294,
+   "min_state_count": 268,
+   "share_states_ok": 1.0
+  },
+  {
+   "D": 32,
+   "seed": 140,
+   "n_nodes": 529,
+   "n_chords": 3,
+   "band_candidates_base": 392,
+   "min_state_count": 0,
+   "share_states_ok": 0.9
+  },
+  {
+   "D": 32,
+   "seed": 141,
+   "n_nodes": 529,
+   "n_chords": 6,
+   "band_candidates_base": 392,
+   "min_state_count": 0,
+   "share_states_ok": 0.85
+  },
+  {
+   "D": 32,
+   "seed": 142,
+   "n_nodes": 529,
+   "n_chords": 2,
+   "band_candidates_base": 236,
+   "min_state_count": 0,
+   "share_states_ok": 0.95
+  },
+  {
+   "D": 32,
+   "seed": 143,
+   "n_nodes": 529,
+   "n_chords": 6,
+   "band_candidates_base": 301,
+   "min_state_count": 280,
+   "share_states_ok": 1.0
+  },
+  {
+   "D": 32,
+   "seed": 144,
+   "n_nodes": 529,
+   "n_chords": 7,
+   "band_candidates_base": 392,
+   "min_state_count": 0,
+   "share_states_ok": 0.9
+  },
+  {
+   "D": 32,
+   "seed": 145,
+   "n_nodes": 529,
+   "n_chords": 4,
+   "band_candidates_base": 260,
+   "min_state_count": 238,
+   "share_states_ok": 1.0
+  },
+  {
+   "D": 32,
+   "seed": 146,
+   "n_nodes": 529,
+   "n_chords": 7,
+   "band_candidates_base": 392,
+   "min_state_count": 0,
+   "share_states_ok": 0.75
+  },
+  {
+   "D": 32,
+   "seed": 147,
+   "n_nodes": 529,
+   "n_chords": 5,
+   "band_candidates_base": 391,
+   "min_state_count": 0,
+   "share_states_ok": 0.95
+  },
+  {
+   "D": 32,
+   "seed": 148,
+   "n_nodes": 529,
+   "n_chords": 4,
+   "band_candidates_base": 326,
+   "min_state_count": 304,
+   "share_states_ok": 1.0
+  },
+  {
+   "D": 32,
+   "seed": 149,
+   "n_nodes": 529,
+   "n_chords": 4,
+   "band_candidates_base": 392,
+   "min_state_count": 0,
+   "share_states_ok": 0.85
+  }
+ ]
+}
