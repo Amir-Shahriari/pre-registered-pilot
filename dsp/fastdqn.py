@@ -79,8 +79,23 @@ class DeepSAGEEncoder(nn.Module):
         return h
 
 
+GOAL_MARKERS = (None, "on", "zero")
+
+
 class FastGNNDQN(GNNDQN):
-    def __init__(self, *args, n_layers: int = 2, **kwargs) -> None:
+    def __init__(self, *args, n_layers: int = 2, goal_marker: str | None = None,
+                 marker_goal: str | None = None, **kwargs) -> None:
+        # Amendment 11: an optional fifth node-feature column. "on": 1 at marker_goal, 0 elsewhere;
+        # "zero": 0 everywhere (the control, same input shape, so the same initial weights for a
+        # seed). None (every earlier design): the 4 thesis features, unchanged.
+        if goal_marker not in GOAL_MARKERS:
+            raise ValueError(f"goal_marker {goal_marker!r}: one of {GOAL_MARKERS}")
+        in_dim = kwargs.get("node_in_dim", args[0] if args else 4)
+        if goal_marker is not None and (in_dim != 5 or marker_goal is None):
+            raise ValueError("goal_marker needs node_in_dim = 5 and marker_goal")
+        if goal_marker is None and marker_goal is not None:
+            raise ValueError("marker_goal without goal_marker")
+        self.goal_marker, self.marker_goal = goal_marker, marker_goal
         super().__init__(*args, **kwargs)
         # Keyed on the Data object itself (a held reference), not id(): ids are reused after GC.
         self._nbr_cache_data = None
@@ -113,6 +128,27 @@ class FastGNNDQN(GNNDQN):
         self._cached_embeddings = None
         self._cached_data_id = None
 
+    # ------------------------------------------------------------------ node features
+    def node_features(self, data) -> torch.Tensor:
+        """The encoder's input: data.x itself without a marker; with one, data.x plus the marker
+        column (amendment 11)."""
+        if self.goal_marker is None:
+            return data.x
+        col = torch.zeros((data.x.shape[0], 1), dtype=data.x.dtype, device=data.x.device)
+        if self.goal_marker == "on":
+            col[data.node_id_to_idx[self.marker_goal], 0] = 1.0
+        return torch.cat([data.x, col], dim=1)
+
+    def encode(self, data):
+        if self.goal_marker is None:
+            return super().encode(data)
+        self.encoder.eval()                 # the thesis encode, on the marked input
+        with torch.no_grad():
+            emb = self.encoder(self.node_features(data).to(self.device), data.edge_index.to(self.device))
+        self._cached_embeddings = emb
+        self._cached_data_id = id(data)
+        return emb
+
     # ------------------------------------------------------------------ action selection
     def q_values(self, state, valid_actions, goal, data):
         emb = self._get_emb(data)
@@ -136,6 +172,8 @@ class FastGNNDQN(GNNDQN):
     def learn_from_batch(self, batch, data, gamma=None, goal_node=None, trace_iteration=-1,
                          trace_expert_buf_size=-1, trace_online_buf_size=-1) -> float:
         if self._trace_writer is not None:
+            if self.goal_marker is not None:
+                raise RuntimeError("the thesis trace path has no goal marker")
             return super().learn_from_batch(batch, data, gamma, goal_node, trace_iteration,
                                             trace_expert_buf_size, trace_online_buf_size)
         if not batch:
@@ -160,7 +198,7 @@ class FastGNNDQN(GNNDQN):
 
         self._encoder_raw.train()
         self._q_head_raw.train()
-        x = data.x.to(self.device)
+        x = self.node_features(data).to(self.device)
         ei = data.edge_index.to(self.device)
         emb = self._encoder_raw(x, ei)
         with torch.no_grad():

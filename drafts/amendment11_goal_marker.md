@@ -1,4 +1,4 @@
-# DRAFT: Amendment 11, goal-marking intervention (NOT registered, NOT to be run without approval)
+# DRAFT (superseded 2026-12-03 by prereg/amendments/2026-12-03_goal_marker.md): Amendment 11, goal-marking intervention
 
 - **Status: draft for the investigator.** No code, config or instance exists for it. It will be
   registered only after amendment 10 is analysed and the investigator approves.

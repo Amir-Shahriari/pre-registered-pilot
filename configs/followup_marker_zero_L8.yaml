@@ -1,0 +1,90 @@
+# Amendment 11 (prereg/amendments/2026-12-03_goal_marker.md): amendment 8's F2 L = 8 design
+# (configs/followup_depth_f2_L8.yaml) on the same instances and seeds (0-119), with a fifth node
+# feature, goal_marker: zero (0 at every node (control: same input shape)), and final weights saved.
+# Only name, design, results_dir, seeds, model.goal_marker and save differ from configs/followup_depth_f2_L8.yaml.
+
+name: demo_signal_pilot_followup_marker_zero_L8
+family: F2
+design: marker_followup
+results_dir: followup_marker_zero_L8
+instances_file: results/followup_depth_f2/instances.json
+
+rgg:
+  mean_degree: 6.0
+  side: 140.0
+
+weights:
+  max_distance: 30.0
+  max_time: 15.0
+  deactivate_prob: 0.15
+  node_deactivate_prob: 0.05
+
+diameters: [32]
+
+instances:
+  master_seed: 20261126
+  max_attempts: 20
+  eval_check_states: 20
+  eval_min_share: 0.6
+
+seeds:                         # seed index i: its instance and the training seed (amendment 8's)
+  first: 0
+  n: 120
+
+arms: [A3_goal_adjacent, A4_full_route]
+
+model:
+  n_layers: 8
+  goal_marker: "zero"              # amendment 11: fifth node feature, 0 at every node (control: same input shape)
+
+train:                         # = stage B F2 (= stage A after amendment 1)
+  n_iterations: 100
+  episodes_per_iteration: 200
+  grad_steps_per_episode: 4
+  batch_size: 64
+  hidden_dim: 64
+  lr: 1.0e-4
+  gamma: 0.99
+  target_update_interval: 100
+  epsilon_start: 0.40
+  epsilon_end: 0.05
+  epsilon_decay_iterations: 10
+  expert_ratio: 0.30
+  expert_fill: true
+  pre_seed_n_states: 3
+  pre_seed_k_paths: 3
+  oracle_pool: classical_only
+  her_k: 4
+  n_pretrain: 1000
+
+reward:
+  mask_visited: true
+  beta: 5.0
+  calib_paths: 25
+  calib_rng_seed: 7
+
+eval:
+  budgets: [300, 1000]
+  primary_budget: 300
+  n_heldout_starts: 40
+  heldout_band: [0.5, 1.0]
+  max_eval_redraws: 20
+  checkpoint_every: 1
+  primary_window: 10
+
+device: cpu
+runtime:
+  threads_per_run: 1
+  workers: 31
+
+profiles:                      # dev instances (master seed 99991126): never test conditions
+  smoke:                       # pipeline check before registration, tiny budget, never analysed
+    master_seed: 99991126
+    instances_file: results/stage_b_f2_bench/instances.json   # stage B's dev instances (d = 32, seeds 0, 1)
+    seed_indices: [0, 1]
+    n_iterations: 10
+    episodes_per_iteration: 20
+    checkpoint_every: 1
+
+save:
+  final_weights: true         # standing rule (2026-12-02): encoder, Q head and evaluation state per unit

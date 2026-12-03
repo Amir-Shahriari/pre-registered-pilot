@@ -71,7 +71,9 @@ REQUIRED_ARMS = {"F1": PRIMARY_ARMS,
                  # amendment 8: the depth axis retargeted to F2 and F1-S at d = 32
                  "depth_followup": ("A3_goal_adjacent", "A4_full_route"),
                  # amendment 10: amendment 8's subset with final weights saved
-                 "embed_followup": ("A3_goal_adjacent", "A4_full_route")}
+                 "embed_followup": ("A3_goal_adjacent", "A4_full_route"),
+                 # amendment 11: goal marker (or zero-marker control) on F2 at d = 32, weights saved
+                 "marker_followup": ("A3_goal_adjacent", "A4_full_route")}
 
 
 def check_config(cfg: dict) -> None:
@@ -88,6 +90,12 @@ def check_config(cfg: dict) -> None:
         raise ValueError(f"arms {cfg['arms']}: need {need}, allowed {ARMS}")
     if int(cfg.get("model", {}).get("n_layers", 2)) < 1:
         raise ValueError("model.n_layers >= 1")
+    marker = cfg.get("model", {}).get("goal_marker")
+    if marker is not None:              # amendment 11
+        if marker not in ("on", "zero") or design != "marker_followup":
+            raise ValueError(f"model.goal_marker {marker!r}: 'on' or 'zero', marker_followup design only")
+        if set(cfg["arms"]) - {"A3_goal_adjacent", "A4_full_route"}:
+            raise ValueError("goal_marker: arms A3 and A4 only (one goal per instance)")
     for arm, ds in cfg.get("arm_diameters", {}).items():
         if arm not in cfg["arms"] or not set(ds) <= set(cfg["diameters"]):
             raise ValueError(f"arm_diameters[{arm}] = {ds}")
@@ -203,12 +211,15 @@ def final_weights(agent, g, src: str, dst: str, ev: dict) -> dict:
         raise RuntimeError("graph is not at the evaluation state")
     data = dynamic_graph_to_pyg(g, device=torch.device("cpu"))
     cpu = lambda m: {k: v.detach().cpu().clone() for k, v in m.state_dict().items()}
-    return {"encoder": cpu(agent._encoder_raw), "q_head": cpu(agent._q_head_raw),
-            "n_layers": int(agent.n_layers), "hidden_dim": int(agent.hidden_dim),
-            "eval_state": {"node_ids": list(data.idx_to_node_id), "x": data.x.clone(),
-                           "edge_index": data.edge_index.clone()},
-            "eval_state_digest": ev["eval_state_digest"], "start": src, "goal": dst,
-            "heldout_starts": [r["start"] for r in ev["heldout"]]}
+    w = {"encoder": cpu(agent._encoder_raw), "q_head": cpu(agent._q_head_raw),
+         "n_layers": int(agent.n_layers), "hidden_dim": int(agent.hidden_dim),
+         "eval_state": {"node_ids": list(data.idx_to_node_id), "x": agent.node_features(data).clone(),
+                        "edge_index": data.edge_index.clone()},
+         "eval_state_digest": ev["eval_state_digest"], "start": src, "goal": dst,
+         "heldout_starts": [r["start"] for r in ev["heldout"]]}
+    if agent.goal_marker is not None:   # amendment 11: x above already carries the marker column
+        w["goal_marker"] = agent.goal_marker
+    return w
 
 
 def run_arm(arm: str, inst: dict, cfg: dict, device: torch.device) -> dict:
@@ -221,9 +232,11 @@ def run_arm(arm: str, inst: dict, cfg: dict, device: torch.device) -> dict:
     g = build_instance_graph(cfg, inst)
     src, dst = inst["start"], inst["goal"]
     queries = [(src, dst)]
-    agent = FastGNNDQN(node_in_dim=4, hidden_dim=T["hidden_dim"], lr=T["lr"], gamma=T["gamma"],
+    marker = cfg.get("model", {}).get("goal_marker")     # amendment 11; None for every earlier design
+    agent = FastGNNDQN(node_in_dim=5 if marker else 4, hidden_dim=T["hidden_dim"], lr=T["lr"], gamma=T["gamma"],
                        target_update_interval=T["target_update_interval"], seed=seed, device=device,
-                       n_layers=int(cfg.get("model", {}).get("n_layers", 2)))
+                       n_layers=int(cfg.get("model", {}).get("n_layers", 2)),
+                       goal_marker=marker, marker_goal=dst if marker else None)
     env_kwargs = {"mask_visited": True, "goal_bonus": calib["goal_bonus"],
                   "cost_scale": calib["cost_scale"]}
     k_paths = pool_pre_seed_k_paths(T["oracle_pool"], T["pre_seed_k_paths"])
