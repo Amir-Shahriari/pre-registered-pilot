@@ -1,7 +1,8 @@
 # Amendment 11 (2026-12-03): goal marker against a zero-marker control (F2, d = 32, L = 2, 4, 8)
 
-- **Status: registered.** `prereg/SHA256SUMS` covers this text, the code, the six configs and the
-  instance file in the registration commit, before any amendment 11 unit has run.
+- **Status: registered.** Design and code at `988b42c`. `prereg/SHA256SUMS` covers this text, the
+  code, the six configs, the instance file and amendment 8's F2 unit manifests in the registration
+  commit, before any amendment 11 unit has run.
 - **New training runs: 1,440 units.** F2 at d = 32; L = 2, 4, 8; arms A3 and A4; seeds 0–119
   (amendment 8's instances and training seeds); two marker conditions.
 - **Every unit saves its final weights** (standing rule, 2026-12-02).
