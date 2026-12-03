@@ -25,6 +25,7 @@ only.
 | Stage B priority 2 (depth on the 625-node lattice) | withdrawn by amendment 8, never run |
 | Amendment 8: depth axis retargeted to F2 and F1-S at d = 32 (L = 2, 4, 8; A3, A4; 120 seeds; P1 F2 slope per doubling, P2 F2 minus F1-S, Holm; substitution only if A3 rises) | registered before any amendment 8 unit (`prereg/amendments/2026-11-29_depth_retargeted.md`); 1,200 units (`08789bc`); analysis run once (results/followup_depth/); reading P1 "depth widens the gap", P2 "no evidence that depth changes the structure difference" |
 | Amendment 9: WL structural redundancy (goal-marker initial colour, L = 2, 4, 8) and Balanced Forman curvature; one pre-registered prediction (F1 > F2 > F3); exploratory relation to the gap; no training | registered before any feature value was looked at (`prereg/amendments/2026-12-02_wl_curvature.md`, `39ee012`); analysis run once (`8badaef`); reading "ranking partly confirmed" (2 of 9); report `reports/amendment9_report.md` |
+| Amendment 10: embedding measures with saved weights (F2 and F1-S, d = 32, L = 2, 4, 8; A3, A4; seeds 120-179; P1 sigma, P2 kappa slope, P3 A3-A4 CKA, Holm over 8) | registered before any amendment 10 unit (`prereg/amendments/2026-12-02_embedding_measures.md`, `4ab665c`); 720 units with weights (`9cbd377`); analysis run once (`7946dc9`); readings P1 "mixed", P2 "not confirmed" (F1-S opposite sign), P3 "confirmed"; report `reports/amendment10_report.md` |
 
 ## Standing rules for future amendments
 
