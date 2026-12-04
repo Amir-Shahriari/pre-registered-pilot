@@ -1,0 +1,288 @@
+keep-awake: system sleep blocked while the command runs
+240 units | 31 workers | device cpu | 1 thread(s) per run | commit 2f37eb3 | experiment
+keep-awake: system sleep blocked while the command runs
+240 units | 31 workers | device cpu | 1 thread(s) per run | commit 2f37eb3 | experiment
+[   2394s] 1/240 d32 s11 A3_goal_adjacent  train 2357s
+[   2584s] 2/240 d32 s11 A4_full_route     train 2543s
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "C:\Users\amirh\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\multiprocessing\pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amirh\Desktop\demo-signal-pilot\dsp\run.py", line 175, in _work
+    "stack": {**stack.stack_record(dev, seeds=[inst["seed_index"]]), **_WORKER["threads"]},
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amirh\Desktop\demo-signal-pilot\dsp\stack.py", line 53, in stack_record
+    "git_dirty": git_dirty(),
+                 ^^^^^^^^^^^
+  File "C:\Users\amirh\Desktop\demo-signal-pilot\dsp\stack.py", line 30, in git_dirty
+    if _git("status", "--porcelain", "--untracked-files=no"):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amirh\Desktop\demo-signal-pilot\dsp\stack.py", line 17, in _git
+    return subprocess.check_output(["git", *args], cwd=ROOT, text=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amirh\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amirh\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'status', '--porcelain', '--untracked-files=no']' returned non-zero exit status 3221225794.
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\amirh\Desktop\demo-signal-pilot\dsp\run.py", line 268, in <module>
+    main()
+  File "C:\Users\amirh\Desktop\demo-signal-pilot\dsp\run.py", line 260, in main
+    for r in pool.imap_unordered(_work, tasks):
+  File "C:\Users\amirh\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\Lib\multiprocessing\pool.py", line 873, in next
+    raise value
+subprocess.CalledProcessError: Command '['git', 'status', '--porcelain', '--untracked-files=no']' returned non-zero exit status 3221225794.
+keep-awake: system sleep blocked while the command runs
+238 units | 31 workers | device cpu | 1 thread(s) per run | commit 2f37eb3 | experiment
+[   2437s] 1/238 d32 s3 A3_goal_adjacent  train 2403s
+[   2534s] 2/238 d32 s12 A3_goal_adjacent  train 2495s
+[   2551s] 3/238 d32 s3 A4_full_route     train 2509s
+[   2580s] 4/238 d32 s6 A3_goal_adjacent  train 2540s
+[   2607s] 5/238 d32 s6 A4_full_route     train 2566s
+[   2630s] 6/238 d32 s12 A4_full_route     train 2587s
+[   2643s] 7/238 d32 s13 A3_goal_adjacent  train 2603s
+[   2730s] 8/238 d32 s2 A3_goal_adjacent  train 2687s
+[   2731s] 9/238 d32 s5 A3_goal_adjacent  train 2688s
+[   2757s] 10/238 d32 s1 A3_goal_adjacent  train 2716s
+[   2777s] 11/238 d32 s5 A4_full_route     train 2731s
+[   2783s] 12/238 d32 s16 A3_goal_adjacent  train 2740s
+[   2796s] 13/238 d32 s13 A4_full_route     train 2750s
+[   2819s] 14/238 d32 s2 A4_full_route     train 2771s
+[   2826s] 15/238 d32 s4 A3_goal_adjacent  train 2780s
+[   2855s] 16/238 d32 s1 A4_full_route     train 2809s
+[   2874s] 17/238 d32 s0 A3_goal_adjacent  train 2831s
+[   2933s] 18/238 d32 s9 A3_goal_adjacent  train 2888s
+[   2970s] 19/238 d32 s0 A4_full_route     train 2923s
+[   2980s] 20/238 d32 s4 A4_full_route     train 2930s
+[   2998s] 21/238 d32 s7 A3_goal_adjacent  train 2953s
+[   3070s] 22/238 d32 s10 A3_goal_adjacent  train 3021s
+[   3070s] 23/238 d32 s7 A4_full_route     train 3021s
+[   3074s] 24/238 d32 s9 A4_full_route     train 3028s
+[   3080s] 25/238 d32 s15 A3_goal_adjacent  train 3032s
+[   3088s] 26/238 d32 s8 A3_goal_adjacent  train 3041s
+[   3141s] 27/238 d32 s15 A4_full_route     train 3090s
+[   3152s] 28/238 d32 s8 A4_full_route     train 3104s
+[   3176s] 29/238 d32 s10 A4_full_route     train 3119s
+[   3322s] 30/238 d32 s14 A3_goal_adjacent  train 3267s
+[   3374s] 31/238 d32 s14 A4_full_route     train 3317s
+[   5264s] 32/238 d32 s23 A3_goal_adjacent  train 2422s
+[   5289s] 33/238 d32 s16 A4_full_route     train 2817s
+[   5302s] 34/238 d32 s22 A3_goal_adjacent  train 2492s
+[   5337s] 35/238 d32 s23 A4_full_route     train 2484s
+[   5384s] 36/238 d32 s22 A4_full_route     train 2558s
+[   5443s] 37/238 d32 s27 A3_goal_adjacent  train 2348s
+[   5509s] 38/238 d32 s19 A3_goal_adjacent  train 2843s
+[   5538s] 39/238 d32 s24 A3_goal_adjacent  train 2651s
+[   5563s] 40/238 d32 s19 A4_full_route     train 2884s
+[   5563s] 41/238 d32 s26 A3_goal_adjacent  train 2555s
+[   5577s] 42/238 d32 s21 A3_goal_adjacent  train 2784s
+[   5609s] 43/238 d32 s27 A4_full_route     train 2508s
+[   5641s] 44/238 d32 s17 A3_goal_adjacent  train 3070s
+[   5660s] 45/238 d32 s24 A4_full_route     train 2749s
+[   5665s] 46/238 d32 s18 A3_goal_adjacent  train 3045s
+[   5698s] 47/238 d32 s25 A3_goal_adjacent  train 2735s
+[   5703s] 48/238 d32 s29 A3_goal_adjacent  train 2586s
+[   5731s] 49/238 d32 s17 A4_full_route     train 3139s
+[   5732s] 50/238 d32 s21 A4_full_route     train 2916s
+[   5732s] 51/238 d32 s26 A4_full_route     train 2703s
+[   5732s] 52/238 d32 s20 A3_goal_adjacent  train 2965s
+[   5785s] 53/238 d32 s20 A4_full_route     train 3016s
+[   5808s] 54/238 d32 s18 A4_full_route     train 3156s
+[   5852s] 55/238 d32 s25 A4_full_route     train 2849s
+[   5853s] 56/238 d32 s29 A4_full_route     train 2679s
+[   5983s] 57/238 d32 s30 A3_goal_adjacent  train 2797s
+[   6044s] 58/238 d32 s28 A3_goal_adjacent  train 2936s
+[   6195s] 59/238 d32 s31 A3_goal_adjacent  train 2840s
+[   6207s] 60/238 d32 s30 A4_full_route     train 2992s
+[   6258s] 61/238 d32 s28 A4_full_route     train 3138s
+[   6320s] 62/238 d32 s31 A4_full_route     train 2909s
+[   7788s] 63/238 d32 s38 A3_goal_adjacent  train 2129s
+[   7915s] 64/238 d32 s36 A3_goal_adjacent  train 2330s
+[   7927s] 65/238 d32 s38 A4_full_route     train 2241s
+[   8038s] 66/238 d32 s33 A3_goal_adjacent  train 2707s
+[   8114s] 67/238 d32 s35 A3_goal_adjacent  train 2575s
+[   8168s] 68/238 d32 s36 A4_full_route     train 2576s
+[   8239s] 69/238 d32 s35 A4_full_route     train 2670s
+[   8249s] 70/238 d32 s44 A3_goal_adjacent  train 2373s
+[   8281s] 71/238 d32 s33 A4_full_route     train 2905s
+[   8347s] 72/238 d32 s37 A3_goal_adjacent  train 2738s
+[   8404s] 73/238 d32 s43 A3_goal_adjacent  train 2569s
+[   8424s] 74/238 d32 s37 A4_full_route     train 2781s
+[   8437s] 75/238 d32 s40 A3_goal_adjacent  train 2706s
+[   8451s] 76/238 d32 s32 A3_goal_adjacent  train 3144s
+[   8505s] 77/238 d32 s44 A4_full_route     train 2493s
+[   8509s] 78/238 d32 s41 A3_goal_adjacent  train 2745s
+[   8528s] 79/238 d32 s43 A4_full_route     train 2644s
+[   8531s] 80/238 d32 s40 A4_full_route     train 2770s
+[   8581s] 81/238 d32 s32 A4_full_route     train 3244s
+[   8584s] 82/238 d32 s41 A4_full_route     train 2816s
+[   8630s] 83/238 d32 s39 A3_goal_adjacent  train 2931s
+[   8653s] 84/238 d32 s34 A3_goal_adjacent  train 3226s
+[   8802s] 85/238 d32 s39 A4_full_route     train 3064s
+[   8820s] 86/238 d32 s34 A4_full_route     train 3328s
+[   8884s] 87/238 d32 s42 A3_goal_adjacent  train 3112s
+[   9012s] 88/238 d32 s42 A4_full_route     train 3185s
+[   9203s] 89/238 d32 s46 A3_goal_adjacent  train 2958s
+[   9205s] 90/238 d32 s45 A3_goal_adjacent  train 3120s
+[   9345s] 91/238 d32 s47 A3_goal_adjacent  train 2989s
+[   9399s] 92/238 d32 s45 A4_full_route     train 3160s
+[   9408s] 93/238 d32 s46 A4_full_route     train 3104s
+[  10341s] 94/238 d32 s48 A3_goal_adjacent  train 2400s
+[  10454s] 95/238 d32 s48 A4_full_route     train 2497s
+[  10670s] 96/238 d32 s52 A3_goal_adjacent  train 2300s
+[  10793s] 97/238 d32 s52 A4_full_route     train 2362s
+[  10916s] 98/238 d32 s47 A4_full_route     train 3087s
+[  11026s] 99/238 d32 s55 A3_goal_adjacent  train 2489s
+[  11032s] 100/238 d32 s53 A3_goal_adjacent  train 2579s
+[  11056s] 101/238 d32 s49 A3_goal_adjacent  train 2980s
+[  11069s] 102/238 d32 s51 A3_goal_adjacent  train 2787s
+[  11072s] 103/238 d32 s55 A4_full_route     train 2515s
+[  11094s] 104/238 d32 s53 A4_full_route     train 2628s
+[  11132s] 105/238 d32 s50 A3_goal_adjacent  train 2927s
+[  11181s] 106/238 d32 s49 A4_full_route     train 3025s
+[  11197s] 107/238 d32 s51 A4_full_route     train 2875s
+[  11285s] 108/238 d32 s50 A4_full_route     train 3007s
+[  11340s] 109/238 d32 s56 A3_goal_adjacent  train 2775s
+[  11400s] 110/238 d32 s54 A3_goal_adjacent  train 2916s
+[  11515s] 111/238 d32 s54 A4_full_route     train 2974s
+[  11598s] 112/238 d32 s57 A3_goal_adjacent  train 2976s
+[  11637s] 113/238 d32 s59 A3_goal_adjacent  train 2786s
+[  11661s] 114/238 d32 s56 A4_full_route     train 3037s
+[  11744s] 115/238 d32 s57 A4_full_route     train 3075s
+[  11829s] 116/238 d32 s59 A4_full_route     train 2908s
+[  11873s] 117/238 d32 s58 A3_goal_adjacent  train 3178s
+[  12063s] 118/238 d32 s58 A4_full_route     train 3218s
+[  12335s] 119/238 d32 s61 A3_goal_adjacent  train 3090s
+[  12353s] 120/238 d32 s60 A3_goal_adjacent  train 3296s
+[  12551s] 121/238 d32 s62 A3_goal_adjacent  train 3111s
+[  12583s] 122/238 d32 s61 A4_full_route     train 3193s
+[  12586s] 123/238 d32 s62 A4_full_route     train 3138s
+[  12662s] 124/238 d32 s60 A4_full_route     train 3410s
+[  13115s] 125/238 d32 s63 A3_goal_adjacent  train 2725s
+[  13319s] 126/238 d32 s63 A4_full_route     train 2817s
+[  13428s] 127/238 d32 s68 A3_goal_adjacent  train 2299s
+[  13482s] 128/238 d32 s64 A3_goal_adjacent  train 2769s
+[  13564s] 129/238 d32 s68 A4_full_route     train 2394s
+[  13700s] 130/238 d32 s64 A4_full_route     train 2860s
+[  13824s] 131/238 d32 s65 A3_goal_adjacent  train 2865s
+[  13937s] 132/238 d32 s66 A3_goal_adjacent  train 2862s
+[  13990s] 133/238 d32 s65 A4_full_route     train 2918s
+[  14039s] 134/238 d32 s66 A4_full_route     train 2936s
+[  14112s] 135/238 d32 s67 A3_goal_adjacent  train 2995s
+[  14144s] 136/238 d32 s70 A3_goal_adjacent  train 2815s
+[  14254s] 137/238 d32 s72 A3_goal_adjacent  train 2613s
+[  14273s] 138/238 d32 s70 A4_full_route     train 2887s
+[  14314s] 139/238 d32 s67 A4_full_route     train 3186s
+[  14375s] 140/238 d32 s72 A4_full_route     train 2691s
+[  14507s] 141/238 d32 s73 A3_goal_adjacent  train 2802s
+[  14513s] 142/238 d32 s69 A3_goal_adjacent  train 3278s
+[  14622s] 143/238 d32 s71 A3_goal_adjacent  train 3169s
+[  14683s] 144/238 d32 s73 A4_full_route     train 2891s
+[  14713s] 145/238 d32 s69 A4_full_route     train 3456s
+[  14784s] 146/238 d32 s71 A4_full_route     train 3215s
+[  14800s] 147/238 d32 s74 A3_goal_adjacent  train 2927s
+[  14951s] 148/238 d32 s74 A4_full_route     train 3029s
+[  15089s] 149/238 d32 s76 A3_goal_adjacent  train 2691s
+[  15246s] 150/238 d32 s75 A3_goal_adjacent  train 3132s
+[  15331s] 151/238 d32 s76 A4_full_route     train 2731s
+[  15488s] 152/238 d32 s77 A3_goal_adjacent  train 2859s
+[  15494s] 153/238 d32 s78 A3_goal_adjacent  train 2788s
+[  15554s] 154/238 d32 s75 A4_full_route     train 3167s
+[  15592s] 155/238 d32 s77 A4_full_route     train 2958s
+[  16125s] 156/238 d32 s79 A3_goal_adjacent  train 2769s
+[  16178s] 157/238 d32 s78 A4_full_route     train 3023s
+[  16187s] 158/238 d32 s82 A3_goal_adjacent  train 2227s
+[  16227s] 159/238 d32 s81 A3_goal_adjacent  train 2502s
+[  16281s] 160/238 d32 s79 A4_full_route     train 2814s
+[  16310s] 161/238 d32 s83 A3_goal_adjacent  train 2248s
+[  16409s] 162/238 d32 s82 A4_full_route     train 2392s
+[  16430s] 163/238 d32 s81 A4_full_route     train 2576s
+[  16530s] 164/238 d32 s83 A4_full_route     train 2390s
+[  16687s] 165/238 d32 s80 A3_goal_adjacent  train 3161s
+[  16819s] 166/238 d32 s85 A3_goal_adjacent  train 2515s
+[  16841s] 167/238 d32 s80 A4_full_route     train 3230s
+[  16982s] 168/238 d32 s85 A4_full_route     train 2632s
+[  16986s] 169/238 d32 s88 A3_goal_adjacent  train 2277s
+[  16992s] 170/238 d32 s84 A3_goal_adjacent  train 2817s
+[  17245s] 171/238 d32 s88 A4_full_route     train 2502s
+[  17312s] 172/238 d32 s87 A3_goal_adjacent  train 2764s
+[  17316s] 173/238 d32 s84 A4_full_route     train 3025s
+[  17401s] 174/238 d32 s86 A3_goal_adjacent  train 2986s
+[  17506s] 175/238 d32 s87 A4_full_route     train 2842s
+[  17594s] 176/238 d32 s86 A4_full_route     train 3046s
+[  17601s] 177/238 d32 s90 A3_goal_adjacent  train 2622s
+[  17610s] 178/238 d32 s89 A3_goal_adjacent  train 2793s
+[  17760s] 179/238 d32 s89 A4_full_route     train 2921s
+[  17774s] 180/238 d32 s93 A3_goal_adjacent  train 2198s
+[  17824s] 181/238 d32 s90 A4_full_route     train 2703s
+[  18004s] 182/238 d32 s93 A4_full_route     train 2386s
+[  18181s] 183/238 d32 s92 A3_goal_adjacent  train 2666s
+[  18252s] 184/238 d32 s92 A4_full_route     train 2724s
+[  18279s] 185/238 d32 s91 A3_goal_adjacent  train 2996s
+[  18486s] 186/238 d32 s91 A4_full_route     train 3111s
+[  19091s] 187/238 d32 s96 A3_goal_adjacent  train 2778s
+[  19186s] 188/238 d32 s94 A3_goal_adjacent  train 3022s
+[  19200s] 189/238 d32 s97 A3_goal_adjacent  train 2758s
+[  19235s] 190/238 d32 s95 A3_goal_adjacent  train 3013s
+[  19293s] 191/238 d32 s98 A3_goal_adjacent  train 2732s
+[  19307s] 192/238 d32 s96 A4_full_route     train 2960s
+[  19310s] 193/238 d32 s97 A4_full_route     train 2845s
+[  19323s] 194/238 d32 s94 A4_full_route     train 3103s
+[  19373s] 195/238 d32 s95 A4_full_route     train 3104s
+[  19426s] 196/238 d32 s99 A3_goal_adjacent  train 2577s
+[  19519s] 197/238 d32 s98 A4_full_route     train 2798s
+[  19572s] 198/238 d32 s99 A4_full_route     train 2694s
+[  19680s] 199/238 d32 s100 A3_goal_adjacent  train 2669s
+[  19818s] 200/238 d32 s100 A4_full_route     train 2798s
+[  19888s] 201/238 d32 s101 A3_goal_adjacent  train 2863s
+[  19900s] 202/238 d32 s102 A3_goal_adjacent  train 2558s
+[  19962s] 203/238 d32 s103 A3_goal_adjacent  train 2536s
+[  19990s] 204/238 d32 s102 A4_full_route     train 2640s
+[  20203s] 205/238 d32 s101 A4_full_route     train 2921s
+[  20265s] 206/238 d32 s103 A4_full_route     train 2726s
+[  20301s] 207/238 d32 s105 A3_goal_adjacent  train 2662s
+[  20310s] 208/238 d32 s106 A3_goal_adjacent  train 2512s
+[  20464s] 209/238 d32 s106 A4_full_route     train 2609s
+[  20577s] 210/238 d32 s104 A3_goal_adjacent  train 2945s
+[  20604s] 211/238 d32 s104 A4_full_route     train 2965s
+[  20663s] 212/238 d32 s105 A4_full_route     train 2870s
+[  20732s] 213/238 d32 s107 A3_goal_adjacent  train 2697s
+[  20928s] 214/238 d32 s107 A4_full_route     train 2714s
+[  21075s] 215/238 d32 s108 A3_goal_adjacent  train 2793s
+[  21201s] 216/238 d32 s108 A4_full_route     train 2885s
+[  21423s] 217/238 d32 s113 A3_goal_adjacent  train 2082s
+[  21535s] 218/238 d32 s113 A4_full_route     train 2140s
+[  21579s] 219/238 d32 s109 A3_goal_adjacent  train 3054s
+[  21644s] 220/238 d32 s110 A3_goal_adjacent  train 2430s
+[  21701s] 221/238 d32 s110 A4_full_route     train 2471s
+[  21755s] 222/238 d32 s112 A3_goal_adjacent  train 2422s
+[  21777s] 223/238 d32 s115 A3_goal_adjacent  train 2183s
+[  21831s] 224/238 d32 s112 A4_full_route     train 2491s
+[  21852s] 225/238 d32 s111 A3_goal_adjacent  train 2589s
+[  21855s] 226/238 d32 s117 A3_goal_adjacent  train 1937s
+[  21942s] 227/238 d32 s111 A4_full_route     train 2618s
+[  21946s] 228/238 d32 s115 A4_full_route     train 2241s
+[  21952s] 229/238 d32 s117 A4_full_route     train 1969s
+[  22023s] 230/238 d32 s116 A3_goal_adjacent  train 2180s
+[  22057s] 231/238 d32 s109 A4_full_route     train 2927s
+[  22087s] 232/238 d32 s116 A4_full_route     train 2174s
+[  22169s] 233/238 d32 s114 A3_goal_adjacent  train 2709s
+[  22242s] 234/238 d32 s119 A3_goal_adjacent  train 1957s
+[  22283s] 235/238 d32 s119 A4_full_route     train 1961s
+[  22287s] 236/238 d32 s114 A4_full_route     train 2729s
+[  22642s] 237/238 d32 s118 A3_goal_adjacent  train 2619s
+[  22814s] 238/238 d32 s118 A4_full_route     train 2577s
+finished 238 units in 22814s
+keep-awake: system sleep blocked while the command runs
+0 units | 31 workers | device cpu | 1 thread(s) per run | commit 2f37eb3 | experiment
+finished 0 units in 0s
