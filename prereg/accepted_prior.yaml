@@ -16,6 +16,9 @@
 # Amendment 11 (prereg/amendments/2026-12-03_goal_marker.md) extends it again: dsp/fastdqn.py and
 # dsp/arms.py add an optional goal-marker input, used only when a config sets model.goal_marker
 # (no earlier config does; rows and weights checked identical without it).
+# Amendment 12 (prereg/amendments/2026-12-06_baselines_pilot.md) extends it again: dsp/arms.py adds
+# arms B1-B3, allowed only in the baselines_pilot design and dispatched before any earlier arm's code
+# (amendment 8 units rerun identical).
 - commit: c82d53b
   sha256sums_sha256: 280a250a31e71c0382117817c191f2d63125d5f2f1d9f3196950dff1ca37a689
   configs:
@@ -23,6 +26,7 @@
     - configs/stage_b_f3.yaml
   changed:
     - dsp/arms.py                       # pre-seed cap read from train.max_preseed_states; default 20 = the value these units ran with;
+                                        # amendment 12: arms B1-B3, only in the baselines_pilot design (dispatched to dsp/baselines.py);
                                         # amendment 11: goal_marker passed only with model.goal_marker; marker_followup design's arms;
                                         # amendment 10: final_weights, only with save.final_weights; the embed_followup design's arms;
                                         # amendment 5: the arms required by the F1_sized and F3_long designs;
@@ -92,3 +96,11 @@
     - results/followup_depth_f2_L2/units.sha256     # added: manifest of amendment 8's F2 units (08789bc)
     - results/followup_depth_f2_L4/units.sha256     # added: manifest of amendment 8's F2 units (08789bc)
     - results/followup_depth_f2_L8/units.sha256     # added: manifest of amendment 8's F2 units (08789bc)
+    - prereg/amendments/2026-12-06_baselines_pilot.md       # added: amendment 12
+    - prereg/amendments/2026-12-06_baselines_pilot_notes.md # added: amendment 12 method notes
+    - dsp/baselines.py                              # added: amendment 12 baseline arms (B1-B3 only)
+    - dsp/baselines_summary.py                      # added: amendment 12 registered summary
+    - configs/baselines_pilot_f2.yaml               # added: amendment 12 design
+    - configs/baselines_pilot_f3.yaml               # added: amendment 12 design
+    - results/baselines_pilot_f2/instances.json     # added: amendment 12 F2 instances, seeds 180-189 (topology only)
+    - results/baselines_pilot_f3/instances.json     # added: amendment 12 F3 instances, seed indices 200-209 (topology only)

@@ -1,7 +1,8 @@
 # Amendment 12 (2026-12-06): implementation pilot of two external baselines (RLPD-style, JSRL-style)
 
-- **Status: draft, not registered.** On registration this line records the design and code
-  commit and the registration commit.
+- **Status: registered.** Design and code at `f0d6338`; instances at `e2d20c0`.
+  `prereg/SHA256SUMS` covers this text, the method notes, the code, the two configs and the two
+  instance files in the registration commit, before any amendment 12 unit has run.
 - **Purpose:** an implementation and sanity pilot only. It checks three things:
   - that two published demonstration-augmented methods can be adapted faithfully to our GNN-DQN
     and graphs;
