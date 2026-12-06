@@ -1,0 +1,114 @@
+# Amendment 12 (prereg/amendments/2026-12-06_baselines_pilot.md): implementation pilot of two external
+# baselines (RLPD-style, JSRL-style) on F3 at d = 16, L = 2, with A3 and A4 rerun on the same instances
+# as references. Everything that builds, trains and evaluates an A3/A4 unit is stage B's F3 design
+# (configs/stage_b_f3.yaml: half perturbation rates, 100 iterations). Only these differ: name, design,
+# results_dir, instances_file (10 places of the registered forward walk that were never accepted as
+# seeds but pass at d = 16; scripts/baselines_instances.py), diameters, seeds, arms, the `baselines`
+# block (read only by arms B1-B3), the profiles and save. The reach numbers are descriptive.
+
+name: demo_signal_pilot_baselines_pilot_f3
+family: F3                     # hop-ball subgraphs of OSM drive networks (dsp/families.py)
+design: baselines_pilot
+results_dir: baselines_pilot_f3
+instances_file: results/baselines_pilot_f3/instances.json
+
+places:                        # sampling frame and data (scripts/f3_fetch.py, data/f3/)
+  gazetteer: geonames_cities5000   # https://download.geonames.org/export/dump/cities5000.zip (CC BY 4.0)
+  country: AU
+  feature_class: P             # populated places
+  min_population: 5000
+  order_seed: 20261125         # one seeded permutation of the frame (sorted by geonameid first)
+  direction: forward           # experiment walks the permutation forward; dev profiles walk it backward
+  min_separation_km: 20.0      # a place is skipped if within this distance of an accepted place
+  bbox_half_m: 5000            # OSMnx drive network in the box centre +/- 5 km, simplified
+  max_places_tried: 400
+
+weights:                       # thesis edge-weight model (dsp/families.GeoDynamicGraph); perturbation at half
+  max_distance: 30.0           # the thesis rates, decided 2026-11-25 before any F3 instance was built: at the
+  max_time: 15.0               # thesis rates (0.15 / 0.05) the goal of a road subgraph is reachable in a median
+  deactivate_prob: 0.075       # 60-65% of perturbation states, against 85-97% on F1; at half the rates 80-93%
+  node_deactivate_prob: 0.025  # (amendment 2, section on F3 connectivity; results/f3_connectivity.json)
+
+diameters: [16]
+
+instances:
+  master_seed: 20261125
+  max_attempts: 20             # centre nodes tried per (place, diameter): the k-th nearest node to
+                               # the place's gazetteer point, k = 0, 1, ...
+  eval_check_states: 20        # acceptance (dsp/instances._eval_ok): >= n_heldout_starts band candidates on
+  eval_min_share: 0.6          # the base graph, and in >= 60% of 20 perturbation states >= n_heldout_starts
+                               # of them active and able to reach the goal. The experiment redraws up to 21
+                               # states per evaluation: at 60%, all 21 fail with probability 0.4^21 = 4e-9
+
+seeds:                         # pilot seed indices (training seeds) of the 10 places; never used before
+  indices: [200, 201, 202, 203, 204, 205, 206, 207, 208, 209]
+
+arms: [A3_goal_adjacent, A4_full_route, B1_rlpd_goal_entering, B2_rlpd_full_route, B3_jsrl]
+
+model:
+  n_layers: 2                  # thesis GraphSAGE depth
+
+train:                         # = stage A (amendment 1)
+  n_iterations: 100
+  episodes_per_iteration: 200
+  grad_steps_per_episode: 4
+  batch_size: 64
+  hidden_dim: 64
+  lr: 1.0e-4
+  gamma: 0.99
+  target_update_interval: 100
+  epsilon_start: 0.40
+  epsilon_end: 0.05
+  epsilon_decay_iterations: 10
+  expert_ratio: 0.30
+  expert_fill: true
+  pre_seed_n_states: 3
+  pre_seed_k_paths: 3
+  oracle_pool: classical_only
+  her_k: 4
+  n_pretrain: 1000
+
+reward:
+  mask_visited: true
+  beta: 5.0
+  calib_paths: 25
+  calib_rng_seed: 7
+
+eval:
+  budgets: [300, 1000]
+  primary_budget: 300
+  n_heldout_starts: 40
+  heldout_band: [0.5, 1.0]
+  max_eval_redraws: 20
+  checkpoint_every: 1
+  primary_window: 10
+
+device: cpu
+runtime:
+  threads_per_run: 1
+  workers: 31
+
+profiles:                      # dev places only (the permutation walked backward): never test conditions
+  smoke:                       # pipeline check before registration, tiny budget, never analysed
+    instances_file: results/stage_b_f3_bench/instances.json   # stage B's dev places (d = 16, seeds 0, 1)
+    seed_indices: [0, 1]
+    n_iterations: 10
+    episodes_per_iteration: 20
+    checkpoint_every: 1
+
+baselines:                     # amendment 12, arms B1-B3 only (prereg/amendments/2026-12-06_baselines_pilot_notes.md)
+  rlpd:
+    offline_ratio: 0.5         # symmetric sampling (RLPD 4.1)
+    ensemble_size: 10          # E (RLPD Table 1; rlpd_config.py num_qs = 10), heads on one shared encoder
+    target_subset: 1           # Z (README AntMaze command: num_min_qs = 1, the sparse-reward setting)
+    utd_multiplier: 1.5        # gradient steps x 1.5 (6 per episode); the paper's 20 per env step is unaffordable
+    layer_norm: true           # LayerNorm in the Q head (RLPD 4.2)
+  jsrl:
+    n_stages: 10               # n (JSRL Table 11 fixes n = 10)
+    ma_horizon: 5              # moving-average horizon (JSRL A.4: 5 for D4RL)
+    tolerance: 0.05            # tolerance (JSRL Table 11)
+    eval_episodes: 1           # greedy episodes of the combined policy per iteration (deterministic here)
+    h1_states: 10              # perturbation states over which H1, the guide's mean solve length, is taken
+
+save:
+  final_weights: true          # standing rule (2026-12-02)

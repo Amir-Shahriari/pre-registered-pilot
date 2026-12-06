@@ -51,7 +51,10 @@ from qwarm.training.train_gnn_dqn import train_gnn_dqn
 from qwarm.utils.seeding import set_global_seed
 
 ARMS = ("A0_cold", "A1_her", "A2_pretrain_once", "A3_goal_adjacent", "A4_full_route",
-        "A5_matched_count", "A3_native")
+        "A5_matched_count", "A3_native",
+        # amendment 12: external baselines, dsp/baselines.py (baselines_pilot design only)
+        "B1_rlpd_goal_entering", "B2_rlpd_full_route", "B3_jsrl")
+BASELINE_ARMS = ARMS[7:]
 PRIMARY_ARMS = ARMS[:6]
 SELECTION = {"A3_goal_adjacent": "goal_entering", "A4_full_route": "full",
              "A5_matched_count": "random_nonfinal", "A3_native": "goal_entering"}
@@ -73,7 +76,10 @@ REQUIRED_ARMS = {"F1": PRIMARY_ARMS,
                  # amendment 10: amendment 8's subset with final weights saved
                  "embed_followup": ("A3_goal_adjacent", "A4_full_route"),
                  # amendment 11: goal marker (or zero-marker control) on F2 at d = 32, weights saved
-                 "marker_followup": ("A3_goal_adjacent", "A4_full_route")}
+                 "marker_followup": ("A3_goal_adjacent", "A4_full_route"),
+                 # amendment 12: implementation pilot of RLPD- and JSRL-style baselines
+                 "baselines_pilot": ("A3_goal_adjacent", "A4_full_route", "B1_rlpd_goal_entering",
+                                     "B2_rlpd_full_route", "B3_jsrl")}
 
 
 def check_config(cfg: dict) -> None:
@@ -96,6 +102,10 @@ def check_config(cfg: dict) -> None:
             raise ValueError(f"model.goal_marker {marker!r}: 'on' or 'zero', marker_followup design only")
         if set(cfg["arms"]) - {"A3_goal_adjacent", "A4_full_route"}:
             raise ValueError("goal_marker: arms A3 and A4 only (one goal per instance)")
+    if set(cfg["arms"]) & set(BASELINE_ARMS) and design != "baselines_pilot":
+        raise ValueError("arms B1-B3: baselines_pilot design only")
+    if design == "baselines_pilot" and marker is not None:
+        raise ValueError("baselines_pilot: no goal marker")
     for arm, ds in cfg.get("arm_diameters", {}).items():
         if arm not in cfg["arms"] or not set(ds) <= set(cfg["diameters"]):
             raise ValueError(f"arm_diameters[{arm}] = {ds}")
@@ -225,6 +235,9 @@ def final_weights(agent, g, src: str, dst: str, ev: dict) -> dict:
 def run_arm(arm: str, inst: dict, cfg: dict, device: torch.device) -> dict:
     if arm not in ARMS:
         raise ValueError(arm)
+    if arm in BASELINE_ARMS:            # amendment 12; every earlier arm continues below unchanged
+        from dsp.baselines import run_baseline_arm
+        return run_baseline_arm(arm, inst, cfg, device)
     T, R, E = cfg["train"], cfg["reward"], cfg["eval"]
     seed = int(inst["seed_index"])
     calib = inst["calibration"]
