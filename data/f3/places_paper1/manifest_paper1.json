@@ -1,0 +1,4411 @@
+{
+ "purpose": "Paper 1 development: continuation of stage B's registered forward walk (not registered)",
+ "frame": {
+  "url": "https://download.geonames.org/export/dump/cities5000.zip",
+  "zip_sha256": "a032af7a47d61eceb537916272cd1b573db40b59557a270f5fb8f2c9c798e22d",
+  "downloaded_utc": "2026-11-24T13:16:47Z",
+  "licence": "CC BY 4.0 (GeoNames, https://www.geonames.org)",
+  "filter": {
+   "country": "AU",
+   "feature_class": "P",
+   "min_population": 5000
+  },
+  "frame_size": 1495,
+  "frame_tsv_sha256": "6751fb1089fc607763b022c51c321b3dfe670ce2cbd0e9cc5cc12dab9a74af5d"
+ },
+ "snapshot": {
+  "url": "https://download.geofabrik.de/australia-oceania/australia-latest.osm.pbf",
+  "sha256": "356efea9b44783d96561865a7a3056db79fb4316564324e4a9d90e0e75633a53",
+  "bytes": 977558492,
+  "last_modified": "Mon, 23 Nov 2026 23:40:06 GMT",
+  "osmosis_replication_timestamp": "2026-11-23T21:21:17Z",
+  "licence": "ODbL 1.0, (c) OpenStreetMap contributors"
+ },
+ "rule": {
+  "order_seed": 20261125,
+  "direction": "forward",
+  "min_separation_km": 20.0,
+  "bbox_half_m": 5000
+ },
+ "registered_prefix": {
+  "manifest": "data/f3/manifest.json",
+  "entries": 349,
+  "last_registered_network_pos": 348,
+  "check": "identical"
+ },
+ "separation": "applied over the whole walk: each place against every earlier kept place, registered or new (scripts/f3_fetch.walk)",
+ "walk_continued": [
+  {
+   "pos": 349,
+   "geonameid": "8347324",
+   "name": "Doveton",
+   "status": "skipped: within 20 km of 2161532"
+  },
+  {
+   "pos": 350,
+   "geonameid": "2159177",
+   "name": "Macleod",
+   "status": "skipped: within 20 km of 2151649"
+  },
+  {
+   "pos": 351,
+   "geonameid": "6943584",
+   "name": "Keperra",
+   "status": "skipped: within 20 km of 2207258"
+  },
+  {
+   "pos": 352,
+   "geonameid": "9972945",
+   "name": "Stanhope Gardens",
+   "status": "skipped: within 20 km of 2165303"
+  },
+  {
+   "pos": 353,
+   "geonameid": "11695439",
+   "name": "Strathmore",
+   "status": "skipped: within 20 km of 2151649"
+  },
+  {
+   "pos": 354,
+   "geonameid": "2150093",
+   "name": "Scoresby",
+   "status": "skipped: within 20 km of 2161532"
+  },
+  {
+   "pos": 355,
+   "geonameid": "2143003",
+   "name": "Woolgoolga",
+   "status": "kept",
+   "file": "data/f3/places_paper1/2143003.json",
+   "file_sha256": "66c618616a40665aea11abd00cc8ba550d843fff0496b534c19bad98c57afda6"
+  },
+  {
+   "pos": 356,
+   "geonameid": "10114292",
+   "name": "Tweed Heads West",
+   "status": "skipped: within 20 km of 2145765"
+  },
+  {
+   "pos": 357,
+   "geonameid": "9972943",
+   "name": "South Windsor",
+   "status": "kept",
+   "file": "data/f3/places_paper1/9972943.json",
+   "file_sha256": "09bfbcb647cc591961327191f6fdd43a252b6946251fb4aac1139ee8696bfdbc"
+  },
+  {
+   "pos": 358,
+   "geonameid": "2155415",
+   "name": "New Norfolk",
+   "status": "kept",
+   "file": "data/f3/places_paper1/2155415.json",
+   "file_sha256": "f59928665fd9185a3efd26dc8c376b92f3810be0bc5a09958d407f61f46003a2"
+  },
+  {
+   "pos": 359,
+   "geonameid": "8349175",
+   "name": "Evatt",
+   "status": "skipped: within 20 km of 8349185"
+  },
+  {
+   "pos": 360,
+   "geonameid": "2168556",
+   "name": "Doonside",
+   "status": "skipped: within 20 km of 2165303"
+  },
+  {
+   "pos": 361,
+   "geonameid": "6930431",
+   "name": "Freshwater",
+   "status": "skipped: within 20 km of 8015348"
+  },
+  {
+   "pos": 362,
+   "geonameid": "2171000",
+   "name": "Collingwood",
+   "status": "skipped: within 20 km of 2151649"
+  },
+  {
+   "pos": 363,
+   "geonameid": "2066756",
+   "name": "Maylands",
+   "status": "skipped: within 20 km of 6941710"
+  },
+  {
+   "pos": 364,
+   "geonameid": "9972515",
+   "name": "Cranbourne East",
+   "status": "skipped: within 20 km of 2161532"
+  },
+  {
+   "pos": 365,
+   "geonameid": "7932611",
+   "name": "Ashwood",
+   "status": "skipped: within 20 km of 2151649"
+  },
+  {
+   "pos": 366,
+   "geonameid": "11704261",
+   "name": "Killarney Vale",
+   "status": "skipped: within 20 km of 8348757"
+  },
+  {
+   "pos": 367,
+   "geonameid": "11523841",
+   "name": "Geelong city centre",
+   "status": "skipped: within 20 km of 2160560"
+  },
+  {
+   "pos": 368,
+   "geonameid": "11978587",
+   "name": "South Granville",
+   "status": "skipped: within 20 km of 2165303"
+  },
+  {
+   "pos": 369,
+   "geonameid": "2205970",
+   "name": "Kirrawee",
+   "status": "skipped: within 20 km of 2205979"
+  },
+  {
+   "pos": 370,
+   "geonameid": "2165796",
+   "name": "Geelong West",
+   "status": "skipped: within 20 km of 2160560"
+  },
+  {
+   "pos": 371,
+   "geonameid": "2177671",
+   "name": "Armidale",
+   "status": "kept",
+   "file": "data/f3/places_paper1/2177671.json",
+   "file_sha256": "5f0afbbe967d87e15aa23a69b3721be9e261209f90096a557e9a81decf02d7de"
+  },
+  {
+   "pos": 372,
+   "geonameid": "8348296",
+   "name": "Greenwood",
+   "status": "skipped: within 20 km of 6941710"
+  },
+  {
+   "pos": 373,
+   "geonameid": "8349217",
+   "name": "Oatlands",
+   "status": "skipped: within 20 km of 2165303"
+  },
+  {
+   "pos": 374,
+   "geonameid": "8348480",
+   "name": "Bella Vista",
+   "status": "skipped: within 20 km of 2165303"
+  },
+  {
+   "pos": 375,
+   "geonameid": "8348542",
+   "name": "Wakerley",
+   "status": "skipped: within 20 km of 2207258"
+  },
+  {
+   "pos": 376,
+   "geonameid": "2177069",
+   "name": "Ballina",
+   "status": "skipped: within 20 km of 8310731"
+  },
+  {
+   "pos": 377,
+   "geonameid": "2149975",
+   "name": "Seaford",
+   "status": "skipped: within 20 km of 2161532"
+  },
+  {
+   "pos": 378,
+   "geonameid": "9972867",
+   "name": "Picnic Point",
+   "status": "skipped: within 20 km of 8347730"
+  },
+  {
+   "pos": 379,
+   "geonameid": "2178354",
+   "name": "Aberglasslyn",
+   "status": "skipped: within 20 km of 2150791"
+  },
+  {
+   "pos": 380,
+   "geonameid": "2149349",
+   "name": "Slacks Creek",
+   "status": "skipped: within 20 km of 2159734"
+  },
+  {
+   "pos": 381,
+   "geonameid": "8349321",
+   "name": "St Clair",
+   "status": "skipped: within 20 km of 8347730"
+  },
+  {
+   "pos": 382,
+   "geonameid": "8349072",
+   "name": "Karrinyup",
+   "status": "skipped: within 20 km of 6941710"
+  },
+  {
+   "pos": 383,
+   "geonameid": "8348615",
+   "name": "Alexandra Hills",
+   "status": "skipped: within 20 km of 2207258"
+  },
+  {
+   "pos": 384,
+   "geonameid": "2171596",
+   "name": "Chinchilla",
+   "status": "kept",
+   "file": "data/f3/places_paper1/2171596.json",
+   "file_sha256": "2542b54a3c61fd5959079e373322837a28f0da6b4373730e714ec745b2310d72"
+  },
+  {
+   "pos": 385,
+   "geonameid": "8349179",
+   "name": "Harrison",
+   "status": "skipped: within 20 km of 8349185"
+  },
+  {
+   "pos": 386,
+   "geonameid": "8349445",
+   "name": "Mirrabooka",
+   "status": "skipped: within 20 km of 6941710"
+  },
+  {
+   "pos": 387,
+   "geonameid": "8348139",
+   "name": "Kooringal",
+   "status": "skipped: within 20 km of 2160774"
+  },
+  {
+   "pos": 388,
+   "geonameid": "8348752",
+   "name": "Brinsmead",
+   "status": "skipped: within 20 km of 11703914"
+  },
+  {
+   "pos": 389,
+   "geonameid": "2155862",
+   "name": "Nambour",
+   "status": "skipped: within 20 km of 2157109"
+  },
+  {
+   "pos": 390,
+   "geonameid": "2148086",
+   "name": "Strathfieldsaye",
+   "status": "skipped: within 20 km of 8349016"
+  },
+  {
+   "pos": 391,
+   "geonameid": "8349136",
+   "name": "Lenah Valley",
+   "status": "skipped: within 20 km of 10062597"
+  },
+  {
+   "pos": 392,
+   "geonameid": "10035407",
+   "name": "City Beach",
+   "status": "skipped: within 20 km of 6941710"
+  },
+  {
+   "pos": 393,
+   "geonameid": "8349338",
+   "name": "Wattle Grove",
+   "status": "skipped: within 20 km of 8347730"
+  },
+  {
+   "pos": 394,
+   "geonameid": "2154720",
+   "name": "Nunawading",
+   "status": "skipped: within 20 km of 2151649"
+  },
+  {
+   "pos": 395,
+   "geonameid": "8348341",
+   "name": "Annandale",
+   "status": "skipped: within 20 km of 8348255"
+  },
+  {
+   "pos": 396,
+   "geonameid": "2163776",
+   "name": "Hawthorn South",
+   "status": "skipped: within 20 km of 2151649"
+  },
+  {
+   "pos": 397,
+   "geonameid": "2161376",
+   "name": "Kingaroy",
+   "status": "kept",
+   "file": "data/f3/places_paper1/2161376.json",
+   "file_sha256": "0fa2d4f4ff824dfa966bd1a602be8ac78bbcd9e9c88ca777b1cc06b36c443399"
+  },
+  {
+   "pos": 398,
+   "geonameid": "8349301",
+   "name": "Bruce",
+   "status": "skipped: within 20 km of 8349185"
+  },
+  {
+   "pos": 399,
+   "geonameid": "8348406",
+   "name": "Booragoon",
+   "status": "skipped: within 20 km of 6941710"
+  },
+  {
+   "pos": 400,
+   "geonameid": "2147023",
+   "name": "Terrigal",
+   "status": "skipped: within 20 km of 8348757"
+  },
+  {
+   "pos": 401,
+   "geonameid": "2206068",
+   "name": "New Town",
+   "status": "skipped: within 20 km of 10062597"
+  },
+  {
+   "pos": 402,
+   "geonameid": "2170260",
+   "name": "Corowa",
+   "status": "kept",
+   "file": "data/f3/places_paper1/2170260.json",
+   "file_sha256": "1f81a26dadb2de1107e4f0bd8151a849d32cb4ce2a644594ebf3635cdd70e4eb"
+  },
+  {
+   "pos": 403,
+   "geonameid": "9957323",
+   "name": "Chermside West",
+   "status": "skipped: within 20 km of 2207258"
+  },
+  {
+   "pos": 404,
+   "geonameid": "6941781",
+   "name": "Main Beach",
+   "status": "skipped: within 20 km of 2156403"
+  },
+  {
+   "pos": 405,
+   "geonameid": "2207247",
+   "name": "Bulimba",
+   "status": "skipped: within 20 km of 2207258"
+  },
+  {
+   "pos": 406,
+   "geonameid": "2176263",
+   "name": "Belmont",
+   "status": "skipped: within 20 km of 10103846"
+  },
+  {
+   "pos": 407,
+   "geonameid": "6615604",
+   "name": "Blue Mountains",
+   "status": "kept",
+   "file": "data/f3/places_paper1/6615604.json",
+   "file_sha256": "c47d4ed834e14d2b5824509b9455335dcdb30663331aed30156fe1b5bb17ef45"
+  },
+  {
+   "pos": 408,
+   "geonameid": "2151886",
+   "name": "Redlynch",
+   "status": "skipped: within 20 km of 11703914"
+  },
+  {
+   "pos": 409,
+   "geonameid": "8347677",
+   "name": "Sefton",
+   "status": "skipped: within 20 km of 8015348"
+  },
+  {
+   "pos": 410,
+   "geonameid": "2156671",
+   "name": "Mount Druitt",
+   "status": "skipped: within 20 km of 2165303"
+  },
+  {
+   "pos": 411,
+   "geonameid": "2163256",
+   "name": "Homebush",
+   "status": "skipped: within 20 km of 8015348"
+  },
+  {
+   "pos": 412,
+   "geonameid": "2146142",
+   "name": "Townsville",
+   "status": "skipped: within 20 km of 8348255"
+  },
+  {
+   "pos": 413,
+   "geonameid": "2146268",
+   "name": "Toowoomba",
+   "status": "skipped: within 20 km of 8349317"
+  },
+  {
+   "pos": 414,
+   "geonameid": "2075265",
+   "name": "Busselton",
+   "status": "skipped: within 20 km of 11695440"
+  },
+  {
+   "pos": 415,
+   "geonameid": "2146793",
+   "name": "Thornbury",
+   "status": "skipped: within 20 km of 2151649"
+  },
+  {
+   "pos": 416,
+   "geonameid": "8349019",
+   "name": "Bertram",
+   "status": "skipped: within 20 km of 8349111"
+  },
+  {
+   "pos": 417,
+   "geonameid": "2172994",
+   "name": "Burwood East",
+   "status": "skipped: within 20 km of 2151649"
+  },
+  {
+   "pos": 418,
+   "geonameid": "2177233",
+   "name": "Bairnsdale",
+   "status": "kept",
+   "file": "data/f3/places_paper1/2177233.json",
+   "file_sha256": "d349d2f86eaa723f48004445e1eb7724c48a776be35ad0a0a4eb32f44efd016a"
+  },
+  {
+   "pos": 419,
+   "geonameid": "8348771",
+   "name": "Zetland",
+   "status": "skipped: within 20 km of 8015348"
+  },
+  {
+   "pos": 420,
+   "geonameid": "2150669",
+   "name": "Saint Ives",
+   "status": "skipped: within 20 km of 2165303"
+  },
+  {
+   "pos": 421,
+   "geonameid": "2167751",
+   "name": "Edithvale",
+   "status": "skipped: within 20 km of 2161532"
+  },
+  {
+   "pos": 422,
+   "geonameid": "8348194",
+   "name": "Andrews Farm",
+   "status": "skipped: within 20 km of 9973264"
+  },
+  {
+   "pos": 423,
+   "geonameid": "2168807",
+   "name": "Dingley Village",
+   "status": "skipped: within 20 km of 2161532"
+  },
+  {
+   "pos": 424,
+   "geonameid": "8349245",
+   "name": "Durack",
+   "status": "skipped: within 20 km of 2207258"
+  },
+  {
+   "pos": 425,
+   "geonameid": "2153496",
+   "name": "Pendle Hill",
+   "status": "skipped: within 20 km of 2165303"
+  },
+  {
+   "pos": 426,
+   "geonameid": "2164966",
+   "name": "Goonellabah",
+   "status": "skipped: within 20 km of 6697124"
+  },
+  {
+   "pos": 427,
+   "geonameid": "8348333",
+   "name": "Darch",
+   "status": "skipped: within 20 km of 6941710"
+  },
+  {
+   "pos": 428,
+   "geonameid": "8348474",
+   "name": "Warradale",
+   "status": "skipped: within 20 km of 8349010"
+  },
+  {
+   "pos": 429,
+   "geonameid": "7302634",
+   "name": "Varsity Lakes",
+   "status": "skipped: within 20 km of 2145765"
+  },
+  {
+   "pos": 430,
+   "geonameid": "2142902",
+   "name": "Woree",
+   "status": "skipped: within 20 km of 11703914"
+  },
+  {
+   "pos": 431,
+   "geonameid": "2144326",
+   "name": "Waurn Ponds",
+   "status": "skipped: within 20 km of 2146218"
+  },
+  {
+   "pos": 432,
+   "geonameid": "8348898",
+   "name": "Chirnside Park",
+   "status": "skipped: within 20 km of 2144583"
+  },
+  {
+   "pos": 433,
+   "geonameid": "8348093",
+   "name": "Piara Waters",
+   "status": "skipped: within 20 km of 2070571"
+  },
+  {
+   "pos": 434,
+   "geonameid": "2146219",
+   "name": "Torquay",
+   "status": "skipped: within 20 km of 2152812"
+  },
+  {
+   "pos": 435,
+   "geonameid": "2172477",
+   "name": "Cannonvale",
+   "status": "kept",
+   "file": "data/f3/places_paper1/2172477.json",
+   "file_sha256": "16de5fa75d0150bc48d2cc1e883ddfc4194bd7eeb87b9512aa05f89c2d6d8cc2"
+  },
+  {
+   "pos": 436,
+   "geonameid": "2161903",
+   "name": "Kangaroo Flat",
+   "status": "skipped: within 20 km of 8349016"
+  },
+  {
+   "pos": 437,
+   "geonameid": "8348245",
+   "name": "Merrimac",
+   "status": "skipped: within 20 km of 2156403"
+  },
+  {
+   "pos": 438,
+   "geonameid": "8436118",
+   "name": "Beaumont Hills",
+   "status": "skipped: within 20 km of 2165303"
+  },
+  {
+   "pos": 439,
+   "geonameid": "11704255",
+   "name": "Cairns North",
+   "status": "skipped: within 20 km of 11703914"
+  },
+  {
+   "pos": 440,
+   "geonameid": "2077641",
+   "name": "Applecross",
+   "status": "skipped: within 20 km of 6941710"
+  },
+  {
+   "pos": 441,
+   "geonameid": "6621340",
+   "name": "Maidstone",
+   "status": "skipped: within 20 km of 2151649"
+  },
+  {
+   "pos": 442,
+   "geonameid": "8349247",
+   "name": "Kangaroo Point",
+   "status": "skipped: within 20 km of 2207258"
+  },
+  {
+   "pos": 443,
+   "geonameid": "8347938",
+   "name": "Warilla",
+   "status": "skipped: within 20 km of 11523847"
+  },
+  {
+   "pos": 444,
+   "geonameid": "8348813",
+   "name": "Golden Square",
+   "status": "skipped: within 20 km of 8349016"
+  },
+  {
+   "pos": 445,
+   "geonameid": "8347945",
+   "name": "Beeliar",
+   "status": "skipped: within 20 km of 2070571"
+  },
+  {
+   "pos": 446,
+   "geonameid": "8348408",
+   "name": "Christie Downs",
+   "status": "skipped: within 20 km of 8349010"
+  },
+  {
+   "pos": 447,
+   "geonameid": "2150615",
+   "name": "Sale",
+   "status": "kept",
+   "file": "data/f3/places_paper1/2150615.json",
+   "file_sha256": "4550a2c9c22619465e551da0fd1313ed7796043bc1b1f763f77c3472e044638b"
+  },
+  {
+   "pos": 448,
+   "geonameid": "2147892",
+   "name": "Sunnybank",
+   "status": "skipped: within 20 km of 2207258"
+  },
+  {
+   "pos": 449,
+   "geonameid": "9957521",
+   "name": "Manly West",
+   "status": "skipped: within 20 km of 2207258"
+  },
+  {
+   "pos": 450,
+   "geonameid": "8288537",
+   "name": "West Perth",
+   "status": "skipped: within 20 km of 6941710"
+  },
+  {
+   "pos": 451,
+   "geonameid": "2162255",
+   "name": "Jindabyne",
+   "status": "kept",
+   "file": "data/f3/places_paper1/2162255.json",
+   "file_sha256": "01f37919e7c16c87dfdd52cd2b689d0ddf64e9d5355c4e15275481d294e17334"
+  },
+  {
+   "pos": 452,
+   "geonameid": "2165087",
+   "name": "Gold Coast",
+   "status": "skipped: within 20 km of 2156403"
+  },
+  {
+   "pos": 453,
+   "geonameid": "2177547",
+   "name": "Aspendale",
+   "status": "skipped: within 20 km of 2161532"
+  },
+  {
+   "pos": 454,
+   "geonameid": "9972582",
+   "name": "Seddon",
+   "status": "skipped: within 20 km of 2151649"
+  },
+  {
+   "pos": 455,
+   "geonameid": "2159131",
+   "name": "Maffra",
+   "status": "skipped: within 20 km of 2150615"
+  },
+  {
+   "pos": 456,
+   "geonameid": "2155742",
+   "name": "Narrabri",
+   "status": "kept",
+   "file": "data/f3/places_paper1/2155742.json",
+   "file_sha256": "83acdc66f2d49c9d6540333949d5ff50f0951742fc6ed70e1b54b1dfde0871de"
+  },
+  {
+   "pos": 457,
+   "geonameid": "8349165",
+   "name": "Braddon",
+   "status": "skipped: within 20 km of 8349185"
+  },
+  {
+   "pos": 458,
+   "geonameid": "2174400",
+   "name": "Bowral",
+   "status": "skipped: within 20 km of 2157373"
+  },
+  {
+   "pos": 459,
+   "geonameid": "2143954",
+   "name": "West Pymble",
+   "status": "skipped: within 20 km of 2165303"
+  },
+  {
+   "pos": 460,
+   "geonameid": "2177052",
+   "name": "Balmain",
+   "status": "skipped: within 20 km of 8015348"
+  },
+  {
+   "pos": 461,
+   "geonameid": "9972577",
+   "name": "Sunshine North",
+   "status": "skipped: within 20 km of 2151649"
+  },
+  {
+   "pos": 462,
+   "geonameid": "6290237",
+   "name": "Niddrie",
+   "status": "skipped: within 20 km of 2151649"
+  },
+  {
+   "pos": 463,
+   "geonameid": "2173445",
+   "name": "Bulli",
+   "status": "skipped: within 20 km of 11523847"
+  },
+  {
+   "pos": 464,
+   "geonameid": "8348618",
+   "name": "Jamisontown",
+   "status": "skipped: within 20 km of 2148582"
+  },
+  {
+   "pos": 465,
+   "geonameid": "8349198",
+   "name": "Kearneys Spring",
+   "status": "skipped: within 20 km of 8349317"
+  },
+  {
+   "pos": 466,
+   "geonameid": "2146845",
+   "name": "Thirroul",
+   "status": "skipped: within 20 km of 11523847"
+  },
+  {
+   "pos": 467,
+   "geonameid": "2167208",
+   "name": "Essendon",
+   "status": "skipped: within 20 km of 2151649"
+  },
+  {
+   "pos": 468,
+   "geonameid": "9972786",
+   "name": "Kingswood Park",
+   "status": "skipped: within 20 km of 8347730"
+  },
+  {
+   "pos": 469,
+   "geonameid": "2070106",
+   "name": "Happy Valley",
+   "status": "skipped: within 20 km of 8349010"
+  },
+  {
+   "pos": 470,
+   "geonameid": "8347845",
+   "name": "Maryland",
+   "status": "skipped: within 20 km of 10103846"
+  },
+  {
+   "pos": 471,
+   "geonameid": "8349218",
+   "name": "Bull Creek",
+   "status": "skipped: within 20 km of 6941710"
+  },
+  {
+   "pos": 472,
+   "geonameid": "6621336",
+   "name": "Hillarys",
+   "status": "skipped: within 20 km of 6941710"
+  },
+  {
+   "pos": 473,
+   "geonameid": "7535702",
+   "name": "Mermaid Beach",
+   "status": "skipped: within 20 km of 2145765"
+  },
+  {
+   "pos": 474,
+   "geonameid": "2161658",
+   "name": "Kempsey",
+   "status": "kept",
+   "file": "data/f3/places_paper1/2161658.json",
+   "file_sha256": "ddf4abdec84bfc10b2cc4b591470203b8ca1e81836a3c7802c62cd662f8ee9b8"
+  },
+  {
+   "pos": 475,
+   "geonameid": "8349191",
+   "name": "Wanniassa",
+   "status": "skipped: within 20 km of 8348605"
+  },
+  {
+   "pos": 476,
+   "geonameid": "2152361",
+   "name": "Pymble",
+   "status": "skipped: within 20 km of 2165303"
+  },
+  {
+   "pos": 477,
+   "geonameid": "7778951",
+   "name": "Mount Annan",
+   "status": "skipped: within 20 km of 8348532"
+  },
+  {
+   "pos": 478,
+   "geonameid": "6620339",
+   "name": "Karratha",
+   "status": "kept",
+   "file": "data/f3/places_paper1/6620339.json",
+   "file_sha256": "45bd251d6b16cf919feb6165072a5593c2259f10f31efc5593f7e20f94240366"
+  },
+  {
+   "pos": 479,
+   "geonameid": "6943581",
+   "name": "Clayfield",
+   "status": "skipped: within 20 km of 2207258"
+  },
+  {
+   "pos": 480,
+   "geonameid": "2177560",
+   "name": "Ashgrove",
+   "status": "skipped: within 20 km of 2207258"
+  },
+  {
+   "pos": 481,
+   "geonameid": "8348750",
+   "name": "Kedron",
+   "status": "skipped: within 20 km of 2207258"
+  },
+  {
+   "pos": 482,
+   "geonameid": "11523850",
+   "name": "Rockingham city centre",
+   "status": "skipped: within 20 km of 8349111"
+  },
+  {
+   "pos": 483,
+   "geonameid": "8299775",
+   "name": "North Parramatta",
+   "status": "skipped: within 20 km of 2165303"
+  },
+  {
+   "pos": 484,
+   "geonameid": "2156683",
+   "name": "Mount Cotton",
+   "status": "skipped: within 20 km of 2159734"
+  },
+  {
+   "pos": 485,
+   "geonameid": "8349306",
+   "name": "Franklin",
+   "status": "skipped: within 20 km of 8349185"
+  },
+  {
+   "pos": 486,
+   "geonameid": "8348933",
+   "name": "Runcorn",
+   "status": "skipped: within 20 km of 2207258"
+  },
+  {
+   "pos": 487,
+   "geonameid": "8298607",
+   "name": "Altona North",
+   "status": "skipped: within 20 km of 2151649"
+  },
+  {
+   "pos": 488,
+   "geonameid": "2158220",
+   "name": "Medowie",
+   "status": "kept",
+   "file": "data/f3/places_paper1/2158220.json",
+   "file_sha256": "73508aeb51500cccc911079121a5c27507e565471c004d40c2bce1cb7e9c69e4"
+  },
+  {
+   "pos": 489,
+   "geonameid": "8348165",
+   "name": "Manoora",
+   "status": "skipped: within 20 km of 11703914"
+  },
+  {
+   "pos": 490,
+   "geonameid": "8310752",
+   "name": "Ocean Shores",
+   "status": "kept",
+   "file": "data/f3/places_paper1/8310752.json",
+   "file_sha256": "dfaeca4164f73eda358513d9f1b1836ae1176961e24a452e98652888ed867093"
+  },
+  {
+   "pos": 491,
+   "geonameid": "8629873",
+   "name": "Beecroft",
+   "status": "skipped: within 20 km of 2165303"
+  },
+  {
+   "pos": 492,
+   "geonameid": "9258643",
+   "name": "Christies Beach",
+   "status": "skipped: within 20 km of 8349010"
+  },
+  {
+   "pos": 493,
+   "geonameid": "8349105",
+   "name": "Tuart Hill",
+   "status": "skipped: within 20 km of 6941710"
+  },
+  {
+   "pos": 494,
+   "geonameid": "2078904",
+   "name": "Claremont",
+   "status": "skipped: within 20 km of 6941710"
+  },
+  {
+   "pos": 495,
+   "geonameid": "8347895",
+   "name": "North Rocks",
+   "status": "skipped: within 20 km of 2165303"
+  },
+  {
+   "pos": 496,
+   "geonameid": "8348249",
+   "name": "Molendinar",
+   "status": "skipped: within 20 km of 2156403"
+  },
+  {
+   "pos": 497,
+   "geonameid": "8349396",
+   "name": "Burton",
+   "status": "skipped: within 20 km of 9973264"
+  },
+  {
+   "pos": 498,
+   "geonameid": "2205969",
+   "name": "Gymea",
+   "status": "skipped: within 20 km of 2205979"
+  },
+  {
+   "pos": 499,
+   "geonameid": "2164855",
+   "name": "Gorokan",
+   "status": "skipped: within 20 km of 8347723"
+  },
+  {
+   "pos": 500,
+   "geonameid": "2164395",
+   "name": "Grovedale",
+   "status": "skipped: within 20 km of 2146218"
+  },
+  {
+   "pos": 501,
+   "geonameid": "2172995",
+   "name": "Burwood",
+   "status": "skipped: within 20 km of 8015348"
+  },
+  {
+   "pos": 502,
+   "geonameid": "2167425",
+   "name": "Emerald",
+   "status": "skipped: within 20 km of 2154481"
+  },
+  {
+   "pos": 503,
+   "geonameid": "8348304",
+   "name": "Leeming",
+   "status": "skipped: within 20 km of 6941710"
+  },
+  {
+   "pos": 504,
+   "geonameid": "2177113",
+   "name": "Balgownie",
+   "status": "skipped: within 20 km of 11523847"
+  },
+  {
+   "pos": 505,
+   "geonameid": "2067119",
+   "name": "Mandurah",
+   "status": "skipped: within 20 km of 8348609"
+  },
+  {
+   "pos": 506,
+   "geonameid": "8348105",
+   "name": "Merriwa",
+   "status": "skipped: within 20 km of 2079189"
+  },
+  {
+   "pos": 507,
+   "geonameid": "2157995",
+   "name": "Merrylands",
+   "status": "skipped: within 20 km of 2165303"
+  },
+  {
+   "pos": 508,
+   "geonameid": "2144728",
+   "name": "Wantirna South",
+   "status": "skipped: within 20 km of 2161532"
+  },
+  {
+   "pos": 509,
+   "geonameid": "6621338",
+   "name": "Klemzig",
+   "status": "skipped: within 20 km of 9973264"
+  },
+  {
+   "pos": 510,
+   "geonameid": "2172289",
+   "name": "Carlton North",
+   "status": "skipped: within 20 km of 2151649"
+  },
+  {
+   "pos": 511,
+   "geonameid": "6943454",
+   "name": "Paradise",
+   "status": "skipped: within 20 km of 9973264"
+  },
+  {
+   "pos": 512,
+   "geonameid": "12217997",
+   "name": "Aintree",
+   "status": "skipped: within 20 km of 8643474"
+  },
+  {
+   "pos": 513,
+   "geonameid": "2168372",
+   "name": "Drouin",
+   "status": "kept",
+   "file": "data/f3/places_paper1/2168372.json",
+   "file_sha256": "4975e1652b03e633a56503b5c28939b30a796ab7fed2e7c54c8a6ed72adae544"
+  },
+  {
+   "pos": 514,
+   "geonameid": "9972516",
+   "name": "Cranbourne North",
+   "status": "skipped: within 20 km of 2161532"
+  },
+  {
+   "pos": 515,
+   "geonameid": "9972778",
+   "name": "Killara",
+   "status": "skipped: within 20 km of 2165303"
+  },
+  {
+   "pos": 516,
+   "geonameid": "2206115",
+   "name": "Figtree",
+   "status": "skipped: within 20 km of 11523847"
+  },
+  {
+   "pos": 517,
+   "geonameid": "2074113",
+   "name": "Collie",
+   "status": "kept",
+   "file": "data/f3/places_paper1/2074113.json",
+   "file_sha256": "9f24fe42cd8d7560588007d042c3e70aa94f2e5e8ef76d0f7837ff292b50dcf4"
+  },
+  {
+   "pos": 518,
+   "geonameid": "9973271",
+   "name": "Modbury Heights",
+   "status": "skipped: within 20 km of 9973264"
+  },
+  {
+   "pos": 519,
+   "geonameid": "2060771",
+   "name": "Swan View",
+   "status": "skipped: within 20 km of 6941710"
+  },
+  {
+   "pos": 520,
+   "geonameid": "7302640",
+   "name": "Toormina",
+   "status": "kept",
+   "file": "data/f3/places_paper1/7302640.json",
+   "file_sha256": "99b8a999d3682208e148d1ebc79a8d2dc4cde5f5002ad2485faace8745d7252b"
+  },
+  {
+   "pos": 521,
+   "geonameid": "2155783",
+   "name": "Narara",
+   "status": "skipped: within 20 km of 8348757"
+  },
+  {
+   "pos": 522,
+   "geonameid": "9957351",
+   "name": "Upper Mount Gravatt",
+   "status": "skipped: within 20 km of 2207258"
+  },
+  {
+   "pos": 523,
+   "geonameid": "2077030",
+   "name": "Bassendean",
+   "status": "skipped: within 20 km of 6941710"
+  },
+  {
+   "pos": 524,
+   "geonameid": "8261095",
+   "name": "Sorrento",
+   "status": "skipped: within 20 km of 6941710"
+  },
+  {
+   "pos": 525,
+   "geonameid": "2171168",
+   "name": "Coburg",
+   "status": "skipped: within 20 km of 2151649"
+  },
+  {
+   "pos": 526,
+   "geonameid": "2175411",
+   "name": "Blacktown",
+   "status": "skipped: within 20 km of 2165303"
+  },
+  {
+   "pos": 527,
+   "geonameid": "2161315",
+   "name": "Kingston",
+   "status": "skipped: within 20 km of 2159734"
+  },
+  {
+   "pos": 528,
+   "geonameid": "9972832",
+   "name": "Narellan Vale",
+   "status": "skipped: within 20 km of 8348532"
+  },
+  {
+   "pos": 529,
+   "geonameid": "8347978",
+   "name": "Whalan",
+   "status": "skipped: within 20 km of 2165303"
+  },
+  {
+   "pos": 530,
+   "geonameid": "2146782",
+   "name": "Thornlands",
+   "status": "skipped: within 20 km of 2159734"
+  },
+  {
+   "pos": 531,
+   "geonameid": "7576707",
+   "name": "Helensvale",
+   "status": "skipped: within 20 km of 2156403"
+  },
+  {
+   "pos": 532,
+   "geonameid": "2162733",
+   "name": "Ingleburn",
+   "status": "skipped: within 20 km of 8347730"
+  },
+  {
+   "pos": 533,
+   "geonameid": "7932649",
+   "name": "Hampton East",
+   "status": "skipped: within 20 km of 2151649"
+  },
+  {
+   "pos": 534,
+   "geonameid": "2161335",
+   "name": "Kingscliff",
+   "status": "skipped: within 20 km of 2145765"
+  },
+  {
+   "pos": 535,
+   "geonameid": "9972707",
+   "name": "Harris Park",
+   "status": "skipped: within 20 km of 2165303"
+  },
+  {
+   "pos": 536,
+   "geonameid": "6697782",
+   "name": "Paradise Point",
+   "status": "skipped: within 20 km of 11694935"
+  },
+  {
+   "pos": 537,
+   "geonameid": "2170581",
+   "name": "Coolum Beach",
+   "status": "skipped: within 20 km of 2157109"
+  },
+  {
+   "pos": 538,
+   "geonameid": "2155859",
+   "name": "Nambucca",
+   "status": "kept",
+   "file": "data/f3/places_paper1/2155859.json",
+   "file_sha256": "3e4a20ec88eb085cb9ecc69ef2970319f5e82aa899644068cdfbd47aa4dedfcd"
+  },
+  {
+   "pos": 539,
+   "geonameid": "8348167",
+   "name": "Raby",
+   "status": "skipped: within 20 km of 8347730"
+  },
+  {
+   "pos": 540,
+   "geonameid": "8347774",
+   "name": "St Helens Park",
+   "status": "skipped: within 20 km of 8348532"
+  },
+  {
+   "pos": 541,
+   "geonameid": "11523810",
+   "name": "Melbourne City Centre",
+   "status": "skipped: within 20 km of 2151649"
+  },
+  {
+   "pos": 542,
+   "geonameid": "2177854",
+   "name": "Annandale",
+   "status": "skipped: within 20 km of 8015348"
+  },
+  {
+   "pos": 543,
+   "geonameid": "2158177",
+   "name": "Melbourne",
+   "status": "skipped: within 20 km of 2151649"
+  },
+  {
+   "pos": 544,
+   "geonameid": "8349069",
+   "name": "Kingsley",
+   "status": "skipped: within 20 km of 6941710"
+  },
+  {
+   "pos": 545,
+   "geonameid": "6943576",
+   "name": "Macgregor",
+   "status": "skipped: within 20 km of 2207258"
+  },
+  {
+   "pos": 546,
+   "geonameid": "2207754",
+   "name": "Ultimo",
+   "status": "skipped: within 20 km of 8015348"
+  },
+  {
+   "pos": 547,
+   "geonameid": "8348988",
+   "name": "Greenwith",
+   "status": "skipped: within 20 km of 9973264"
+  },
+  {
+   "pos": 548,
+   "geonameid": "9972940",
+   "name": "South Penrith",
+   "status": "skipped: within 20 km of 2148582"
+  },
+  {
+   "pos": 549,
+   "geonameid": "2144528",
+   "name": "Warrnambool",
+   "status": "kept",
+   "file": "data/f3/places_paper1/2144528.json",
+   "file_sha256": "97b83d924627a06d86157c085ab574546409143abb24819b110e530468925bed"
+  },
+  {
+   "pos": 550,
+   "geonameid": "2062944",
+   "name": "Prospect",
+   "status": "skipped: within 20 km of 9973264"
+  },
+  {
+   "pos": 551,
+   "geonameid": "7284453",
+   "name": "Kewarra Beach",
+   "status": "skipped: within 20 km of 11703914"
+  },
+  {
+   "pos": 552,
+   "geonameid": "2155092",
+   "name": "Normanhurst",
+   "status": "skipped: within 20 km of 2165303"
+  },
+  {
+   "pos": 553,
+   "geonameid": "7302624",
+   "name": "Phillip Island",
+   "status": "kept",
+   "file": "data/f3/places_paper1/7302624.json",
+   "file_sha256": "b66f30581e854d8d6139c03a066323cc733eb56ef231bfc83cd4309dde70b070"
+  },
+  {
+   "pos": 554,
+   "geonameid": "2155858",
+   "name": "Nambucca Heads",
+   "status": "skipped: within 20 km of 2155859"
+  },
+  {
+   "pos": 555,
+   "geonameid": "2157495",
+   "name": "Miranda",
+   "status": "skipped: within 20 km of 2205979"
+  },
+  {
+   "pos": 556,
+   "geonameid": "2164903",
+   "name": "Gordon",
+   "status": "skipped: within 20 km of 2165303"
+  },
+  {
+   "pos": 557,
+   "geonameid": "2145267",
+   "name": "Vermont",
+   "status": "skipped: within 20 km of 2151649"
+  },
+  {
+   "pos": 558,
+   "geonameid": "2169220",
+   "name": "Deception Bay",
+   "status": "skipped: within 20 km of 9958151"
+  },
+  {
+   "pos": 559,
+   "geonameid": "2146270",
+   "name": "Toowong",
+   "status": "skipped: within 20 km of 2207258"
+  },
+  {
+   "pos": 560,
+   "geonameid": "8348266",
+   "name": "Alexander Heights",
+   "status": "skipped: within 20 km of 6941710"
+  },
+  {
+   "pos": 561,
+   "geonameid": "2160517",
+   "name": "Launceston",
+   "status": "kept",
+   "file": "data/f3/places_paper1/2160517.json",
+   "file_sha256": "cc416160550359aefdd206cd24abd84f5477d1258c7f8c23343b195ebcef3f17"
+  },
+  {
+   "pos": 562,
+   "geonameid": "7281782",
+   "name": "North Ryde",
+   "status": "skipped: within 20 km of 2165303"
+  },
+  {
+   "pos": 563,
+   "geonameid": "2159291",
+   "name": "Lysterfield",
+   "status": "skipped: within 20 km of 2161532"
+  },
+  {
+   "pos": 564,
+   "geonameid": "8348484",
+   "name": "Cecil Hills",
+   "status": "skipped: within 20 km of 8347730"
+  },
+  {
+   "pos": 565,
+   "geonameid": "2168386",
+   "name": "Dromana",
+   "status": "skipped: within 20 km of 2150765"
+  },
+  {
+   "pos": 566,
+   "geonameid": "2169018",
+   "name": "Derrimut",
+   "status": "skipped: within 20 km of 8643474"
+  },
+  {
+   "pos": 567,
+   "geonameid": "2063523",
+   "name": "Perth",
+   "status": "skipped: within 20 km of 6941710"
+  },
+  {
+   "pos": 568,
+   "geonameid": "11704257",
+   "name": "Pottsville",
+   "status": "skipped: within 20 km of 8310752"
+  },
+  {
+   "pos": 569,
+   "geonameid": "2067260",
+   "name": "Maddington",
+   "status": "skipped: within 20 km of 6941710"
+  },
+  {
+   "pos": 570,
+   "geonameid": "8349046",
+   "name": "Cooloongup",
+   "status": "skipped: within 20 km of 8349111"
+  },
+  {
+   "pos": 571,
+   "geonameid": "8347932",
+   "name": "Warriewood",
+   "status": "skipped: within 20 km of 2155412"
+  },
+  {
+   "pos": 572,
+   "geonameid": "2174040",
+   "name": "Brighton",
+   "status": "skipped: within 20 km of 2160484"
+  },
+  {
+   "pos": 573,
+   "geonameid": "8348946",
+   "name": "Hamlyn Terrace",
+   "status": "skipped: within 20 km of 8348757"
+  },
+  {
+   "pos": 574,
+   "geonameid": "8349435",
+   "name": "Narrabundah",
+   "status": "skipped: within 20 km of 8349185"
+  },
+  {
+   "pos": 575,
+   "geonameid": "6619280",
+   "name": "Sydney Central Business District",
+   "status": "skipped: within 20 km of 8015348"
+  },
+  {
+   "pos": 576,
+   "geonameid": "8348163",
+   "name": "Oakhurst",
+   "status": "skipped: within 20 km of 2165303"
+  },
+  {
+   "pos": 577,
+   "geonameid": "2073124",
+   "name": "Darwin",
+   "status": "kept",
+   "file": "data/f3/places_paper1/2073124.json",
+   "file_sha256": "00f4e1cdbed1bfe9d785fb1c90adc85680b98944d6c7fc5aa253379b0d3edf25"
+  },
+  {
+   "pos": 578,
+   "geonameid": "2155411",
+   "name": "Newport",
+   "status": "skipped: within 20 km of 2151649"
+  },
+  {
+   "pos": 579,
+   "geonameid": "2171693",
+   "name": "Chelsea Heights",
+   "status": "skipped: within 20 km of 2161532"
+  },
+  {
+   "pos": 580,
+   "geonameid": "9973266",
+   "name": "Salisbury North",
+   "status": "skipped: within 20 km of 9973264"
+  },
+  {
+   "pos": 581,
+   "geonameid": "2066981",
+   "name": "Margaret River",
+   "status": "kept",
+   "file": "data/f3/places_paper1/2066981.json",
+   "file_sha256": "544cdaddb18c6b411291f212049f25c3e5b116c4c14abfd81f1f25078c5f4363"
+  },
+  {
+   "pos": 582,
+   "geonameid": "9535162",
+   "name": "Boambee East",
+   "status": "skipped: within 20 km of 7302640"
+  },
+  {
+   "pos": 583,
+   "geonameid": "2168305",
+   "name": "Dubbo",
+   "status": "kept",
+   "file": "data/f3/places_paper1/2168305.json",
+   "file_sha256": "a37901524bdd6f414fc2aaa6f4315a2980c50b2abd77a18ff075a8f1e6243f57"
+  },
+  {
+   "pos": 584,
+   "geonameid": "2177999",
+   "name": "Alstonville",
+   "status": "skipped: within 20 km of 6697124"
+  },
+  {
+   "pos": 585,
+   "geonameid": "11073472",
+   "name": "Marangaroo",
+   "status": "skipped: within 20 km of 6941710"
+  },
+  {
+   "pos": 586,
+   "geonameid": "2146827",
+   "name": "Thomastown",
+   "status": "skipped: within 20 km of 2151649"
+  },
+  {
+   "pos": 587,
+   "geonameid": "8347871",
+   "name": "Cherrybrook",
+   "status": "skipped: within 20 km of 2165303"
+  },
+  {
+   "pos": 588,
+   "geonameid": "10108731",
+   "name": "Barrack Heights",
+   "status": "skipped: within 20 km of 11523847"
+  },
+  {
+   "pos": 589,
+   "geonameid": "2159018",
+   "name": "Malabar",
+   "status": "skipped: within 20 km of 8015348"
+  },
+  {
+   "pos": 590,
+   "geonameid": "2151892",
+   "name": "Redland Bay",
+   "status": "skipped: within 20 km of 2159734"
+  },
+  {
+   "pos": 591,
+   "geonameid": "2176648",
+   "name": "Bass Hill",
+   "status": "skipped: within 20 km of 8015348"
+  },
+  {
+   "pos": 592,
+   "geonameid": "8349401",
+   "name": "Salisbury",
+   "status": "skipped: within 20 km of 2207258"
+  },
+  {
+   "pos": 593,
+   "geonameid": "2171766",
+   "name": "Charlestown",
+   "status": "skipped: within 20 km of 10103846"
+  },
+  {
+   "pos": 594,
+   "geonameid": "2162276",
+   "name": "Jimboomba",
+   "status": "skipped: within 20 km of 2176495"
+  },
+  {
+   "pos": 595,
+   "geonameid": "2207796",
+   "name": "Greenwich",
+   "status": "skipped: within 20 km of 8015348"
+  },
+  {
+   "pos": 596,
+   "geonameid": "2169068",
+   "name": "Deniliquin",
+   "status": "kept",
+   "file": "data/f3/places_paper1/2169068.json",
+   "file_sha256": "3946d3ddcb29255f5957f4a6123e4afb54b800dc2a718be2f5745db601c67b18"
+  },
+  {
+   "pos": 597,
+   "geonameid": "2160114",
+   "name": "Lindfield",
+   "status": "skipped: within 20 km of 2165303"
+  },
+  {
+   "pos": 598,
+   "geonameid": "2159045",
+   "name": "Maitland",
+   "status": "skipped: within 20 km of 2150791"
+  },
+  {
+   "pos": 599,
+   "geonameid": "6943586",
+   "name": "Paddington",
+   "status": "skipped: within 20 km of 2207258"
+  },
+  {
+   "pos": 600,
+   "geonameid": "2176225",
+   "name": "Benalla",
+   "status": "kept",
+   "file": "data/f3/places_paper1/2176225.json",
+   "file_sha256": "59b492d6fd0ab8bcdb8ca62cdd47821c5e9b1fa18e3543dd789a6235fc0a6624"
+  },
+  {
+   "pos": 601,
+   "geonameid": "2150460",
+   "name": "Sandringham",
+   "status": "skipped: within 20 km of 2151649"
+  },
+  {
+   "pos": 602,
+   "geonameid": "8347981",
+   "name": "Avondale Heights",
+   "status": "skipped: within 20 km of 2151649"
+  },
+  {
+   "pos": 603,
+   "geonameid": "8348900",
+   "name": "Moorooka",
+   "status": "skipped: within 20 km of 2207258"
+  },
+  {
+   "pos": 604,
+   "geonameid": "8348737",
+   "name": "Condell Park",
+   "status": "skipped: within 20 km of 8015348"
+  },
+  {
+   "pos": 605,
+   "geonameid": "8348181",
+   "name": "Newborough",
+   "status": "skipped: within 20 km of 2157343"
+  },
+  {
+   "pos": 606,
+   "geonameid": "8349408",
+   "name": "Inglewood",
+   "status": "skipped: within 20 km of 6941710"
+  },
+  {
+   "pos": 607,
+   "geonameid": "9972671",
+   "name": "Fairfield East",
+   "status": "skipped: within 20 km of 2165303"
+  },
+  {
+   "pos": 608,
+   "geonameid": "8348303",
+   "name": "Dallas",
+   "status": "skipped: within 20 km of 2151649"
+  },
+  {
+   "pos": 609,
+   "geonameid": "8348392",
+   "name": "Innaloo",
+   "status": "skipped: within 20 km of 6941710"
+  },
+  {
+   "pos": 610,
+   "geonameid": "6943553",
+   "name": "Banyo",
+   "status": "skipped: within 20 km of 2207258"
+  },
+  {
+   "pos": 611,
+   "geonameid": "2207762",
+   "name": "Lilyfield",
+   "status": "skipped: within 20 km of 8015348"
+  },
+  {
+   "pos": 612,
+   "geonameid": "6690772",
+   "name": "Corlette",
+   "status": "kept",
+   "file": "data/f3/places_paper1/6690772.json",
+   "file_sha256": "45df380bc9259627ed6b809deda9d677ae1acb6888d06103d44eb024a15c651d"
+  },
+  {
+   "pos": 613,
+   "geonameid": "2149645",
+   "name": "Shepparton",
+   "status": "kept",
+   "file": "data/f3/places_paper1/2149645.json",
+   "file_sha256": "f34d13f291de6e14d63787214163e43965d85bfb742feb7fea59e267cba1d749"
+  },
+  {
+   "pos": 614,
+   "geonameid": "7281805",
+   "name": "Caroline Springs",
+   "status": "skipped: within 20 km of 8643474"
+  },
+  {
+   "pos": 615,
+   "geonameid": "2208290",
+   "name": "Bondi",
+   "status": "skipped: within 20 km of 8015348"
+  },
+  {
+   "pos": 616,
+   "geonameid": "2145936",
+   "name": "Tuggeranong",
+   "status": "skipped: within 20 km of 8348605"
+  },
+  {
+   "pos": 617,
+   "geonameid": "2148431",
+   "name": "Stawell",
+   "status": "kept",
+   "file": "data/f3/places_paper1/2148431.json",
+   "file_sha256": "438719f9648e716337417f0493bcd87a8d071f33123863a872044e625cd0ea7c"
+  },
+  {
+   "pos": 618,
+   "geonameid": "8349310",
+   "name": "Monash",
+   "status": "skipped: within 20 km of 8348605"
+  },
+  {
+   "pos": 619,
+   "geonameid": "2148507",
+   "name": "Stanthorpe",
+   "status": "kept",
+   "file": "data/f3/places_paper1/2148507.json",
+   "file_sha256": "8beffb3c58b825a664f4bf9d68ac9996092906b846a7da7f98deb02219dacd68"
+  },
+  {
+   "pos": 620,
+   "geonameid": "2178126",
+   "name": "Alfredton",
+   "status": "skipped: within 20 km of 2144139"
+  },
+  {
+   "pos": 621,
+   "geonameid": "8219811",
+   "name": "Tannum Sands",
+   "status": "kept",
+   "file": "data/f3/places_paper1/8219811.json",
+   "file_sha256": "6f1e547b4ec52bcf227bc081cf0a9e6173e63abef81a7861d640fdd1e21899da"
+  },
+  {
+   "pos": 622,
+   "geonameid": "6533368",
+   "name": "Moranbah",
+   "status": "kept",
+   "file": "data/f3/places_paper1/6533368.json",
+   "file_sha256": "29ce4d94c1b77293b421be594de11fb8e88791feb58f02a3471a596ed2408880"
+  },
+  {
+   "pos": 623,
+   "geonameid": "2151443",
+   "name": "Rockdale",
+   "status": "skipped: within 20 km of 8015348"
+  },
+  {
+   "pos": 624,
+   "geonameid": "2142747",
+   "name": "Wynyard",
+   "status": "kept",
+   "file": "data/f3/places_paper1/2142747.json",
+   "file_sha256": "3bdca546414c79520084f4d29211d553aa5df8ebaa1b819a6303a7f185f4fe8a"
+  },
+  {
+   "pos": 625,
+   "geonameid": "6943561",
+   "name": "Mango Hill",
+   "status": "skipped: within 20 km of 9958151"
+  },
+  {
+   "pos": 626,
+   "geonameid": "7932620",
+   "name": "Elwood",
+   "status": "skipped: within 20 km of 2151649"
+  },
+  {
+   "pos": 627,
+   "geonameid": "2156340",
+   "name": "Mulgrave",
+   "status": "skipped: within 20 km of 2151649"
+  },
+  {
+   "pos": 628,
+   "geonameid": "9972602",
+   "name": "Berala",
+   "status": "skipped: within 20 km of 2165303"
+  },
+  {
+   "pos": 629,
+   "geonameid": "2060886",
+   "name": "Subiaco",
+   "status": "skipped: within 20 km of 6941710"
+  },
+  {
+   "pos": 630,
+   "geonameid": "9957339",
+   "name": "Coopers Plains",
+   "status": "skipped: within 20 km of 2207258"
+  },
+  {
+   "pos": 631,
+   "geonameid": "8347876",
+   "name": "Lyneham",
+   "status": "skipped: within 20 km of 8349185"
+  },
+  {
+   "pos": 632,
+   "geonameid": "2152593",
+   "name": "Prahran",
+   "status": "skipped: within 20 km of 2151649"
+  },
+  {
+   "pos": 633,
+   "geonameid": "8347684",
+   "name": "Thurgoona",
+   "status": "skipped: within 20 km of 11694936"
+  },
+  {
+   "pos": 634,
+   "geonameid": "8029813",
+   "name": "Eleebana",
+   "status": "skipped: within 20 km of 10103846"
+  },
+  {
+   "pos": 635,
+   "geonameid": "11704298",
+   "name": "Bennett Springs",
+   "status": "skipped: within 20 km of 6941710"
+  },
+  {
+   "pos": 636,
+   "geonameid": "2177114",
+   "name": "Balgowlah",
+   "status": "skipped: within 20 km of 8015348"
+  },
+  {
+   "pos": 637,
+   "geonameid": "2151522",
+   "name": "Riverstone",
+   "status": "skipped: within 20 km of 2165303"
+  },
+  {
+   "pos": 638,
+   "geonameid": "8348039",
+   "name": "Botanic Ridge",
+   "status": "skipped: within 20 km of 2161532"
+  },
+  {
+   "pos": 639,
+   "geonameid": "2167444",
+   "name": "Eltham North",
+   "status": "skipped: within 20 km of 2151649"
+  },
+  {
+   "pos": 640,
+   "geonameid": "7281838",
+   "name": "Logan City",
+   "status": "skipped: within 20 km of 2207258"
+  },
+  {
+   "pos": 641,
+   "geonameid": "8349052",
+   "name": "Duncraig",
+   "status": "skipped: within 20 km of 6941710"
+  },
+  {
+   "pos": 642,
+   "geonameid": "2173964",
+   "name": "Broadmeadows",
+   "status": "skipped: within 20 km of 2151649"
+  },
+  {
+   "pos": 643,
+   "geonameid": "8347736",
+   "name": "Kellyville",
+   "status": "skipped: within 20 km of 2165303"
+  },
+  {
+   "pos": 644,
+   "geonameid": "2177756",
+   "name": "Ararat",
+   "status": "kept",
+   "file": "data/f3/places_paper1/2177756.json",
+   "file_sha256": "2f042109a02fd73a48b7bce3f3d9e7c0e1c8a455370a9e933bfea7624bf28619"
+  },
+  {
+   "pos": 645,
+   "geonameid": "11978598",
+   "name": "Holland Park",
+   "status": "skipped: within 20 km of 2207258"
+  },
+  {
+   "pos": 646,
+   "geonameid": "2064874",
+   "name": "Nedlands",
+   "status": "skipped: within 20 km of 6941710"
+  },
+  {
+   "pos": 647,
+   "geonameid": "6943564",
+   "name": "West End",
+   "status": "skipped: within 20 km of 2207258"
+  },
+  {
+   "pos": 648,
+   "geonameid": "8219830",
+   "name": "Sippy Downs",
+   "status": "skipped: within 20 km of 2157109"
+  },
+  {
+   "pos": 649,
+   "geonameid": "2176934",
+   "name": "Banora Point",
+   "status": "skipped: within 20 km of 2145765"
+  },
+  {
+   "pos": 650,
+   "geonameid": "2154178",
+   "name": "Ormeau",
+   "status": "skipped: within 20 km of 2159734"
+  },
+  {
+   "pos": 651,
+   "geonameid": "10114337",
+   "name": "North Tamworth",
+   "status": "kept",
+   "file": "data/f3/places_paper1/10114337.json",
+   "file_sha256": "cbd720a82a671e0dfdfc6bb39eb9fce8d5ba6395de0bbb29ad03a69aa4d950e8"
+  },
+  {
+   "pos": 652,
+   "geonameid": "8348655",
+   "name": "Padbury",
+   "status": "skipped: within 20 km of 6941710"
+  },
+  {
+   "pos": 653,
+   "geonameid": "2155718",
+   "name": "Narre Warren",
+   "status": "skipped: within 20 km of 2161532"
+  },
+  {
+   "pos": 654,
+   "geonameid": "2152339",
+   "name": "Pyrmont",
+   "status": "skipped: within 20 km of 8015348"
+  },
+  {
+   "pos": 655,
+   "geonameid": "8347959",
+   "name": "Winston Hills",
+   "status": "skipped: within 20 km of 2165303"
+  },
+  {
+   "pos": 656,
+   "geonameid": "8348824",
+   "name": "Highton",
+   "status": "skipped: within 20 km of 2160560"
+  },
+  {
+   "pos": 657,
+   "geonameid": "8349238",
+   "name": "Parafield Gardens",
+   "status": "skipped: within 20 km of 9973264"
+  },
+  {
+   "pos": 658,
+   "geonameid": "2163270",
+   "name": "Holsworthy",
+   "status": "skipped: within 20 km of 8347730"
+  },
+  {
+   "pos": 659,
+   "geonameid": "2153953",
+   "name": "Pakenham",
+   "status": "skipped: within 20 km of 2154481"
+  },
+  {
+   "pos": 660,
+   "geonameid": "2149475",
+   "name": "Singleton",
+   "status": "kept",
+   "file": "data/f3/places_paper1/2149475.json",
+   "file_sha256": "48ff97385606a3d8ae3dbad1882d53567a5a285b47728456128d485949a5feff"
+  },
+  {
+   "pos": 661,
+   "geonameid": "6943568",
+   "name": "Woolloongabba",
+   "status": "skipped: within 20 km of 2207258"
+  },
+  {
+   "pos": 662,
+   "geonameid": "2149936",
+   "name": "Sebastopol",
+   "status": "skipped: within 20 km of 2144139"
+  },
+  {
+   "pos": 663,
+   "geonameid": "8349329",
+   "name": "The Ponds",
+   "status": "skipped: within 20 km of 2165303"
+  },
+  {
+   "pos": 664,
+   "geonameid": "8347847",
+   "name": "Taylors Lakes",
+   "status": "skipped: within 20 km of 8643474"
+  },
+  {
+   "pos": 665,
+   "geonameid": "2143984",
+   "name": "West Hoxton",
+   "status": "skipped: within 20 km of 8347730"
+  },
+  {
+   "pos": 666,
+   "geonameid": "2078894",
+   "name": "East Fremantle",
+   "status": "skipped: within 20 km of 6941710"
+  },
+  {
+   "pos": 667,
+   "geonameid": "8335007",
+   "name": "East Perth",
+   "status": "skipped: within 20 km of 6941710"
+  },
+  {
+   "pos": 668,
+   "geonameid": "8347851",
+   "name": "Kosciuszko National Park",
+   "status": "kept; no network",
+   "error": "ValueError: Graph contains no edges."
+  },
+  {
+   "pos": 669,
+   "geonameid": "2176938",
+   "name": "Bannockburn",
+   "status": "kept",
+   "file": "data/f3/places_paper1/2176938.json",
+   "file_sha256": "a68bb5d0027df4f54ebfd71c1a13ee9d2e6d5cabf30849f8b8f3a3ca34e71b07"
+  },
+  {
+   "pos": 670,
+   "geonameid": "2173734",
+   "name": "Brunswick West",
+   "status": "skipped: within 20 km of 2151649"
+  },
+  {
+   "pos": 671,
+   "geonameid": "8478275",
+   "name": "Victoria Park",
+   "status": "skipped: within 20 km of 6941710"
+  },
+  {
+   "pos": 672,
+   "geonameid": "8349024",
+   "name": "Bibra Lake",
+   "status": "skipped: within 20 km of 6941710"
+  },
+  {
+   "pos": 673,
+   "geonameid": "8349083",
+   "name": "Morley",
+   "status": "skipped: within 20 km of 6941710"
+  },
+  {
+   "pos": 674,
+   "geonameid": "9957327",
+   "name": "Stafford",
+   "status": "skipped: within 20 km of 2207258"
+  },
+  {
+   "pos": 675,
+   "geonameid": "8288536",
+   "name": "North Perth",
+   "status": "skipped: within 20 km of 6941710"
+  },
+  {
+   "pos": 676,
+   "geonameid": "8348543",
+   "name": "Elizabeth Bay",
+   "status": "skipped: within 20 km of 8015348"
+  },
+  {
+   "pos": 677,
+   "geonameid": "9973121",
+   "name": "Hallett Cove",
+   "status": "skipped: within 20 km of 8349010"
+  },
+  {
+   "pos": 678,
+   "geonameid": "2077454",
+   "name": "Australind",
+   "status": "skipped: within 20 km of 2078313"
+  },
+  {
+   "pos": 679,
+   "geonameid": "10103951",
+   "name": "Toronto",
+   "status": "skipped: within 20 km of 10103846"
+  },
+  {
+   "pos": 680,
+   "geonameid": "9972517",
+   "name": "Cranbourne West",
+   "status": "skipped: within 20 km of 2161532"
+  },
+  {
+   "pos": 681,
+   "geonameid": "8348765",
+   "name": "Calamvale",
+   "status": "skipped: within 20 km of 2207258"
+  },
+  {
+   "pos": 682,
+   "geonameid": "2160493",
+   "name": "Lavington",
+   "status": "skipped: within 20 km of 11694936"
+  },
+  {
+   "pos": 683,
+   "geonameid": "8349354",
+   "name": "Kirwan",
+   "status": "skipped: within 20 km of 8348255"
+  },
+  {
+   "pos": 684,
+   "geonameid": "9972660",
+   "name": "Dundas Valley",
+   "status": "skipped: within 20 km of 2165303"
+  },
+  {
+   "pos": 685,
+   "geonameid": "8348436",
+   "name": "Belmore",
+   "status": "skipped: within 20 km of 8015348"
+  },
+  {
+   "pos": 686,
+   "geonameid": "8348833",
+   "name": "Warners Bay",
+   "status": "skipped: within 20 km of 10103846"
+  },
+  {
+   "pos": 687,
+   "geonameid": "2144729",
+   "name": "Wantirna",
+   "status": "skipped: within 20 km of 2151649"
+  },
+  {
+   "pos": 688,
+   "geonameid": "2059124",
+   "name": "Wanneroo",
+   "status": "skipped: within 20 km of 2079189"
+  },
+  {
+   "pos": 689,
+   "geonameid": "2175527",
+   "name": "Blackmans Bay",
+   "status": "skipped: within 20 km of 10062597"
+  },
+  {
+   "pos": 690,
+   "geonameid": "2146302",
+   "name": "Toongabbie West",
+   "status": "skipped: within 20 km of 2165303"
+  },
+  {
+   "pos": 691,
+   "geonameid": "7932666",
+   "name": "Flinders View",
+   "status": "skipped: within 20 km of 7932670"
+  },
+  {
+   "pos": 692,
+   "geonameid": "2148588",
+   "name": "Springvale South",
+   "status": "skipped: within 20 km of 2161532"
+  },
+  {
+   "pos": 693,
+   "geonameid": "9972524",
+   "name": "Noble Park North",
+   "status": "skipped: within 20 km of 2161532"
+  },
+  {
+   "pos": 694,
+   "geonameid": "2147914",
+   "name": "Sunbury",
+   "status": "skipped: within 20 km of 8347896"
+  },
+  {
+   "pos": 695,
+   "geonameid": "9972672",
+   "name": "Fairfield Heights",
+   "status": "skipped: within 20 km of 2165303"
+  },
+  {
+   "pos": 696,
+   "geonameid": "8349117",
+   "name": "Yangebup",
+   "status": "skipped: within 20 km of 2070571"
+  },
+  {
+   "pos": 697,
+   "geonameid": "2172618",
+   "name": "Campbell",
+   "status": "skipped: within 20 km of 8349185"
+  },
+  {
+   "pos": 698,
+   "geonameid": "7302631",
+   "name": "Canning Vale",
+   "status": "skipped: within 20 km of 6941710"
+  },
+  {
+   "pos": 699,
+   "geonameid": "2146013",
+   "name": "Trinity Beach",
+   "status": "skipped: within 20 km of 11703914"
+  },
+  {
+   "pos": 700,
+   "geonameid": "12008915",
+   "name": "Figtree",
+   "status": "kept",
+   "file": "data/f3/places_paper1/12008915.json",
+   "file_sha256": "343ecd7468ff1f605fd55f492b6acc7252929dadffd203573b037be001d663dd"
+  },
+  {
+   "pos": 701,
+   "geonameid": "8348276",
+   "name": "Aveley",
+   "status": "kept",
+   "file": "data/f3/places_paper1/8348276.json",
+   "file_sha256": "8c918d8b8471830a1adae697d1404f360352b718c45ea991ccefae688d640e99"
+  },
+  {
+   "pos": 702,
+   "geonameid": "8348847",
+   "name": "Bellmere",
+   "status": "skipped: within 20 km of 9958151"
+  },
+  {
+   "pos": 703,
+   "geonameid": "2143940",
+   "name": "West Tamworth",
+   "status": "skipped: within 20 km of 10114337"
+  },
+  {
+   "pos": 704,
+   "geonameid": "2068079",
+   "name": "Kwinana",
+   "status": "skipped: within 20 km of 8349111"
+  },
+  {
+   "pos": 705,
+   "geonameid": "8348621",
+   "name": "Kingsgrove",
+   "status": "skipped: within 20 km of 8015348"
+  },
+  {
+   "pos": 706,
+   "geonameid": "8310728",
+   "name": "Lake Munmorah",
+   "status": "skipped: within 20 km of 8347723"
+  },
+  {
+   "pos": 707,
+   "geonameid": "2156404",
+   "name": "Mudgee",
+   "status": "kept",
+   "file": "data/f3/places_paper1/2156404.json",
+   "file_sha256": "1e50389a2d6515b2b2c8cccda144e3ff3971c1d179b4b93324131f70e28ed747"
+  },
+  {
+   "pos": 708,
+   "geonameid": "8348445",
+   "name": "Blakeview",
+   "status": "skipped: within 20 km of 9973264"
+  },
+  {
+   "pos": 709,
+   "geonameid": "2173310",
+   "name": "Bundamba",
+   "status": "skipped: within 20 km of 7932670"
+  },
+  {
+   "pos": 710,
+   "geonameid": "2208313",
+   "name": "Umina Beach",
+   "status": "skipped: within 20 km of 8348757"
+  },
+  {
+   "pos": 711,
+   "geonameid": "7303250",
+   "name": "St Kilda East",
+   "status": "skipped: within 20 km of 2151649"
+  },
+  {
+   "pos": 712,
+   "geonameid": "2207822",
+   "name": "Cammeray",
+   "status": "skipped: within 20 km of 8015348"
+  },
+  {
+   "pos": 713,
+   "geonameid": "8348084",
+   "name": "Wynn Vale",
+   "status": "skipped: within 20 km of 9973264"
+  },
+  {
+   "pos": 714,
+   "geonameid": "2171320",
+   "name": "Clifton Springs",
+   "status": "skipped: within 20 km of 2160560"
+  },
+  {
+   "pos": 715,
+   "geonameid": "8348285",
+   "name": "Mount Warren Park",
+   "status": "skipped: within 20 km of 2159734"
+  },
+  {
+   "pos": 716,
+   "geonameid": "6951440",
+   "name": "Tamborine Mountain",
+   "status": "skipped: within 20 km of 11694935"
+  },
+  {
+   "pos": 717,
+   "geonameid": "7302625",
+   "name": "Springwood",
+   "status": "skipped: within 20 km of 2207258"
+  },
+  {
+   "pos": 718,
+   "geonameid": "2167280",
+   "name": "Epping",
+   "status": "skipped: within 20 km of 2165303"
+  },
+  {
+   "pos": 719,
+   "geonameid": "2177026",
+   "name": "Balwyn",
+   "status": "skipped: within 20 km of 2151649"
+  },
+  {
+   "pos": 720,
+   "geonameid": "2075024",
+   "name": "Cannington",
+   "status": "skipped: within 20 km of 6941710"
+  },
+  {
+   "pos": 721,
+   "geonameid": "2171324",
+   "name": "Clifton Hill",
+   "status": "skipped: within 20 km of 2151649"
+  },
+  {
+   "pos": 722,
+   "geonameid": "2176542",
+   "name": "Beaconsfield",
+   "status": "skipped: within 20 km of 2161532"
+  },
+  {
+   "pos": 723,
+   "geonameid": "10103855",
+   "name": "Mayfield",
+   "status": "skipped: within 20 km of 10103846"
+  },
+  {
+   "pos": 724,
+   "geonameid": "2171586",
+   "name": "Chipping Norton",
+   "status": "skipped: within 20 km of 8347730"
+  },
+  {
+   "pos": 725,
+   "geonameid": "2062338",
+   "name": "Rockingham",
+   "status": "skipped: within 20 km of 8349111"
+  },
+  {
+   "pos": 726,
+   "geonameid": "2145796",
+   "name": "Turramurra",
+   "status": "skipped: within 20 km of 2165303"
+  },
+  {
+   "pos": 727,
+   "geonameid": "2158051",
+   "name": "Mernda",
+   "status": "skipped: within 20 km of 8347896"
+  },
+  {
+   "pos": 728,
+   "geonameid": "9440342",
+   "name": "Seaford Rise",
+   "status": "skipped: within 20 km of 8349010"
+  },
+  {
+   "pos": 729,
+   "geonameid": "2161185",
+   "name": "Kogarah",
+   "status": "skipped: within 20 km of 8015348"
+  },
+  {
+   "pos": 730,
+   "geonameid": "8349376",
+   "name": "Cairnlea",
+   "status": "skipped: within 20 km of 2151649"
+  },
+  {
+   "pos": 731,
+   "geonameid": "2164601",
+   "name": "Greenbank",
+   "status": "skipped: within 20 km of 7932670"
+  },
+  {
+   "pos": 732,
+   "geonameid": "7302638",
+   "name": "Oxenford",
+   "status": "skipped: within 20 km of 11694935"
+  },
+  {
+   "pos": 733,
+   "geonameid": "9958153",
+   "name": "Ferny Hills",
+   "status": "skipped: within 20 km of 2207258"
+  },
+  {
+   "pos": 734,
+   "geonameid": "2161311",
+   "name": "Kingston",
+   "status": "skipped: within 20 km of 10062597"
+  },
+  {
+   "pos": 735,
+   "geonameid": "2146780",
+   "name": "Thornleigh",
+   "status": "skipped: within 20 km of 2165303"
+  },
+  {
+   "pos": 736,
+   "geonameid": "6290236",
+   "name": "Airport West",
+   "status": "skipped: within 20 km of 2151649"
+  },
+  {
+   "pos": 737,
+   "geonameid": "2149847",
+   "name": "Seven Hills",
+   "status": "skipped: within 20 km of 2165303"
+  },
+  {
+   "pos": 738,
+   "geonameid": "2145518",
+   "name": "Unanderra",
+   "status": "skipped: within 20 km of 11523847"
+  },
+  {
+   "pos": 739,
+   "geonameid": "9972518",
+   "name": "Narre Warren South",
+   "status": "skipped: within 20 km of 2161532"
+  },
+  {
+   "pos": 740,
+   "geonameid": "6943556",
+   "name": "Taigum",
+   "status": "skipped: within 20 km of 2207258"
+  },
+  {
+   "pos": 741,
+   "geonameid": "2176262",
+   "name": "Belmont",
+   "status": "skipped: within 20 km of 2160560"
+  },
+  {
+   "pos": 742,
+   "geonameid": "2156663",
+   "name": "Mount Eliza",
+   "status": "skipped: within 20 km of 2163837"
+  },
+  {
+   "pos": 743,
+   "geonameid": "2154616",
+   "name": "Oakleigh East",
+   "status": "skipped: within 20 km of 2151649"
+  },
+  {
+   "pos": 744,
+   "geonameid": "8348905",
+   "name": "Georges Hall",
+   "status": "skipped: within 20 km of 8015348"
+  },
+  {
+   "pos": 745,
+   "geonameid": "8349318",
+   "name": "St Johns Park",
+   "status": "skipped: within 20 km of 8347730"
+  },
+  {
+   "pos": 746,
+   "geonameid": "2142457",
+   "name": "Yarraville",
+   "status": "skipped: within 20 km of 2151649"
+  },
+  {
+   "pos": 747,
+   "geonameid": "6695559",
+   "name": "Arncliffe",
+   "status": "skipped: within 20 km of 8015348"
+  },
+  {
+   "pos": 748,
+   "geonameid": "2151682",
+   "name": "Rhodes",
+   "status": "skipped: within 20 km of 2165303"
+  },
+  {
+   "pos": 749,
+   "geonameid": "7281839",
+   "name": "Carindale",
+   "status": "skipped: within 20 km of 2207258"
+  },
+  {
+   "pos": 750,
+   "geonameid": "2207259",
+   "name": "South Brisbane",
+   "status": "skipped: within 20 km of 2207258"
+  },
+  {
+   "pos": 751,
+   "geonameid": "7932659",
+   "name": "Brassall",
+   "status": "skipped: within 20 km of 7932670"
+  },
+  {
+   "pos": 752,
+   "geonameid": "7932575",
+   "name": "Kurunjang",
+   "status": "skipped: within 20 km of 7932573"
+  },
+  {
+   "pos": 753,
+   "geonameid": "2148513",
+   "name": "Stanmore",
+   "status": "skipped: within 20 km of 8015348"
+  },
+  {
+   "pos": 754,
+   "geonameid": "8348559",
+   "name": "Eastlakes",
+   "status": "skipped: within 20 km of 8015348"
+  },
+  {
+   "pos": 755,
+   "geonameid": "2164515",
+   "name": "Greensborough",
+   "status": "skipped: within 20 km of 2151649"
+  },
+  {
+   "pos": 756,
+   "geonameid": "8348511",
+   "name": "Cranebrook",
+   "status": "skipped: within 20 km of 2148582"
+  },
+  {
+   "pos": 757,
+   "geonameid": "8348977",
+   "name": "Algester",
+   "status": "skipped: within 20 km of 2207258"
+  },
+  {
+   "pos": 758,
+   "geonameid": "9957340",
+   "name": "Forest Lake",
+   "status": "skipped: within 20 km of 2207258"
+  },
+  {
+   "pos": 759,
+   "geonameid": "2172728",
+   "name": "Calliope",
+   "status": "skipped: within 20 km of 8219811"
+  },
+  {
+   "pos": 760,
+   "geonameid": "2153778",
+   "name": "Parkes",
+   "status": "kept",
+   "file": "data/f3/places_paper1/2153778.json",
+   "file_sha256": "3cc5b71723a8baabf200d1a486b57b95b2ddfdf9a4ce1ddfccf986d69d18e4f8"
+  },
+  {
+   "pos": 761,
+   "geonameid": "8348768",
+   "name": "Yagoona",
+   "status": "skipped: within 20 km of 8015348"
+  },
+  {
+   "pos": 762,
+   "geonameid": "2144157",
+   "name": "Wellington Point",
+   "status": "kept",
+   "file": "data/f3/places_paper1/2144157.json",
+   "file_sha256": "476e38a57b644c7d9bf763f8f33508a236f401c2784099e6dc7e02a3f326ceec"
+  },
+  {
+   "pos": 763,
+   "geonameid": "8299269",
+   "name": "Balcatta",
+   "status": "skipped: within 20 km of 6941710"
+  },
+  {
+   "pos": 764,
+   "geonameid": "2147497",
+   "name": "Tamworth",
+   "status": "skipped: within 20 km of 10114337"
+  },
+  {
+   "pos": 765,
+   "geonameid": "2168041",
+   "name": "Dural",
+   "status": "skipped: within 20 km of 2165303"
+  },
+  {
+   "pos": 766,
+   "geonameid": "2157090",
+   "name": "Moonah",
+   "status": "skipped: within 20 km of 10062597"
+  },
+  {
+   "pos": 767,
+   "geonameid": "2151574",
+   "name": "Ringwood North",
+   "status": "skipped: within 20 km of 2144583"
+  },
+  {
+   "pos": 768,
+   "geonameid": "2070998",
+   "name": "Geraldton",
+   "status": "kept",
+   "file": "data/f3/places_paper1/2070998.json",
+   "file_sha256": "d00f8c14fc46c55993f3de94224c12408b219b10268669e869bcf4f27cb1b188"
+  },
+  {
+   "pos": 769,
+   "geonameid": "8347926",
+   "name": "Reedy Creek",
+   "status": "skipped: within 20 km of 2145765"
+  },
+  {
+   "pos": 770,
+   "geonameid": "2172311",
+   "name": "Caringbah",
+   "status": "skipped: within 20 km of 8015348"
+  },
+  {
+   "pos": 771,
+   "geonameid": "8349359",
+   "name": "Valley View",
+   "status": "skipped: within 20 km of 9973264"
+  },
+  {
+   "pos": 772,
+   "geonameid": "2172293",
+   "name": "Carlton",
+   "status": "skipped: within 20 km of 2151649"
+  },
+  {
+   "pos": 773,
+   "geonameid": "2158145",
+   "name": "Melton South",
+   "status": "skipped: within 20 km of 7932573"
+  },
+  {
+   "pos": 774,
+   "geonameid": "12069926",
+   "name": "Ocean Grove",
+   "status": "skipped: within 20 km of 2146218"
+  },
+  {
+   "pos": 775,
+   "geonameid": "9972466",
+   "name": "Pascoe Vale South",
+   "status": "skipped: within 20 km of 2151649"
+  },
+  {
+   "pos": 776,
+   "geonameid": "8347779",
+   "name": "Winmalee",
+   "status": "skipped: within 20 km of 2148582"
+  },
+  {
+   "pos": 777,
+   "geonameid": "2152558",
+   "name": "Preston",
+   "status": "skipped: within 20 km of 2151649"
+  },
+  {
+   "pos": 778,
+   "geonameid": "2152658",
+   "name": "Port Melbourne",
+   "status": "skipped: within 20 km of 2151649"
+  },
+  {
+   "pos": 779,
+   "geonameid": "2165478",
+   "name": "Gladstone",
+   "status": "skipped: within 20 km of 8219811"
+  },
+  {
+   "pos": 780,
+   "geonameid": "9957347",
+   "name": "Mount Gravatt East",
+   "status": "skipped: within 20 km of 2207258"
+  },
+  {
+   "pos": 781,
+   "geonameid": "2169535",
+   "name": "Dalby",
+   "status": "kept",
+   "file": "data/f3/places_paper1/2169535.json",
+   "file_sha256": "104c7985d9f9d10c8b83cc867e7c0db3033a3b35d13bcf551cacf3838c832ed6"
+  },
+  {
+   "pos": 782,
+   "geonameid": "2146777",
+   "name": "Thornton",
+   "status": "skipped: within 20 km of 10103846"
+  },
+  {
+   "pos": 783,
+   "geonameid": "2147618",
+   "name": "Tahmoor",
+   "status": "kept",
+   "file": "data/f3/places_paper1/2147618.json",
+   "file_sha256": "62c785dcd0ade3dcd0ec49227c21b8e29cb5451caa9204a7502c11126a2067c6"
+  },
+  {
+   "pos": 784,
+   "geonameid": "8348173",
+   "name": "Carramar",
+   "status": "skipped: within 20 km of 2079189"
+  },
+  {
+   "pos": 785,
+   "geonameid": "2058682",
+   "name": "Wembley",
+   "status": "skipped: within 20 km of 6941710"
+  },
+  {
+   "pos": 786,
+   "geonameid": "2146291",
+   "name": "Toorak",
+   "status": "skipped: within 20 km of 2151649"
+  },
+  {
+   "pos": 787,
+   "geonameid": "8347884",
+   "name": "Pooraka",
+   "status": "skipped: within 20 km of 9973264"
+  },
+  {
+   "pos": 788,
+   "geonameid": "2068823",
+   "name": "Kalgoorlie",
+   "status": "kept",
+   "file": "data/f3/places_paper1/2068823.json",
+   "file_sha256": "2c30eb978c8ab596a8fb9a1c7128a716e36b4a0722ab42c366afc8ce3ab47b7c"
+  },
+  {
+   "pos": 789,
+   "geonameid": "2205629",
+   "name": "New Lambton",
+   "status": "skipped: within 20 km of 10103846"
+  },
+  {
+   "pos": 790,
+   "geonameid": "2168943",
+   "name": "Devonport",
+   "status": "kept",
+   "file": "data/f3/places_paper1/2168943.json",
+   "file_sha256": "e231ed81031810c12d92f98d4587e0630f996b1136a21d2f9a6d0efab5f82532"
+  },
+  {
+   "pos": 791,
+   "geonameid": "2161408",
+   "name": "Kilsyth",
+   "status": "skipped: within 20 km of 2144583"
+  },
+  {
+   "pos": 792,
+   "geonameid": "6697152",
+   "name": "Currambine",
+   "status": "skipped: within 20 km of 2079189"
+  },
+  {
+   "pos": 793,
+   "geonameid": "8348373",
+   "name": "Watson",
+   "status": "skipped: within 20 km of 8349185"
+  },
+  {
+   "pos": 794,
+   "geonameid": "8348565",
+   "name": "Glendenning",
+   "status": "skipped: within 20 km of 2165303"
+  },
+  {
+   "pos": 795,
+   "geonameid": "2170697",
+   "name": "Coogee",
+   "status": "skipped: within 20 km of 8015348"
+  },
+  {
+   "pos": 796,
+   "geonameid": "2164972",
+   "name": "Goondiwindi",
+   "status": "kept",
+   "file": "data/f3/places_paper1/2164972.json",
+   "file_sha256": "b3c9c9228f951b0d22c075bc33b69681bb75287ce6a79735fd8c1d5e3b02a57f"
+  },
+  {
+   "pos": 797,
+   "geonameid": "2171400",
+   "name": "Clayton",
+   "status": "skipped: within 20 km of 2151649"
+  },
+  {
+   "pos": 798,
+   "geonameid": "8348014",
+   "name": "Woongarrah",
+   "status": "skipped: within 20 km of 8347723"
+  },
+  {
+   "pos": 799,
+   "geonameid": "2075462",
+   "name": "Bullsbrook",
+   "status": "skipped: within 20 km of 8348276"
+  },
+  {
+   "pos": 800,
+   "geonameid": "6943558",
+   "name": "Bracken Ridge",
+   "status": "skipped: within 20 km of 2207258"
+  },
+  {
+   "pos": 801,
+   "geonameid": "2147821",
+   "name": "Surry Hills",
+   "status": "skipped: within 20 km of 8015348"
+  },
+  {
+   "pos": 802,
+   "geonameid": "2077579",
+   "name": "Armadale",
+   "status": "skipped: within 20 km of 2070571"
+  },
+  {
+   "pos": 803,
+   "geonameid": "11523845",
+   "name": "Bathurst city centre",
+   "status": "kept",
+   "file": "data/f3/places_paper1/11523845.json",
+   "file_sha256": "abb2d8b97fbd001f0b32bcb16dff7f943b2b715d8052e851d905dc43b5c3a6c7"
+  },
+  {
+   "pos": 804,
+   "geonameid": "2158151",
+   "name": "Melton",
+   "status": "skipped: within 20 km of 7932573"
+  },
+  {
+   "pos": 805,
+   "geonameid": "2167869",
+   "name": "East Maitland",
+   "status": "skipped: within 20 km of 2150791"
+  },
+  {
+   "pos": 806,
+   "geonameid": "2159732",
+   "name": "Loganlea",
+   "status": "skipped: within 20 km of 2159734"
+  },
+  {
+   "pos": 807,
+   "geonameid": "2147717",
+   "name": "Sydenham",
+   "status": "skipped: within 20 km of 8643474"
+  },
+  {
+   "pos": 808,
+   "geonameid": "2163990",
+   "name": "Hampton Park",
+   "status": "skipped: within 20 km of 2161532"
+  },
+  {
+   "pos": 809,
+   "geonameid": "8348883",
+   "name": "McDowall",
+   "status": "skipped: within 20 km of 2207258"
+  },
+  {
+   "pos": 810,
+   "geonameid": "2150096",
+   "name": "Scone",
+   "status": "kept",
+   "file": "data/f3/places_paper1/2150096.json",
+   "file_sha256": "a733d194b46c1ef32afcee016f3d2ab9efbce1075e227abf0d11d9e15d64741e"
+  },
+  {
+   "pos": 811,
+   "geonameid": "2160922",
+   "name": "Kurri Kurri",
+   "status": "skipped: within 20 km of 2150791"
+  },
+  {
+   "pos": 812,
+   "geonameid": "2143069",
+   "name": "Woodridge",
+   "status": "skipped: within 20 km of 2207258"
+  },
+  {
+   "pos": 813,
+   "geonameid": "2159851",
+   "name": "Liverpool",
+   "status": "skipped: within 20 km of 8347730"
+  },
+  {
+   "pos": 814,
+   "geonameid": "10114318",
+   "name": "Rangeville",
+   "status": "skipped: within 20 km of 8349317"
+  },
+  {
+   "pos": 815,
+   "geonameid": "8348110",
+   "name": "Green Valley",
+   "status": "skipped: within 20 km of 8347730"
+  },
+  {
+   "pos": 816,
+   "geonameid": "7304352",
+   "name": "Sanctuary Point",
+   "status": "kept",
+   "file": "data/f3/places_paper1/7304352.json",
+   "file_sha256": "332d912af869cfb415bd0bf8cc1059bc8dc69debd88eef62eedcd8b87ad12abd"
+  },
+  {
+   "pos": 817,
+   "geonameid": "2158562",
+   "name": "Maryborough",
+   "status": "skipped: within 20 km of 8348944"
+  },
+  {
+   "pos": 818,
+   "geonameid": "2176187",
+   "name": "Bendigo",
+   "status": "skipped: within 20 km of 8349016"
+  },
+  {
+   "pos": 819,
+   "geonameid": "2165828",
+   "name": "Gatton",
+   "status": "kept",
+   "file": "data/f3/places_paper1/2165828.json",
+   "file_sha256": "0c45278d1b7bf07e1e365eeed244eaf3250d286a06cefcc9da3ea877092c6c77"
+  },
+  {
+   "pos": 820,
+   "geonameid": "8348815",
+   "name": "Annerley",
+   "status": "skipped: within 20 km of 2207258"
+  },
+  {
+   "pos": 821,
+   "geonameid": "8349269",
+   "name": "Huntingdale",
+   "status": "skipped: within 20 km of 6941710"
+  },
+  {
+   "pos": 822,
+   "geonameid": "6290241",
+   "name": "Gladstone Park",
+   "status": "skipped: within 20 km of 2151649"
+  },
+  {
+   "pos": 823,
+   "geonameid": "2160336",
+   "name": "Leopold",
+   "status": "skipped: within 20 km of 2160560"
+  },
+  {
+   "pos": 824,
+   "geonameid": "8348154",
+   "name": "Petersham",
+   "status": "skipped: within 20 km of 8015348"
+  },
+  {
+   "pos": 825,
+   "geonameid": "9973147",
+   "name": "Aberfoyle Park",
+   "status": "skipped: within 20 km of 8349010"
+  },
+  {
+   "pos": 826,
+   "geonameid": "6931018",
+   "name": "Taringa",
+   "status": "skipped: within 20 km of 2207258"
+  },
+  {
+   "pos": 827,
+   "geonameid": "2076752",
+   "name": "Bentley",
+   "status": "skipped: within 20 km of 6941710"
+  },
+  {
+   "pos": 828,
+   "geonameid": "2206089",
+   "name": "Sandy Bay",
+   "status": "skipped: within 20 km of 10062597"
+  },
+  {
+   "pos": 829,
+   "geonameid": "10062598",
+   "name": "West Hobart",
+   "status": "skipped: within 20 km of 10062597"
+  },
+  {
+   "pos": 830,
+   "geonameid": "2160188",
+   "name": "Lilydale",
+   "status": "skipped: within 20 km of 2144583"
+  },
+  {
+   "pos": 831,
+   "geonameid": "10063132",
+   "name": "Currumbin Waters",
+   "status": "skipped: within 20 km of 2145765"
+  },
+  {
+   "pos": 832,
+   "geonameid": "8015185",
+   "name": "Delacombe",
+   "status": "skipped: within 20 km of 2144139"
+  },
+  {
+   "pos": 833,
+   "geonameid": "7281807",
+   "name": "Hoppers Crossing",
+   "status": "skipped: within 20 km of 8643474"
+  },
+  {
+   "pos": 834,
+   "geonameid": "9972670",
+   "name": "Ermington",
+   "status": "skipped: within 20 km of 2165303"
+  },
+  {
+   "pos": 835,
+   "geonameid": "8348081",
+   "name": "Ballajura",
+   "status": "skipped: within 20 km of 6941710"
+  },
+  {
+   "pos": 836,
+   "geonameid": "2172832",
+   "name": "Caboolture",
+   "status": "skipped: within 20 km of 9958151"
+  },
+  {
+   "pos": 837,
+   "geonameid": "8348477",
+   "name": "Casula",
+   "status": "skipped: within 20 km of 8347730"
+  },
+  {
+   "pos": 838,
+   "geonameid": "2170139",
+   "name": "Cowra",
+   "status": "kept",
+   "file": "data/f3/places_paper1/2170139.json",
+   "file_sha256": "289fdcda872a1a331c0950207be0a28050c045d53a1fe00472c11208e33c35c2"
+  },
+  {
+   "pos": 839,
+   "geonameid": "2164495",
+   "name": "Greenvale",
+   "status": "skipped: within 20 km of 8347896"
+  },
+  {
+   "pos": 840,
+   "geonameid": "2207250",
+   "name": "Norman Park",
+   "status": "skipped: within 20 km of 2207258"
+  },
+  {
+   "pos": 841,
+   "geonameid": "7302642",
+   "name": "Glenmore Park",
+   "status": "skipped: within 20 km of 2148582"
+  },
+  {
+   "pos": 842,
+   "geonameid": "2147357",
+   "name": "Tarneit",
+   "status": "skipped: within 20 km of 8643474"
+  },
+  {
+   "pos": 843,
+   "geonameid": "2154787",
+   "name": "Nowra",
+   "status": "skipped: within 20 km of 11704267"
+  },
+  {
+   "pos": 844,
+   "geonameid": "2144890",
+   "name": "Wallsend",
+   "status": "skipped: within 20 km of 10103846"
+  },
+  {
+   "pos": 845,
+   "geonameid": "11704259",
+   "name": "Manly Vale",
+   "status": "skipped: within 20 km of 8015348"
+  },
+  {
+   "pos": 846,
+   "geonameid": "2158745",
+   "name": "Margate",
+   "status": "skipped: within 20 km of 2160484"
+  },
+  {
+   "pos": 847,
+   "geonameid": "2175326",
+   "name": "Bli Bli",
+   "status": "skipped: within 20 km of 2157109"
+  },
+  {
+   "pos": 848,
+   "geonameid": "2070515",
+   "name": "Grange",
+   "status": "skipped: within 20 km of 9973264"
+  },
+  {
+   "pos": 849,
+   "geonameid": "8347903",
+   "name": "Mitchell Park",
+   "status": "skipped: within 20 km of 8349010"
+  },
+  {
+   "pos": 850,
+   "geonameid": "8349178",
+   "name": "Gungahlin",
+   "status": "skipped: within 20 km of 8349185"
+  },
+  {
+   "pos": 851,
+   "geonameid": "8349067",
+   "name": "High Wycombe",
+   "status": "skipped: within 20 km of 6941710"
+  },
+  {
+   "pos": 852,
+   "geonameid": "2176566",
+   "name": "Bayswater",
+   "status": "skipped: within 20 km of 2161532"
+  },
+  {
+   "pos": 853,
+   "geonameid": "6697153",
+   "name": "Iluka",
+   "status": "skipped: within 20 km of 2079189"
+  },
+  {
+   "pos": 854,
+   "geonameid": "2157698",
+   "name": "Mildura",
+   "status": "kept",
+   "file": "data/f3/places_paper1/2157698.json",
+   "file_sha256": "db14339d62ca5d91aeb2fb7f8bb8e2bd5931f80f8aa190c6e04e5c3d6e9c9101"
+  },
+  {
+   "pos": 855,
+   "geonameid": "2145461",
+   "name": "Upper Coomera",
+   "status": "skipped: within 20 km of 11694935"
+  },
+  {
+   "pos": 856,
+   "geonameid": "2164062",
+   "name": "Hallam",
+   "status": "skipped: within 20 km of 2161532"
+  },
+  {
+   "pos": 857,
+   "geonameid": "9957543",
+   "name": "Morningside",
+   "status": "skipped: within 20 km of 2207258"
+  },
+  {
+   "pos": 858,
+   "geonameid": "9957703",
+   "name": "Springfield",
+   "status": "skipped: within 20 km of 7932670"
+  },
+  {
+   "pos": 859,
+   "geonameid": "8348575",
+   "name": "Greenfield Park",
+   "status": "skipped: within 20 km of 8347730"
+  },
+  {
+   "pos": 860,
+   "geonameid": "10116056",
+   "name": "East Albury",
+   "status": "skipped: within 20 km of 11694936"
+  },
+  {
+   "pos": 861,
+   "geonameid": "2163755",
+   "name": "Haymarket",
+   "status": "skipped: within 20 km of 8015348"
+  },
+  {
+   "pos": 862,
+   "geonameid": "2151932",
+   "name": "Redfern",
+   "status": "skipped: within 20 km of 8015348"
+  },
+  {
+   "pos": 863,
+   "geonameid": "2160582",
+   "name": "Langwarrin",
+   "status": "skipped: within 20 km of 2161532"
+  },
+  {
+   "pos": 864,
+   "geonameid": "2167330",
+   "name": "Emu Plains",
+   "status": "skipped: within 20 km of 2148582"
+  },
+  {
+   "pos": 865,
+   "geonameid": "10104896",
+   "name": "Mount Louisa",
+   "status": "skipped: within 20 km of 8348255"
+  },
+  {
+   "pos": 866,
+   "geonameid": "2154172",
+   "name": "Ormond",
+   "status": "skipped: within 20 km of 2151649"
+  },
+  {
+   "pos": 867,
+   "geonameid": "2156933",
+   "name": "Mordialloc",
+   "status": "skipped: within 20 km of 2161532"
+  },
+  {
+   "pos": 868,
+   "geonameid": "9972759",
+   "name": "Hornsby Heights",
+   "status": "skipped: within 20 km of 2165303"
+  },
+  {
+   "pos": 869,
+   "geonameid": "8349100",
+   "name": "Secret Harbour",
+   "status": "skipped: within 20 km of 8348609"
+  },
+  {
+   "pos": 870,
+   "geonameid": "9957346",
+   "name": "Mansfield",
+   "status": "skipped: within 20 km of 2207258"
+  },
+  {
+   "pos": 871,
+   "geonameid": "2145532",
+   "name": "Ulverstone",
+   "status": "skipped: within 20 km of 2168943"
+  },
+  {
+   "pos": 872,
+   "geonameid": "2166819",
+   "name": "Fawkner",
+   "status": "skipped: within 20 km of 2151649"
+  },
+  {
+   "pos": 873,
+   "geonameid": "2173152",
+   "name": "Burleigh Heads",
+   "status": "skipped: within 20 km of 2145765"
+  },
+  {
+   "pos": 874,
+   "geonameid": "10103878",
+   "name": "Belmont North",
+   "status": "skipped: within 20 km of 10103846"
+  },
+  {
+   "pos": 875,
+   "geonameid": "2061758",
+   "name": "Seaton",
+   "status": "skipped: within 20 km of 9973264"
+  },
+  {
+   "pos": 876,
+   "geonameid": "2163641",
+   "name": "Helensburgh",
+   "status": "skipped: within 20 km of 2205979"
+  },
+  {
+   "pos": 877,
+   "geonameid": "6949388",
+   "name": "Willoughby",
+   "status": "skipped: within 20 km of 8015348"
+  },
+  {
+   "pos": 878,
+   "geonameid": "2174976",
+   "name": "Bomaderry",
+   "status": "skipped: within 20 km of 11704267"
+  },
+  {
+   "pos": 879,
+   "geonameid": "8349118",
+   "name": "Yokine",
+   "status": "skipped: within 20 km of 6941710"
+  },
+  {
+   "pos": 880,
+   "geonameid": "2172686",
+   "name": "Camberwell",
+   "status": "skipped: within 20 km of 2151649"
+  },
+  {
+   "pos": 881,
+   "geonameid": "10116099",
+   "name": "North Albury",
+   "status": "skipped: within 20 km of 11694936"
+  },
+  {
+   "pos": 882,
+   "geonameid": "8348841",
+   "name": "Hillvue",
+   "status": "skipped: within 20 km of 10114337"
+  },
+  {
+   "pos": 883,
+   "geonameid": "2152286",
+   "name": "Queanbeyan",
+   "status": "skipped: within 20 km of 8348605"
+  },
+  {
+   "pos": 884,
+   "geonameid": "2154176",
+   "name": "Ormiston",
+   "status": "skipped: within 20 km of 2159734"
+  },
+  {
+   "pos": 885,
+   "geonameid": "2161515",
+   "name": "Kiama",
+   "status": "kept",
+   "file": "data/f3/places_paper1/2161515.json",
+   "file_sha256": "bf1dec9f2071c0a082db0e8e621f30b64f769e9773b979652e00dc2aea410974"
+  },
+  {
+   "pos": 886,
+   "geonameid": "2156694",
+   "name": "Mount Colah",
+   "status": "skipped: within 20 km of 2165303"
+  },
+  {
+   "pos": 887,
+   "geonameid": "8348614",
+   "name": "Kariong",
+   "status": "skipped: within 20 km of 8348757"
+  },
+  {
+   "pos": 888,
+   "geonameid": "8348307",
+   "name": "Parkwood",
+   "status": "skipped: within 20 km of 2156403"
+  },
+  {
+   "pos": 889,
+   "geonameid": "8348714",
+   "name": "Bentley Park",
+   "status": "skipped: within 20 km of 11703914"
+  },
+  {
+   "pos": 890,
+   "geonameid": "7281850",
+   "name": "Ferntree Gully",
+   "status": "skipped: within 20 km of 2161532"
+  },
+  {
+   "pos": 891,
+   "geonameid": "8349023",
+   "name": "Beckenham",
+   "status": "skipped: within 20 km of 6941710"
+  },
+  {
+   "pos": 892,
+   "geonameid": "9958149",
+   "name": "Arana Hills",
+   "status": "skipped: within 20 km of 2207258"
+  },
+  {
+   "pos": 893,
+   "geonameid": "8348843",
+   "name": "Viewbank",
+   "status": "skipped: within 20 km of 2151649"
+  },
+  {
+   "pos": 894,
+   "geonameid": "8348155",
+   "name": "The Range",
+   "status": "skipped: within 20 km of 8348795"
+  },
+  {
+   "pos": 895,
+   "geonameid": "8349201",
+   "name": "Carlton",
+   "status": "skipped: within 20 km of 8015348"
+  },
+  {
+   "pos": 896,
+   "geonameid": "2208285",
+   "name": "Randwick",
+   "status": "skipped: within 20 km of 8015348"
+  },
+  {
+   "pos": 897,
+   "geonameid": "2172303",
+   "name": "Carlingford",
+   "status": "skipped: within 20 km of 2165303"
+  },
+  {
+   "pos": 898,
+   "geonameid": "2151061",
+   "name": "Roseville",
+   "status": "skipped: within 20 km of 2165303"
+  },
+  {
+   "pos": 899,
+   "geonameid": "8348380",
+   "name": "Redwood Park",
+   "status": "skipped: within 20 km of 9973264"
+  },
+  {
+   "pos": 900,
+   "geonameid": "8348334",
+   "name": "Riverside",
+   "status": "skipped: within 20 km of 2160517"
+  },
+  {
+   "pos": 901,
+   "geonameid": "2172880",
+   "name": "Byron Bay",
+   "status": "skipped: within 20 km of 8310731"
+  },
+  {
+   "pos": 902,
+   "geonameid": "2145392",
+   "name": "Urangan",
+   "status": "skipped: within 20 km of 2152812"
+  },
+  {
+   "pos": 903,
+   "geonameid": "2147826",
+   "name": "Surrey Hills",
+   "status": "skipped: within 20 km of 2151649"
+  },
+  {
+   "pos": 904,
+   "geonameid": "2164129",
+   "name": "Gympie",
+   "status": "kept",
+   "file": "data/f3/places_paper1/2164129.json",
+   "file_sha256": "46dd1bf561bf25adbb13d884199d222f5d938602526965daee10735613c31f9d"
+  },
+  {
+   "pos": 905,
+   "geonameid": "9972597",
+   "name": "Allambie Heights",
+   "status": "skipped: within 20 km of 8015348"
+  },
+  {
+   "pos": 906,
+   "geonameid": "2145092",
+   "name": "Wahroonga",
+   "status": "skipped: within 20 km of 2165303"
+  },
+  {
+   "pos": 907,
+   "geonameid": "8349283",
+   "name": "Wattle Grove",
+   "status": "skipped: within 20 km of 6941710"
+  },
+  {
+   "pos": 908,
+   "geonameid": "11704264",
+   "name": "Bundaberg North",
+   "status": "skipped: within 20 km of 2173323"
+  },
+  {
+   "pos": 909,
+   "geonameid": "2142894",
+   "name": "Worongary",
+   "status": "skipped: within 20 km of 2156403"
+  },
+  {
+   "pos": 910,
+   "geonameid": "2173911",
+   "name": "Broken Hill",
+   "status": "kept",
+   "file": "data/f3/places_paper1/2173911.json",
+   "file_sha256": "9af565d9efa157cc49fa90e248887f239c71a515f8c66683b3beecff451c1878"
+  },
+  {
+   "pos": 911,
+   "geonameid": "9957353",
+   "name": "Yeronga",
+   "status": "skipped: within 20 km of 2207258"
+  },
+  {
+   "pos": 912,
+   "geonameid": "8349303",
+   "name": "Chisholm",
+   "status": "skipped: within 20 km of 8348605"
+  },
+  {
+   "pos": 913,
+   "geonameid": "2173125",
+   "name": "Burnie",
+   "status": "skipped: within 20 km of 2142747"
+  },
+  {
+   "pos": 914,
+   "geonameid": "8348461",
+   "name": "Everton Hills",
+   "status": "skipped: within 20 km of 2207258"
+  },
+  {
+   "pos": 915,
+   "geonameid": "8347831",
+   "name": "Harrington Park",
+   "status": "skipped: within 20 km of 8348532"
+  },
+  {
+   "pos": 916,
+   "geonameid": "2207249",
+   "name": "New Farm",
+   "status": "skipped: within 20 km of 2207258"
+  },
+  {
+   "pos": 917,
+   "geonameid": "2145079",
+   "name": "Waitara",
+   "status": "skipped: within 20 km of 2165303"
+  },
+  {
+   "pos": 918,
+   "geonameid": "2157355",
+   "name": "Moama",
+   "status": "kept",
+   "file": "data/f3/places_paper1/2157355.json",
+   "file_sha256": "30213d767541317d228900abf5e49787910c6da3d2907a380a47f7f50a674fe7"
+  },
+  {
+   "pos": 919,
+   "geonameid": "6697155",
+   "name": "Heathridge",
+   "status": "skipped: within 20 km of 2079189"
+  },
+  {
+   "pos": 920,
+   "geonameid": "2151943",
+   "name": "Red Cliffs",
+   "status": "skipped: within 20 km of 2157698"
+  },
+  {
+   "pos": 921,
+   "geonameid": "2075432",
+   "name": "Bunbury",
+   "status": "skipped: within 20 km of 2078313"
+  },
+  {
+   "pos": 922,
+   "geonameid": "8348464",
+   "name": "Elanora",
+   "status": "skipped: within 20 km of 2145765"
+  },
+  {
+   "pos": 923,
+   "geonameid": "8348658",
+   "name": "Macquarie Fields",
+   "status": "skipped: within 20 km of 8347730"
+  },
+  {
+   "pos": 924,
+   "geonameid": "8539243",
+   "name": "Aldinga Beach",
+   "status": "kept",
+   "file": "data/f3/places_paper1/8539243.json",
+   "file_sha256": "f0a3a7820ecc0c591b84ef990490aee876fc779639caf6d9a452118c8e96edcf"
+  },
+  {
+   "pos": 925,
+   "geonameid": "2207538",
+   "name": "Bonbeach",
+   "status": "skipped: within 20 km of 2161532"
+  },
+  {
+   "pos": 926,
+   "geonameid": "8347715",
+   "name": "Shailer Park",
+   "status": "skipped: within 20 km of 2159734"
+  },
+  {
+   "pos": 927,
+   "geonameid": "2147864",
+   "name": "Sunshine",
+   "status": "skipped: within 20 km of 2151649"
+  },
+  {
+   "pos": 928,
+   "geonameid": "2147804",
+   "name": "Sutherland",
+   "status": "skipped: within 20 km of 2205979"
+  },
+  {
+   "pos": 929,
+   "geonameid": "2144095",
+   "name": "Werribee",
+   "status": "skipped: within 20 km of 8643474"
+  },
+  {
+   "pos": 930,
+   "geonameid": "2173977",
+   "name": "Broadbeach",
+   "status": "skipped: within 20 km of 2145765"
+  },
+  {
+   "pos": 931,
+   "geonameid": "2150894",
+   "name": "Rowville",
+   "status": "skipped: within 20 km of 2161532"
+  },
+  {
+   "pos": 932,
+   "geonameid": "7932625",
+   "name": "Canterbury",
+   "status": "skipped: within 20 km of 2151649"
+  },
+  {
+   "pos": 933,
+   "geonameid": "7932653",
+   "name": "Aspendale Gardens",
+   "status": "skipped: within 20 km of 2161532"
+  },
+  {
+   "pos": 934,
+   "geonameid": "2078908",
+   "name": "Attadale",
+   "status": "skipped: within 20 km of 6941710"
+  },
+  {
+   "pos": 935,
+   "geonameid": "2063042",
+   "name": "Port Hedland",
+   "status": "kept",
+   "file": "data/f3/places_paper1/2063042.json",
+   "file_sha256": "f05c6236d42394e0749cd48115648732573a7668f60b3867610b1b1bfc27bf28"
+  },
+  {
+   "pos": 936,
+   "geonameid": "8347890",
+   "name": "Naremburn",
+   "status": "skipped: within 20 km of 8015348"
+  },
+  {
+   "pos": 937,
+   "geonameid": "8219752",
+   "name": "Highfields",
+   "status": "skipped: within 20 km of 8349317"
+  },
+  {
+   "pos": 938,
+   "geonameid": "2176639",
+   "name": "Batemans Bay",
+   "status": "kept",
+   "file": "data/f3/places_paper1/2176639.json",
+   "file_sha256": "9ca84b01352bc84fb093c8c3933be812e27b7623ccf84eb9e29f3a1a3bafbe9d"
+  },
+  {
+   "pos": 939,
+   "geonameid": "2169956",
+   "name": "Cronulla",
+   "status": "skipped: within 20 km of 2205979"
+  },
+  {
+   "pos": 940,
+   "geonameid": "2160113",
+   "name": "Lindisfarne",
+   "status": "skipped: within 20 km of 10062597"
+  },
+  {
+   "pos": 941,
+   "geonameid": "2153471",
+   "name": "Penrith",
+   "status": "skipped: within 20 km of 2148582"
+  },
+  {
+   "pos": 942,
+   "geonameid": "2153467",
+   "name": "Penshurst",
+   "status": "skipped: within 20 km of 8015348"
+  },
+  {
+   "pos": 943,
+   "geonameid": "2161678",
+   "name": "Kelso",
+   "status": "skipped: within 20 km of 11523845"
+  },
+  {
+   "pos": 944,
+   "geonameid": "9972965",
+   "name": "West Ryde",
+   "status": "skipped: within 20 km of 2165303"
+  },
+  {
+   "pos": 945,
+   "geonameid": "10056976",
+   "name": "Parmelia",
+   "status": "skipped: within 20 km of 8349111"
+  },
+  {
+   "pos": 946,
+   "geonameid": "7932631",
+   "name": "Box Hill North",
+   "status": "skipped: within 20 km of 2151649"
+  },
+  {
+   "pos": 947,
+   "geonameid": "8348216",
+   "name": "Boronia Heights",
+   "status": "skipped: within 20 km of 2159734"
+  },
+  {
+   "pos": 948,
+   "geonameid": "2156034",
+   "name": "Muswellbrook",
+   "status": "kept",
+   "file": "data/f3/places_paper1/2156034.json",
+   "file_sha256": "c780b09d89b2e53533b8478e7b312182fe54b6ab58f511176527ecf4a6d6b05d"
+  },
+  {
+   "pos": 949,
+   "geonameid": "8347858",
+   "name": "Macquarie Park",
+   "status": "skipped: within 20 km of 2165303"
+  },
+  {
+   "pos": 950,
+   "geonameid": "7290238",
+   "name": "Shell Cove",
+   "status": "skipped: within 20 km of 11523847"
+  },
+  {
+   "pos": 951,
+   "geonameid": "2077963",
+   "name": "Albany",
+   "status": "kept",
+   "file": "data/f3/places_paper1/2077963.json",
+   "file_sha256": "0fb140ae94f7a0918cda285434db90c56e50675948649718d59e134adaa34589"
+  },
+  {
+   "pos": 952,
+   "geonameid": "2156643",
+   "name": "Mount Gambier",
+   "status": "kept",
+   "file": "data/f3/places_paper1/2156643.json",
+   "file_sha256": "c0d48442701134fa724b430a29b318d0affeb6aa5a9cde08d8ff088b476a3d10"
+  },
+  {
+   "pos": 953,
+   "geonameid": "8348131",
+   "name": "Teneriffe",
+   "status": "skipped: within 20 km of 2207258"
+  },
+  {
+   "pos": 954,
+   "geonameid": "2177513",
+   "name": "Auburn",
+   "status": "skipped: within 20 km of 2165303"
+  },
+  {
+   "pos": 955,
+   "geonameid": "2150216",
+   "name": "Sarina",
+   "status": "kept",
+   "file": "data/f3/places_paper1/2150216.json",
+   "file_sha256": "664bcabf3183ef3b00d8f63fb781f3061c3f45789bcd92988933147342a313e1"
+  },
+  {
+   "pos": 956,
+   "geonameid": "8348985",
+   "name": "Fulham Gardens",
+   "status": "skipped: within 20 km of 9973264"
+  },
+  {
+   "pos": 957,
+   "geonameid": "2172710",
+   "name": "Caloundra",
+   "status": "skipped: within 20 km of 2157109"
+  },
+  {
+   "pos": 958,
+   "geonameid": "2151157",
+   "name": "Rooty Hill",
+   "status": "skipped: within 20 km of 2165303"
+  },
+  {
+   "pos": 959,
+   "geonameid": "2062259",
+   "name": "Roleystone",
+   "status": "skipped: within 20 km of 2070571"
+  },
+  {
+   "pos": 960,
+   "geonameid": "8348502",
+   "name": "Banksia Beach",
+   "status": "kept",
+   "file": "data/f3/places_paper1/8348502.json",
+   "file_sha256": "ed3170703b4bf6ececd26c59114bb0c41672ddc123ad9340330746a105e12516"
+  },
+  {
+   "pos": 961,
+   "geonameid": "2153720",
+   "name": "Pascoe Vale",
+   "status": "skipped: within 20 km of 2151649"
+  },
+  {
+   "pos": 962,
+   "geonameid": "8347882",
+   "name": "Daisy Hill",
+   "status": "skipped: within 20 km of 2159734"
+  },
+  {
+   "pos": 963,
+   "geonameid": "8348537",
+   "name": "Bardon",
+   "status": "skipped: within 20 km of 2207258"
+  },
+  {
+   "pos": 964,
+   "geonameid": "2167426",
+   "name": "Emerald",
+   "status": "kept",
+   "file": "data/f3/places_paper1/2167426.json",
+   "file_sha256": "a4b029492e864889d24f1ba5f98c52b688702fdfd23e2a5ca0b5f661706982a3"
+  },
+  {
+   "pos": 965,
+   "geonameid": "6697141",
+   "name": "Mindarie",
+   "status": "skipped: within 20 km of 2079189"
+  },
+  {
+   "pos": 966,
+   "geonameid": "2159654",
+   "name": "Long Jetty",
+   "status": "skipped: within 20 km of 8348757"
+  },
+  {
+   "pos": 967,
+   "geonameid": "8348441",
+   "name": "Beverly Hills",
+   "status": "skipped: within 20 km of 8015348"
+  },
+  {
+   "pos": 968,
+   "geonameid": "10097514",
+   "name": "South Mackay",
+   "status": "skipped: within 20 km of 8349207"
+  },
+  {
+   "pos": 969,
+   "geonameid": "2064340",
+   "name": "Nuriootpa",
+   "status": "kept",
+   "file": "data/f3/places_paper1/2064340.json",
+   "file_sha256": "ae304bb25dcac41755721c8f6b1c018bc0600c986119e06571a7ed601a39c150"
+  },
+  {
+   "pos": 970,
+   "geonameid": "2205984",
+   "name": "Sylvania",
+   "status": "skipped: within 20 km of 8015348"
+  },
+  {
+   "pos": 971,
+   "geonameid": "2167744",
+   "name": "Edmonton",
+   "status": "skipped: within 20 km of 11703914"
+  },
+  {
+   "pos": 972,
+   "geonameid": "2163701",
+   "name": "Healesville",
+   "status": "kept",
+   "file": "data/f3/places_paper1/2163701.json",
+   "file_sha256": "7c85fbcbce1954098197d83fcb3e6e20aa235e0b4de0ee22002d91c78b8a380e"
+  },
+  {
+   "pos": 973,
+   "geonameid": "6640206",
+   "name": "Wolli Creek",
+   "status": "skipped: within 20 km of 8015348"
+  },
+  {
+   "pos": 974,
+   "geonameid": "2170079",
+   "name": "Cranbourne",
+   "status": "skipped: within 20 km of 2161532"
+  },
+  {
+   "pos": 975,
+   "geonameid": "2157508",
+   "name": "Minto",
+   "status": "skipped: within 20 km of 8347730"
+  },
+  {
+   "pos": 976,
+   "geonameid": "8348753",
+   "name": "South Hurstville",
+   "status": "skipped: within 20 km of 8015348"
+  },
+  {
+   "pos": 977,
+   "geonameid": "8349161",
+   "name": "Casey",
+   "status": "skipped: within 20 km of 8349185"
+  },
+  {
+   "pos": 978,
+   "geonameid": "2177626",
+   "name": "Artarmon",
+   "status": "skipped: within 20 km of 8015348"
+  },
+  {
+   "pos": 979,
+   "geonameid": "2062013",
+   "name": "Salisbury",
+   "status": "skipped: within 20 km of 9973264"
+  },
+  {
+   "pos": 980,
+   "geonameid": "2166952",
+   "name": "Fairfield",
+   "status": "skipped: within 20 km of 2165303"
+  },
+  {
+   "pos": 981,
+   "geonameid": "9973272",
+   "name": "Modbury North",
+   "status": "skipped: within 20 km of 9973264"
+  },
+  {
+   "pos": 982,
+   "geonameid": "8349055",
+   "name": "Forrestfield",
+   "status": "skipped: within 20 km of 6941710"
+  },
+  {
+   "pos": 983,
+   "geonameid": "8348859",
+   "name": "Fletcher",
+   "status": "skipped: within 20 km of 10103846"
+  },
+  {
+   "pos": 984,
+   "geonameid": "8348418",
+   "name": "Adamstown",
+   "status": "skipped: within 20 km of 10103846"
+  },
+  {
+   "pos": 985,
+   "geonameid": "6693094",
+   "name": "Springfield Lakes",
+   "status": "skipped: within 20 km of 7932670"
+  },
+  {
+   "pos": 986,
+   "geonameid": "8348836",
+   "name": "Dulwich Hill",
+   "status": "skipped: within 20 km of 8015348"
+  },
+  {
+   "pos": 987,
+   "geonameid": "6943562",
+   "name": "North Lakes",
+   "status": "skipped: within 20 km of 9958151"
+  },
+  {
+   "pos": 988,
+   "geonameid": "8349084",
+   "name": "Mount Hawthorn",
+   "status": "skipped: within 20 km of 6941710"
+  },
+  {
+   "pos": 989,
+   "geonameid": "8349248",
+   "name": "Kelso",
+   "status": "skipped: within 20 km of 8348255"
+  },
+  {
+   "pos": 990,
+   "geonameid": "8348907",
+   "name": "Macgregor",
+   "status": "skipped: within 20 km of 8349185"
+  },
+  {
+   "pos": 991,
+   "geonameid": "6943474",
+   "name": "Athelstone",
+   "status": "skipped: within 20 km of 9973264"
+  },
+  {
+   "pos": 992,
+   "geonameid": "7281818",
+   "name": "West Melbourne",
+   "status": "skipped: within 20 km of 2151649"
+  },
+  {
+   "pos": 993,
+   "geonameid": "2171476",
+   "name": "Claremont",
+   "status": "skipped: within 20 km of 10062597"
+  },
+  {
+   "pos": 994,
+   "geonameid": "2156878",
+   "name": "Mornington",
+   "status": "skipped: within 20 km of 2163837"
+  },
+  {
+   "pos": 995,
+   "geonameid": "2174444",
+   "name": "Bowen",
+   "status": "kept",
+   "file": "data/f3/places_paper1/2174444.json",
+   "file_sha256": "673786448865905e651b1c6645b0de12895859c3d669558bcc5bcdb39e137f1f"
+  },
+  {
+   "pos": 996,
+   "geonameid": "2163697",
+   "name": "Heathcote",
+   "status": "skipped: within 20 km of 8348532"
+  },
+  {
+   "pos": 997,
+   "geonameid": "8349003",
+   "name": "Paralowie",
+   "status": "skipped: within 20 km of 9973264"
+  },
+  {
+   "pos": 998,
+   "geonameid": "2171069",
+   "name": "Colac",
+   "status": "kept",
+   "file": "data/f3/places_paper1/2171069.json",
+   "file_sha256": "5a1348ac90eb715f98c53e2c911158c8c8855615ed8458876192c610e656cbba"
+  },
+  {
+   "pos": 999,
+   "geonameid": "8347892",
+   "name": "Plumpton",
+   "status": "skipped: within 20 km of 2165303"
+  },
+  {
+   "pos": 1000,
+   "geonameid": "2207830",
+   "name": "Northbridge",
+   "status": "skipped: within 20 km of 8015348"
+  },
+  {
+   "pos": 1001,
+   "geonameid": "7281785",
+   "name": "Stirling",
+   "status": "skipped: within 20 km of 6941710"
+  },
+  {
+   "pos": 1002,
+   "geonameid": "8347795",
+   "name": "Erskine Park",
+   "status": "skipped: within 20 km of 8347730"
+  },
+  {
+   "pos": 1003,
+   "geonameid": "2058430",
+   "name": "Whyalla",
+   "status": "skipped: within 20 km of 8520183"
+  },
+  {
+   "pos": 1004,
+   "geonameid": "2176406",
+   "name": "Beerwah",
+   "status": "kept",
+   "file": "data/f3/places_paper1/2176406.json",
+   "file_sha256": "340231aefcf35da20ebe0d9e0e1d48c3685d5d6b81efc903e9ee0824b7d79cf7"
+  },
+  {
+   "pos": 1005,
+   "geonameid": "8348961",
+   "name": "Wilsonton",
+   "status": "skipped: within 20 km of 8349317"
+  },
+  {
+   "pos": 1006,
+   "geonameid": "6301965",
+   "name": "Palmerston",
+   "status": "skipped: within 20 km of 8310720"
+  },
+  {
+   "pos": 1007,
+   "geonameid": "8349259",
+   "name": "Red Hill",
+   "status": "skipped: within 20 km of 2207258"
+  },
+  {
+   "pos": 1008,
+   "geonameid": "2175341",
+   "name": "Blaxland",
+   "status": "skipped: within 20 km of 2148582"
+  },
+  {
+   "pos": 1009,
+   "geonameid": "10104160",
+   "name": "Caloundra West",
+   "status": "skipped: within 20 km of 2157109"
+  },
+  {
+   "pos": 1010,
+   "geonameid": "8348393",
+   "name": "Cannon Hill",
+   "status": "skipped: within 20 km of 2207258"
+  },
+  {
+   "pos": 1011,
+   "geonameid": "8348495",
+   "name": "Ashmore",
+   "status": "skipped: within 20 km of 2156403"
+  },
+  {
+   "pos": 1012,
+   "geonameid": "2177207",
+   "name": "Balaclava",
+   "status": "skipped: within 20 km of 2151649"
+  },
+  {
+   "pos": 1013,
+   "geonameid": "2065594",
+   "name": "Mount Isa",
+   "status": "kept",
+   "file": "data/f3/places_paper1/2065594.json",
+   "file_sha256": "f52c2173175964d59139756f46b82ff5ab998f3fbfc2c56717aabc462f7322b7"
+  },
+  {
+   "pos": 1014,
+   "geonameid": "8348789",
+   "name": "Coombabah",
+   "status": "skipped: within 20 km of 2156403"
+  },
+  {
+   "pos": 1015,
+   "geonameid": "2177394",
+   "name": "Bacchus Marsh",
+   "status": "skipped: within 20 km of 7932573"
+  },
+  {
+   "pos": 1016,
+   "geonameid": "2171945",
+   "name": "Caulfield North",
+   "status": "skipped: within 20 km of 2151649"
+  },
+  {
+   "pos": 1017,
+   "geonameid": "2142316",
+   "name": "Yeppoon",
+   "status": "kept",
+   "file": "data/f3/places_paper1/2142316.json",
+   "file_sha256": "efe5cd8991b5a016eb3d14d745b33c4b6f66597abd8269ef422d6e05820fadba"
+  },
+  {
+   "pos": 1018,
+   "geonameid": "10057011",
+   "name": "South Lake",
+   "status": "skipped: within 20 km of 6941710"
+  },
+  {
+   "pos": 1019,
+   "geonameid": "8349351",
+   "name": "Middle Ridge",
+   "status": "skipped: within 20 km of 8349317"
+  },
+  {
+   "pos": 1020,
+   "geonameid": "2158538",
+   "name": "Mascot",
+   "status": "skipped: within 20 km of 8015348"
+  },
+  {
+   "pos": 1021,
+   "geonameid": "2065665",
+   "name": "Mount Barker",
+   "status": "kept",
+   "file": "data/f3/places_paper1/2065665.json",
+   "file_sha256": "836b2b3d2141a511635627e7caf7f202b2161c68fda4f8e239ce31bb0cc00882"
+  },
+  {
+   "pos": 1022,
+   "geonameid": "9957637",
+   "name": "Wynnum West",
+   "status": "skipped: within 20 km of 2207258"
+  },
+  {
+   "pos": 1023,
+   "geonameid": "11704253",
+   "name": "South Bunbury",
+   "status": "skipped: within 20 km of 2078313"
+  },
+  {
+   "pos": 1024,
+   "geonameid": "2173741",
+   "name": "Brunswick",
+   "status": "skipped: within 20 km of 2151649"
+  },
+  {
+   "pos": 1025,
+   "geonameid": "6943555",
+   "name": "Zillmere",
+   "status": "skipped: within 20 km of 2207258"
+  },
+  {
+   "pos": 1026,
+   "geonameid": "2171250",
+   "name": "Clyde North",
+   "status": "skipped: within 20 km of 2161532"
+  },
+  {
+   "pos": 1027,
+   "geonameid": "8348280",
+   "name": "Hillcrest",
+   "status": "skipped: within 20 km of 2159734"
+  },
+  {
+   "pos": 1028,
+   "geonameid": "8348594",
+   "name": "Newtown",
+   "status": "skipped: within 20 km of 8349317"
+  },
+  {
+   "pos": 1029,
+   "geonameid": "2158626",
+   "name": "Marrickville",
+   "status": "skipped: within 20 km of 8015348"
+  },
+  {
+   "pos": 1030,
+   "geonameid": "10063458",
+   "name": "Mermaid Waters",
+   "status": "skipped: within 20 km of 2145765"
+  },
+  {
+   "pos": 1031,
+   "geonameid": "2172434",
+   "name": "Capalaba",
+   "status": "skipped: within 20 km of 2207258"
+  },
+  {
+   "pos": 1032,
+   "geonameid": "8348783",
+   "name": "Aubin Grove",
+   "status": "skipped: within 20 km of 2070571"
+  },
+  {
+   "pos": 1033,
+   "geonameid": "2065740",
+   "name": "Morphett Vale",
+   "status": "skipped: within 20 km of 8349010"
+  },
+  {
+   "pos": 1034,
+   "geonameid": "7302683",
+   "name": "Southbank",
+   "status": "skipped: within 20 km of 2151649"
+  },
+  {
+   "pos": 1035,
+   "geonameid": "2174360",
+   "name": "Box Hill",
+   "status": "skipped: within 20 km of 2151649"
+  },
+  {
+   "pos": 1036,
+   "geonameid": "8348634",
+   "name": "Langford",
+   "status": "skipped: within 20 km of 6941710"
+  },
+  {
+   "pos": 1037,
+   "geonameid": "2154618",
+   "name": "Oakleigh",
+   "status": "skipped: within 20 km of 2151649"
+  },
+  {
+   "pos": 1038,
+   "geonameid": "11704265",
+   "name": "Jordan Springs",
+   "status": "skipped: within 20 km of 2148582"
+  },
+  {
+   "pos": 1039,
+   "geonameid": "2176088",
+   "name": "Berkeley Vale",
+   "status": "skipped: within 20 km of 8348757"
+  },
+  {
+   "pos": 1040,
+   "geonameid": "8349232",
+   "name": "Regents Park",
+   "status": "skipped: within 20 km of 2159734"
+  },
+  {
+   "pos": 1041,
+   "geonameid": "8348967",
+   "name": "Meadow Heights",
+   "status": "skipped: within 20 km of 2151649"
+  },
+  {
+   "pos": 1042,
+   "geonameid": "6931021",
+   "name": "Inala",
+   "status": "skipped: within 20 km of 2207258"
+  },
+  {
+   "pos": 1043,
+   "geonameid": "7932652",
+   "name": "Black Rock",
+   "status": "skipped: within 20 km of 2151649"
+  },
+  {
+   "pos": 1044,
+   "geonameid": "8349115",
+   "name": "Winthrop",
+   "status": "skipped: within 20 km of 6941710"
+  },
+  {
+   "pos": 1045,
+   "geonameid": "2168607",
+   "name": "Doncaster",
+   "status": "skipped: within 20 km of 2151649"
+  },
+  {
+   "pos": 1046,
+   "geonameid": "8349243",
+   "name": "Hillside",
+   "status": "skipped: within 20 km of 8643474"
+  },
+  {
+   "pos": 1047,
+   "geonameid": "2165229",
+   "name": "Glenorchy",
+   "status": "skipped: within 20 km of 10062597"
+  },
+  {
+   "pos": 1048,
+   "geonameid": "2160070",
+   "name": "Lisarow",
+   "status": "skipped: within 20 km of 8348757"
+  },
+  {
+   "pos": 1049,
+   "geonameid": "9973091",
+   "name": "Henley Beach",
+   "status": "skipped: within 20 km of 8349010"
+  },
+  {
+   "pos": 1050,
+   "geonameid": "2164422",
+   "name": "Griffith",
+   "status": "kept",
+   "file": "data/f3/places_paper1/2164422.json",
+   "file_sha256": "d5503d3a3223b47453dc95c67380e294e10485ff22008c0c0e6894eb8cefa055"
+  }
+ ],
+ "attribution": "(c) OpenStreetMap contributors, ODbL 1.0; GeoNames CC BY 4.0"
+}

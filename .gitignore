@@ -6,3 +6,5 @@ __pycache__/
 results/bench/
 results/**/checkpoints/
 data/f3/raw/
+data/dimacs/raw/
+data/dimacs/work/

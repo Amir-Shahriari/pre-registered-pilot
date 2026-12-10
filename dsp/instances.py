@@ -18,6 +18,8 @@ The training query is a diametral pair drawn on the instance graph, so its hop d
 """
 from __future__ import annotations
 
+import json
+
 import numpy as np
 
 import dsp  # noqa: F401
@@ -175,7 +177,40 @@ def make_f3_instances(cfg: dict, idxs: list[int]) -> tuple[list[dict], list[dict
     return out, walk_log
 
 
+def make_f3_instances_at_places(cfg: dict, idxs: list[int], source: str) -> tuple[list[dict], list[dict]]:
+    """Paper 1 (amendment 13), F3 at a new diameter on registered places: seed index i keeps the
+    place it has in `source` (a committed instances file, e.g. stage B's). Each place is tried at
+    every configured diameter with stage B's rule (_f3_place); a place without an accepted ball
+    is dropped and logged. Returns (instances, the per-place log)."""
+    from dsp import ROOT
+    src = {}
+    for inst in json.loads((ROOT / source).read_text())["instances"]:
+        if src.setdefault(int(inst["seed_index"]), inst["geonameid"]) != inst["geonameid"]:
+            raise ValueError(f"{source}: seed index {inst['seed_index']} names two places")
+    out, log = [], []
+    for i in idxs:
+        gid = src[i]
+        res, lg = _f3_place(cfg, gid)
+        log.append({"seed_index": i, "geonameid": gid, "accepted": res is not None,
+                    "attempts": {str(D): v for D, v in lg.items()}})
+        if res:
+            out.extend({**res[D], "seed_index": i} for D in cfg["diameters"])
+    return out, log
+
+
+def with_train_seeds(insts: list[dict], offsets: list[int]) -> list[dict]:
+    """Paper 1 (amendment 13), several training seeds per instance: one copy of each instance per
+    offset, seed_index = the instance's index + offset (the runner seeds training and draws the
+    held-out starts from seed_index), instance_index = the original index. The graph, query,
+    weights and calibration are the instance's own and do not depend on seed_index."""
+    return [{**inst, "instance_index": int(inst["seed_index"]), "seed_index": int(inst["seed_index"]) + int(o)}
+            for o in offsets for inst in insts]
+
+
 def build_instance_graph(cfg: dict, inst: dict):
+    if family(cfg) == "DIMACS":         # paper 1 (dsp/dimacs.py); every earlier family below unchanged
+        from dsp.dimacs import build_dimacs_graph
+        return build_dimacs_graph(cfg, inst)
     if family(cfg) == "F1":
         grid = f1_grid(cfg, inst["target_diameter"])
         if "grid_side" in inst and int(inst["grid_side"]) != int(grid["width"]):

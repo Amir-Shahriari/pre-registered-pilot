@@ -1,0 +1,3472 @@
+{
+ "purpose": "Paper 1 development: places accepted along the continued forward walk (not registered)",
+ "criterion": {
+  "require_diameters": [
+   24,
+   32
+  ],
+  "rule": "dsp.instances._f3_place per diameter: first centre attempt with an exact ball passing _eval_ok (stage B config)",
+  "include_stageb_rejected": false
+ },
+ "excluded": {
+  "2158767": [
+   "results/baselines_pilot_f3/instances.json"
+  ],
+  "2165303": [
+   "results/baselines_pilot_f3/instances.json"
+  ],
+  "2162662": [
+   "results/baselines_pilot_f3/instances.json"
+  ],
+  "2077895": [
+   "results/baselines_pilot_f3/instances.json"
+  ],
+  "2148582": [
+   "results/baselines_pilot_f3/instances.json"
+  ],
+  "2160339": [
+   "results/baselines_pilot_f3/instances.json"
+  ],
+  "2144502": [
+   "results/baselines_pilot_f3/instances.json"
+  ],
+  "2175403": [
+   "results/baselines_pilot_f3/instances.json"
+  ],
+  "2063056": [
+   "results/baselines_pilot_f3/instances.json"
+  ],
+  "2164025": [
+   "results/baselines_pilot_f3/instances.json"
+  ],
+  "2157109": [
+   "results/stage_b_f3/instances.json",
+   "results/stage_b_f3_thesis/instances.json"
+  ],
+  "2151649": [
+   "results/stage_b_f3/instances.json",
+   "results/stage_b_f3_thesis/instances.json"
+  ],
+  "2152659": [
+   "results/stage_b_f3/instances.json",
+   "results/stage_b_f3_thesis/instances.json"
+  ],
+  "11703914": [
+   "results/stage_b_f3/instances.json",
+   "results/stage_b_f3_thesis/instances.json",
+   "results/stage_b_f3_thesis/instances_rule060.json"
+  ],
+  "6941710": [
+   "results/stage_b_f3/instances.json",
+   "results/stage_b_f3_thesis/instances.json",
+   "results/stage_b_f3_thesis/instances_rule060.json"
+  ],
+  "8015348": [
+   "results/stage_b_f3/instances.json",
+   "results/stage_b_f3_thesis/instances.json"
+  ],
+  "2161532": [
+   "results/stage_b_f3/instances.json",
+   "results/stage_b_f3_thesis/instances.json"
+  ],
+  "2164837": [
+   "results/stage_b_f3/instances.json",
+   "results/stage_b_f3_thesis/instances.json"
+  ],
+  "8348609": [
+   "results/stage_b_f3/instances.json"
+  ],
+  "6697124": [
+   "results/stage_b_f3/instances.json",
+   "results/stage_b_f3_thesis/instances.json"
+  ],
+  "8347730": [
+   "results/stage_b_f3/instances.json",
+   "results/stage_b_f3_thesis/instances.json"
+  ],
+  "2142447": [
+   "results/stage_b_f3/instances.json",
+   "results/stage_b_f3_thesis/instances.json"
+  ],
+  "2079189": [
+   "results/stage_b_f3/instances.json"
+  ],
+  "2145765": [
+   "results/stage_b_f3/instances.json",
+   "results/stage_b_f3_thesis/instances.json"
+  ],
+  "9973264": [
+   "results/stage_b_f3/instances.json"
+  ],
+  "10103846": [
+   "results/stage_b_f3/instances.json",
+   "results/stage_b_f3_thesis/instances.json"
+  ],
+  "10062597": [
+   "results/stage_b_f3/instances.json",
+   "results/stage_b_f3_thesis/instances.json"
+  ],
+  "8348757": [
+   "results/stage_b_f3/instances.json"
+  ],
+  "8643474": [
+   "results/stage_b_f3/instances.json",
+   "results/stage_b_f3_thesis/instances.json",
+   "results/stage_b_f3_thesis/instances_rule060.json"
+  ],
+  "2160560": [
+   "results/stage_b_f3/instances.json",
+   "results/stage_b_f3_thesis/instances.json"
+  ],
+  "2207258": [
+   "results/stage_b_f3/instances.json",
+   "results/stage_b_f3_thesis/instances.json"
+  ],
+  "11694936": [
+   "results/stage_b_f3/instances.json"
+  ],
+  "8349016": [
+   "results/stage_b_f3/instances.json"
+  ],
+  "8347896": [
+   "results/stage_b_f3/instances.json",
+   "results/stage_b_f3_thesis/instances.json"
+  ],
+  "2159734": [
+   "results/stage_b_f3/instances.json",
+   "results/stage_b_f3_thesis/instances.json"
+  ],
+  "2070571": [
+   "results/stage_b_f3/instances.json",
+   "results/stage_b_f3_thesis/instances.json"
+  ],
+  "2150791": [
+   "results/stage_b_f3/instances.json"
+  ],
+  "2156403": [
+   "results/stage_b_f3/instances.json"
+  ],
+  "11523847": [
+   "results/stage_b_f3/instances.json"
+  ],
+  "8520183": [
+   "results/stage_b_f3/instances.json"
+  ],
+  "2063036": [
+   "results/stage_b_f3/instances.json"
+  ],
+  "9958151": [
+   "results/stage_b_f3/instances.json"
+  ],
+  "8348532": [
+   "results/stage_b_f3/instances.json"
+  ],
+  "2160053": [
+   "results/stage_b_f3/instances.json"
+  ],
+  "8349010": [
+   "results/stage_b_f3/instances.json"
+  ],
+  "8348605": [
+   "results/stage_b_f3/instances.json"
+  ],
+  "8348255": [
+   "results/stage_b_f3/instances.json"
+  ],
+  "2154481": [
+   "results/stage_b_f3/instances.json"
+  ],
+  "2157373": [
+   "results/stage_b_f3/instances.json"
+  ],
+  "8349111": [
+   "results/stage_b_f3/instances.json"
+  ],
+  "11695440": [
+   "results/stage_b_f3/instances.json",
+   "results/stage_b_f3_thesis/instances_rule060.json"
+  ],
+  "2061224": [
+   "results/stage_b_f3/instances.json"
+  ],
+  "2144139": [
+   "results/stage_b_f3/instances.json"
+  ],
+  "2160774": [
+   "results/stage_b_f3/instances.json"
+  ],
+  "2150765": [
+   "results/stage_b_f3/instances.json"
+  ],
+  "2078313": [
+   "results/stage_b_f3/instances.json"
+  ],
+  "2160484": [
+   "results/stage_b_f3/instances.json"
+  ],
+  "8349207": [
+   "results/stage_b_f3/instances.json"
+  ],
+  "8348795": [
+   "results/stage_b_f3/instances.json"
+  ],
+  "8310720": [
+   "results/stage_b_f3/instances.json"
+  ],
+  "7932573": [
+   "results/stage_b_f3/instances.json"
+  ],
+  "2163837": [
+   "results/stage_b_f3/instances.json"
+  ],
+  "2155135": [
+   "results/stage_b_f3/instances.json"
+  ],
+  "7932670": [
+   "results/stage_b_f3/instances.json"
+  ],
+  "2152812": [
+   "results/stage_b_f3/instances.json"
+  ],
+  "2157343": [
+   "results/stage_b_f3/instances.json"
+  ],
+  "2164771": [
+   "results/stage_b_f3/instances.json"
+  ],
+  "2071860": [
+   "results/stage_b_f3/instances.json"
+  ],
+  "11694935": [
+   "results/stage_b_f3/instances.json"
+  ],
+  "2155412": [
+   "results/stage_b_f3/instances.json"
+  ],
+  "8348101": [
+   "results/stage_b_f3_bench/instances.json",
+   "dev (backward walk)"
+  ],
+  "8310668": [
+   "results/stage_b_f3_bench/instances.json",
+   "dev (backward walk)"
+  ],
+  "2154050": [
+   "dev (backward walk)"
+  ],
+  "7303640": [
+   "dev (backward walk)"
+  ],
+  "2171845": [
+   "dev (backward walk)"
+  ],
+  "2169145": [
+   "dev (backward walk)"
+  ],
+  "8349062": [
+   "dev (backward walk)"
+  ],
+  "11523849": [
+   "dev (backward walk)"
+  ],
+  "2144764": [
+   "dev (backward walk)"
+  ],
+  "2151697": [
+   "dev (backward walk)"
+  ],
+  "2156049": [
+   "dev (backward walk)"
+  ],
+  "6695255": [
+   "dev (backward walk)"
+  ]
+ },
+ "stage_b_tried": [
+  "2157109",
+  "8349317",
+  "2151649",
+  "2152659",
+  "2158767",
+  "11703914",
+  "6941710",
+  "2165303",
+  "8015348",
+  "2161532",
+  "2164837",
+  "8348609",
+  "6697124",
+  "8347730",
+  "2162662",
+  "2142447",
+  "2079189",
+  "2145765",
+  "8349185",
+  "9973264",
+  "10103846",
+  "10062597",
+  "8348757",
+  "2077895",
+  "8643474",
+  "2160560",
+  "2148582",
+  "2207258",
+  "11694936",
+  "2160339",
+  "2144502",
+  "8349016",
+  "8347896",
+  "2159734",
+  "2070571",
+  "2175403",
+  "2063056",
+  "2150791",
+  "8348944",
+  "2156403",
+  "2144583",
+  "11523847",
+  "8520183",
+  "2164025",
+  "2063036",
+  "9958151",
+  "8310731",
+  "8348532",
+  "2160053",
+  "8349010",
+  "8348605",
+  "8347723",
+  "2171173",
+  "8348255",
+  "2154481",
+  "2157373",
+  "8349111",
+  "11695440",
+  "2164206",
+  "2061224",
+  "2144139",
+  "2160774",
+  "2150765",
+  "2078313",
+  "2145869",
+  "2165291",
+  "2143747",
+  "2160484",
+  "2064550",
+  "8349207",
+  "2143380",
+  "8348795",
+  "2142648",
+  "8310720",
+  "2064768",
+  "7932573",
+  "2143103",
+  "2176495",
+  "2163837",
+  "2155135",
+  "7932670",
+  "2152812",
+  "2060951",
+  "2157343",
+  "2164771",
+  "2156927",
+  "2071860",
+  "2175819",
+  "2170577",
+  "2177541",
+  "2205979",
+  "11694935",
+  "2155412"
+ ],
+ "n_wanted": 60,
+ "n_accepted": 60,
+ "n_tried": 63,
+ "no_network_skipped": [
+  "8347851"
+ ],
+ "acceptance_rate": 0.9524,
+ "last_walk_pos": 838,
+ "accepted_geonameids": [
+  "2173323",
+  "11704267",
+  "2161415",
+  "2146218",
+  "2063030",
+  "2177413",
+  "2143003",
+  "9972943",
+  "2155415",
+  "2177671",
+  "2171596",
+  "2161376",
+  "2170260",
+  "6615604",
+  "2177233",
+  "2172477",
+  "2150615",
+  "2155742",
+  "2161658",
+  "6620339",
+  "2158220",
+  "8310752",
+  "2168372",
+  "2074113",
+  "7302640",
+  "2155859",
+  "2144528",
+  "7302624",
+  "2160517",
+  "2073124",
+  "2066981",
+  "2168305",
+  "2169068",
+  "2176225",
+  "6690772",
+  "2149645",
+  "2148431",
+  "2148507",
+  "8219811",
+  "6533368",
+  "2142747",
+  "2177756",
+  "10114337",
+  "2149475",
+  "2176938",
+  "8348276",
+  "2156404",
+  "2153778",
+  "2144157",
+  "2070998",
+  "2169535",
+  "2147618",
+  "2068823",
+  "2168943",
+  "2164972",
+  "11523845",
+  "2150096",
+  "7304352",
+  "2165828",
+  "2170139"
+ ],
+ "log": [
+  {
+   "pos": 283,
+   "geonameid": "2151187",
+   "name": "Roma",
+   "network": "data/f3/places/2151187.json",
+   "paper1_index": null,
+   "attempts": {
+    "24": [
+     {
+      "attempt": 5,
+      "band_candidates_base": 195,
+      "share_states_ok": 0.8,
+      "ok": true
+     }
+    ],
+    "32": []
+   },
+   "seconds": 1.2
+  },
+  {
+   "pos": 297,
+   "geonameid": "2173323",
+   "name": "Bundaberg",
+   "network": "data/f3/places/2173323.json",
+   "paper1_index": 0,
+   "attempts": {
+    "24": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 128,
+      "share_states_ok": 0.95,
+      "ok": true
+     }
+    ],
+    "32": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 257,
+      "share_states_ok": 0.85,
+      "ok": true
+     }
+    ]
+   },
+   "seconds": 0.13,
+   "accepted": {
+    "24": {
+     "attempt": 0,
+     "R": 12,
+     "n_nodes": 209,
+     "share_states_ok": 0.95
+    },
+    "32": {
+     "attempt": 0,
+     "R": 16,
+     "n_nodes": 373,
+     "share_states_ok": 0.85
+    }
+   }
+  },
+  {
+   "pos": 324,
+   "geonameid": "11704267",
+   "name": "North Nowra",
+   "network": "data/f3/places/11704267.json",
+   "paper1_index": 1,
+   "attempts": {
+    "24": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 154,
+      "share_states_ok": 0.55,
+      "ok": false
+     },
+     {
+      "attempt": 1,
+      "band_candidates_base": 154,
+      "share_states_ok": 0.55,
+      "ok": false
+     },
+     {
+      "attempt": 2,
+      "band_candidates_base": 154,
+      "share_states_ok": 0.55,
+      "ok": false
+     },
+     {
+      "attempt": 3,
+      "band_candidates_base": 154,
+      "share_states_ok": 0.55,
+      "ok": false
+     },
+     {
+      "attempt": 4,
+      "band_candidates_base": 154,
+      "share_states_ok": 0.55,
+      "ok": false
+     },
+     {
+      "attempt": 5,
+      "band_candidates_base": 154,
+      "share_states_ok": 0.55,
+      "ok": false
+     },
+     {
+      "attempt": 6,
+      "band_candidates_base": 141,
+      "share_states_ok": 0.55,
+      "ok": false
+     },
+     {
+      "attempt": 7,
+      "band_candidates_base": 137,
+      "share_states_ok": 0.65,
+      "ok": true
+     }
+    ],
+    "32": [
+     {
+      "attempt": 7,
+      "band_candidates_base": 203,
+      "share_states_ok": 0.6,
+      "ok": true
+     }
+    ]
+   },
+   "seconds": 0.47,
+   "accepted": {
+    "24": {
+     "attempt": 7,
+     "R": 14,
+     "n_nodes": 188,
+     "share_states_ok": 0.65
+    },
+    "32": {
+     "attempt": 7,
+     "R": 20,
+     "n_nodes": 330,
+     "share_states_ok": 0.6
+    }
+   }
+  },
+  {
+   "pos": 325,
+   "geonameid": "2161415",
+   "name": "Kilmore",
+   "network": "data/f3/places/2161415.json",
+   "paper1_index": 2,
+   "attempts": {
+    "24": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 213,
+      "share_states_ok": 0.8,
+      "ok": true
+     }
+    ],
+    "32": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 374,
+      "share_states_ok": 0.85,
+      "ok": true
+     }
+    ]
+   },
+   "seconds": 0.16,
+   "accepted": {
+    "24": {
+     "attempt": 0,
+     "R": 12,
+     "n_nodes": 303,
+     "share_states_ok": 0.8
+    },
+    "32": {
+     "attempt": 0,
+     "R": 16,
+     "n_nodes": 511,
+     "share_states_ok": 0.85
+    }
+   }
+  },
+  {
+   "pos": 335,
+   "geonameid": "2146218",
+   "name": "Torquay",
+   "network": "data/f3/places/2146218.json",
+   "paper1_index": 3,
+   "attempts": {
+    "24": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 180,
+      "share_states_ok": 0.95,
+      "ok": true
+     }
+    ],
+    "32": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 349,
+      "share_states_ok": 0.65,
+      "ok": true
+     }
+    ]
+   },
+   "seconds": 0.15,
+   "accepted": {
+    "24": {
+     "attempt": 0,
+     "R": 12,
+     "n_nodes": 289,
+     "share_states_ok": 0.95
+    },
+    "32": {
+     "attempt": 0,
+     "R": 16,
+     "n_nodes": 472,
+     "share_states_ok": 0.65
+    }
+   }
+  },
+  {
+   "pos": 345,
+   "geonameid": "2063030",
+   "name": "Port Pirie",
+   "network": "data/f3/places/2063030.json",
+   "paper1_index": 4,
+   "attempts": {
+    "24": [
+     {
+      "attempt": 1,
+      "band_candidates_base": 279,
+      "share_states_ok": 1.0,
+      "ok": true
+     }
+    ],
+    "32": [
+     {
+      "attempt": 2,
+      "band_candidates_base": 363,
+      "share_states_ok": 0.7,
+      "ok": true
+     }
+    ]
+   },
+   "seconds": 0.26,
+   "accepted": {
+    "24": {
+     "attempt": 1,
+     "R": 12,
+     "n_nodes": 366,
+     "share_states_ok": 1.0
+    },
+    "32": {
+     "attempt": 2,
+     "R": 16,
+     "n_nodes": 502,
+     "share_states_ok": 0.7
+    }
+   }
+  },
+  {
+   "pos": 348,
+   "geonameid": "2177413",
+   "name": "Ayr",
+   "network": "data/f3/places/2177413.json",
+   "paper1_index": 5,
+   "attempts": {
+    "24": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 151,
+      "share_states_ok": 0.85,
+      "ok": true
+     }
+    ],
+    "32": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 269,
+      "share_states_ok": 0.85,
+      "ok": true
+     }
+    ]
+   },
+   "seconds": 0.15,
+   "accepted": {
+    "24": {
+     "attempt": 0,
+     "R": 12,
+     "n_nodes": 237,
+     "share_states_ok": 0.85
+    },
+    "32": {
+     "attempt": 0,
+     "R": 16,
+     "n_nodes": 396,
+     "share_states_ok": 0.85
+    }
+   }
+  },
+  {
+   "pos": 355,
+   "geonameid": "2143003",
+   "name": "Woolgoolga",
+   "network": "data/f3/places_paper1/2143003.json",
+   "paper1_index": 6,
+   "attempts": {
+    "24": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 78,
+      "share_states_ok": 0.7,
+      "ok": true
+     }
+    ],
+    "32": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 197,
+      "share_states_ok": 0.35,
+      "ok": false
+     },
+     {
+      "attempt": 1,
+      "band_candidates_base": 197,
+      "share_states_ok": 0.35,
+      "ok": false
+     },
+     {
+      "attempt": 2,
+      "band_candidates_base": 197,
+      "share_states_ok": 0.35,
+      "ok": false
+     },
+     {
+      "attempt": 3,
+      "band_candidates_base": 137,
+      "share_states_ok": 0.55,
+      "ok": false
+     },
+     {
+      "attempt": 4,
+      "band_candidates_base": 197,
+      "share_states_ok": 0.35,
+      "ok": false
+     },
+     {
+      "attempt": 5,
+      "band_candidates_base": 197,
+      "share_states_ok": 0.35,
+      "ok": false
+     },
+     {
+      "attempt": 6,
+      "band_candidates_base": 197,
+      "share_states_ok": 0.35,
+      "ok": false
+     },
+     {
+      "attempt": 7,
+      "band_candidates_base": 197,
+      "share_states_ok": 0.35,
+      "ok": false
+     },
+     {
+      "attempt": 8,
+      "band_candidates_base": 137,
+      "share_states_ok": 0.55,
+      "ok": false
+     },
+     {
+      "attempt": 9,
+      "band_candidates_base": 137,
+      "share_states_ok": 0.55,
+      "ok": false
+     },
+     {
+      "attempt": 10,
+      "band_candidates_base": 137,
+      "share_states_ok": 0.55,
+      "ok": false
+     },
+     {
+      "attempt": 11,
+      "band_candidates_base": 197,
+      "share_states_ok": 0.35,
+      "ok": false
+     },
+     {
+      "attempt": 12,
+      "band_candidates_base": 197,
+      "share_states_ok": 0.35,
+      "ok": false
+     },
+     {
+      "attempt": 13,
+      "band_candidates_base": 197,
+      "share_states_ok": 0.35,
+      "ok": false
+     },
+     {
+      "attempt": 14,
+      "band_candidates_base": 196,
+      "share_states_ok": 0.6,
+      "ok": true
+     }
+    ]
+   },
+   "seconds": 1.28,
+   "accepted": {
+    "24": {
+     "attempt": 0,
+     "R": 16,
+     "n_nodes": 145,
+     "share_states_ok": 0.7
+    },
+    "32": {
+     "attempt": 14,
+     "R": 20,
+     "n_nodes": 288,
+     "share_states_ok": 0.6
+    }
+   }
+  },
+  {
+   "pos": 357,
+   "geonameid": "9972943",
+   "name": "South Windsor",
+   "network": "data/f3/places_paper1/9972943.json",
+   "paper1_index": 7,
+   "attempts": {
+    "24": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 155,
+      "share_states_ok": 0.55,
+      "ok": false
+     },
+     {
+      "attempt": 1,
+      "band_candidates_base": 135,
+      "share_states_ok": 0.55,
+      "ok": false
+     },
+     {
+      "attempt": 3,
+      "band_candidates_base": 155,
+      "share_states_ok": 0.65,
+      "ok": true
+     }
+    ],
+    "32": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 255,
+      "share_states_ok": 0.95,
+      "ok": true
+     }
+    ]
+   },
+   "seconds": 0.27,
+   "accepted": {
+    "24": {
+     "attempt": 3,
+     "R": 12,
+     "n_nodes": 207,
+     "share_states_ok": 0.65
+    },
+    "32": {
+     "attempt": 0,
+     "R": 16,
+     "n_nodes": 397,
+     "share_states_ok": 0.95
+    }
+   }
+  },
+  {
+   "pos": 358,
+   "geonameid": "2155415",
+   "name": "New Norfolk",
+   "network": "data/f3/places_paper1/2155415.json",
+   "paper1_index": 8,
+   "attempts": {
+    "24": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 100,
+      "share_states_ok": 0.75,
+      "ok": true
+     }
+    ],
+    "32": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 156,
+      "share_states_ok": 0.5,
+      "ok": false
+     },
+     {
+      "attempt": 1,
+      "band_candidates_base": 148,
+      "share_states_ok": 0.45,
+      "ok": false
+     },
+     {
+      "attempt": 2,
+      "band_candidates_base": 156,
+      "share_states_ok": 0.5,
+      "ok": false
+     },
+     {
+      "attempt": 3,
+      "band_candidates_base": 156,
+      "share_states_ok": 0.5,
+      "ok": false
+     },
+     {
+      "attempt": 4,
+      "band_candidates_base": 143,
+      "share_states_ok": 0.65,
+      "ok": true
+     }
+    ]
+   },
+   "seconds": 0.38,
+   "accepted": {
+    "24": {
+     "attempt": 0,
+     "R": 12,
+     "n_nodes": 175,
+     "share_states_ok": 0.75
+    },
+    "32": {
+     "attempt": 4,
+     "R": 16,
+     "n_nodes": 278,
+     "share_states_ok": 0.65
+    }
+   }
+  },
+  {
+   "pos": 371,
+   "geonameid": "2177671",
+   "name": "Armidale",
+   "network": "data/f3/places_paper1/2177671.json",
+   "paper1_index": 9,
+   "attempts": {
+    "24": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 174,
+      "share_states_ok": 0.9,
+      "ok": true
+     }
+    ],
+    "32": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 244,
+      "share_states_ok": 0.9,
+      "ok": true
+     }
+    ]
+   },
+   "seconds": 0.18,
+   "accepted": {
+    "24": {
+     "attempt": 0,
+     "R": 12,
+     "n_nodes": 263,
+     "share_states_ok": 0.9
+    },
+    "32": {
+     "attempt": 0,
+     "R": 16,
+     "n_nodes": 422,
+     "share_states_ok": 0.9
+    }
+   }
+  },
+  {
+   "pos": 384,
+   "geonameid": "2171596",
+   "name": "Chinchilla",
+   "network": "data/f3/places_paper1/2171596.json",
+   "paper1_index": 10,
+   "attempts": {
+    "24": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 161,
+      "share_states_ok": 0.8,
+      "ok": true
+     }
+    ],
+    "32": [
+     {
+      "attempt": 16,
+      "band_candidates_base": 359,
+      "share_states_ok": 0.8,
+      "ok": true
+     }
+    ]
+   },
+   "seconds": 2.26,
+   "accepted": {
+    "24": {
+     "attempt": 0,
+     "R": 12,
+     "n_nodes": 266,
+     "share_states_ok": 0.8
+    },
+    "32": {
+     "attempt": 16,
+     "R": 17,
+     "n_nodes": 463,
+     "share_states_ok": 0.8
+    }
+   }
+  },
+  {
+   "pos": 397,
+   "geonameid": "2161376",
+   "name": "Kingaroy",
+   "network": "data/f3/places_paper1/2161376.json",
+   "paper1_index": 11,
+   "attempts": {
+    "24": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 174,
+      "share_states_ok": 0.8,
+      "ok": true
+     }
+    ],
+    "32": [
+     {
+      "attempt": 2,
+      "band_candidates_base": 300,
+      "share_states_ok": 0.7,
+      "ok": true
+     }
+    ]
+   },
+   "seconds": 0.29,
+   "accepted": {
+    "24": {
+     "attempt": 0,
+     "R": 15,
+     "n_nodes": 242,
+     "share_states_ok": 0.8
+    },
+    "32": {
+     "attempt": 2,
+     "R": 18,
+     "n_nodes": 415,
+     "share_states_ok": 0.7
+    }
+   }
+  },
+  {
+   "pos": 402,
+   "geonameid": "2170260",
+   "name": "Corowa",
+   "network": "data/f3/places_paper1/2170260.json",
+   "paper1_index": 12,
+   "attempts": {
+    "24": [
+     {
+      "attempt": 1,
+      "band_candidates_base": 171,
+      "share_states_ok": 0.6,
+      "ok": true
+     }
+    ],
+    "32": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 378,
+      "share_states_ok": 0.75,
+      "ok": true
+     }
+    ]
+   },
+   "seconds": 0.29,
+   "accepted": {
+    "24": {
+     "attempt": 1,
+     "R": 12,
+     "n_nodes": 269,
+     "share_states_ok": 0.6
+    },
+    "32": {
+     "attempt": 0,
+     "R": 22,
+     "n_nodes": 498,
+     "share_states_ok": 0.75
+    }
+   }
+  },
+  {
+   "pos": 407,
+   "geonameid": "6615604",
+   "name": "Blue Mountains",
+   "network": "data/f3/places_paper1/6615604.json",
+   "paper1_index": 13,
+   "attempts": {
+    "24": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 157,
+      "share_states_ok": 0.8,
+      "ok": true
+     }
+    ],
+    "32": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 254,
+      "share_states_ok": 0.6,
+      "ok": true
+     }
+    ]
+   },
+   "seconds": 0.18,
+   "accepted": {
+    "24": {
+     "attempt": 0,
+     "R": 14,
+     "n_nodes": 208,
+     "share_states_ok": 0.8
+    },
+    "32": {
+     "attempt": 0,
+     "R": 18,
+     "n_nodes": 375,
+     "share_states_ok": 0.6
+    }
+   }
+  },
+  {
+   "pos": 418,
+   "geonameid": "2177233",
+   "name": "Bairnsdale",
+   "network": "data/f3/places_paper1/2177233.json",
+   "paper1_index": 14,
+   "attempts": {
+    "24": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 181,
+      "share_states_ok": 0.95,
+      "ok": true
+     }
+    ],
+    "32": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 269,
+      "share_states_ok": 0.95,
+      "ok": true
+     }
+    ]
+   },
+   "seconds": 0.22,
+   "accepted": {
+    "24": {
+     "attempt": 0,
+     "R": 12,
+     "n_nodes": 289,
+     "share_states_ok": 0.95
+    },
+    "32": {
+     "attempt": 0,
+     "R": 16,
+     "n_nodes": 435,
+     "share_states_ok": 0.95
+    }
+   }
+  },
+  {
+   "pos": 435,
+   "geonameid": "2172477",
+   "name": "Cannonvale",
+   "network": "data/f3/places_paper1/2172477.json",
+   "paper1_index": 15,
+   "attempts": {
+    "24": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 96,
+      "share_states_ok": 0.6,
+      "ok": true
+     }
+    ],
+    "32": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 134,
+      "share_states_ok": 0.6,
+      "ok": true
+     }
+    ]
+   },
+   "seconds": 0.09,
+   "accepted": {
+    "24": {
+     "attempt": 0,
+     "R": 12,
+     "n_nodes": 140,
+     "share_states_ok": 0.6
+    },
+    "32": {
+     "attempt": 0,
+     "R": 16,
+     "n_nodes": 199,
+     "share_states_ok": 0.6
+    }
+   }
+  },
+  {
+   "pos": 447,
+   "geonameid": "2150615",
+   "name": "Sale",
+   "network": "data/f3/places_paper1/2150615.json",
+   "paper1_index": 16,
+   "attempts": {
+    "24": [
+     {
+      "attempt": 6,
+      "band_candidates_base": 143,
+      "share_states_ok": 0.9,
+      "ok": true
+     }
+    ],
+    "32": [
+     {
+      "attempt": 3,
+      "band_candidates_base": 331,
+      "share_states_ok": 0.8,
+      "ok": true
+     }
+    ]
+   },
+   "seconds": 0.29,
+   "accepted": {
+    "24": {
+     "attempt": 6,
+     "R": 12,
+     "n_nodes": 239,
+     "share_states_ok": 0.9
+    },
+    "32": {
+     "attempt": 3,
+     "R": 17,
+     "n_nodes": 433,
+     "share_states_ok": 0.8
+    }
+   }
+  },
+  {
+   "pos": 451,
+   "geonameid": "2162255",
+   "name": "Jindabyne",
+   "network": "data/f3/places_paper1/2162255.json",
+   "paper1_index": null,
+   "attempts": {
+    "24": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 112,
+      "share_states_ok": 0.45,
+      "ok": false
+     },
+     {
+      "attempt": 1,
+      "band_candidates_base": 98,
+      "share_states_ok": 0.25,
+      "ok": false
+     },
+     {
+      "attempt": 2,
+      "band_candidates_base": 115,
+      "share_states_ok": 0.35,
+      "ok": false
+     },
+     {
+      "attempt": 3,
+      "band_candidates_base": 98,
+      "share_states_ok": 0.25,
+      "ok": false
+     },
+     {
+      "attempt": 4,
+      "band_candidates_base": 95,
+      "share_states_ok": 0.45,
+      "ok": false
+     },
+     {
+      "attempt": 5,
+      "band_candidates_base": 111,
+      "share_states_ok": 0.3,
+      "ok": false
+     },
+     {
+      "attempt": 6,
+      "band_candidates_base": 95,
+      "share_states_ok": 0.45,
+      "ok": false
+     },
+     {
+      "attempt": 7,
+      "band_candidates_base": 97,
+      "share_states_ok": 0.4,
+      "ok": false
+     },
+     {
+      "attempt": 8,
+      "band_candidates_base": 107,
+      "share_states_ok": 0.4,
+      "ok": false
+     },
+     {
+      "attempt": 9,
+      "band_candidates_base": 93,
+      "share_states_ok": 0.35,
+      "ok": false
+     },
+     {
+      "attempt": 10,
+      "band_candidates_base": 89,
+      "share_states_ok": 0.4,
+      "ok": false
+     },
+     {
+      "attempt": 11,
+      "band_candidates_base": 115,
+      "share_states_ok": 0.35,
+      "ok": false
+     },
+     {
+      "attempt": 12,
+      "band_candidates_base": 107,
+      "share_states_ok": 0.4,
+      "ok": false
+     },
+     {
+      "attempt": 13,
+      "band_candidates_base": 111,
+      "share_states_ok": 0.3,
+      "ok": false
+     },
+     {
+      "attempt": 14,
+      "band_candidates_base": 97,
+      "share_states_ok": 0.4,
+      "ok": false
+     },
+     {
+      "attempt": 15,
+      "band_candidates_base": 105,
+      "share_states_ok": 0.25,
+      "ok": false
+     },
+     {
+      "attempt": 16,
+      "band_candidates_base": 89,
+      "share_states_ok": 0.4,
+      "ok": false
+     },
+     {
+      "attempt": 17,
+      "band_candidates_base": 107,
+      "share_states_ok": 0.4,
+      "ok": false
+     },
+     {
+      "attempt": 18,
+      "band_candidates_base": 104,
+      "share_states_ok": 0.4,
+      "ok": false
+     },
+     {
+      "attempt": 19,
+      "band_candidates_base": 112,
+      "share_states_ok": 0.45,
+      "ok": false
+     }
+    ]
+   },
+   "seconds": 0.75
+  },
+  {
+   "pos": 456,
+   "geonameid": "2155742",
+   "name": "Narrabri",
+   "network": "data/f3/places_paper1/2155742.json",
+   "paper1_index": 17,
+   "attempts": {
+    "24": [
+     {
+      "attempt": 4,
+      "band_candidates_base": 129,
+      "share_states_ok": 0.65,
+      "ok": true
+     }
+    ],
+    "32": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 216,
+      "share_states_ok": 0.25,
+      "ok": false
+     },
+     {
+      "attempt": 1,
+      "band_candidates_base": 216,
+      "share_states_ok": 0.25,
+      "ok": false
+     },
+     {
+      "attempt": 2,
+      "band_candidates_base": 216,
+      "share_states_ok": 0.25,
+      "ok": false
+     },
+     {
+      "attempt": 3,
+      "band_candidates_base": 216,
+      "share_states_ok": 0.25,
+      "ok": false
+     },
+     {
+      "attempt": 4,
+      "band_candidates_base": 216,
+      "share_states_ok": 0.25,
+      "ok": false
+     },
+     {
+      "attempt": 5,
+      "band_candidates_base": 216,
+      "share_states_ok": 0.25,
+      "ok": false
+     },
+     {
+      "attempt": 6,
+      "band_candidates_base": 216,
+      "share_states_ok": 0.25,
+      "ok": false
+     },
+     {
+      "attempt": 7,
+      "band_candidates_base": 216,
+      "share_states_ok": 0.25,
+      "ok": false
+     },
+     {
+      "attempt": 8,
+      "band_candidates_base": 213,
+      "share_states_ok": 0.45,
+      "ok": false
+     },
+     {
+      "attempt": 10,
+      "band_candidates_base": 201,
+      "share_states_ok": 0.85,
+      "ok": true
+     }
+    ]
+   },
+   "seconds": 0.93,
+   "accepted": {
+    "24": {
+     "attempt": 4,
+     "R": 12,
+     "n_nodes": 183,
+     "share_states_ok": 0.65
+    },
+    "32": {
+     "attempt": 10,
+     "R": 16,
+     "n_nodes": 300,
+     "share_states_ok": 0.85
+    }
+   }
+  },
+  {
+   "pos": 474,
+   "geonameid": "2161658",
+   "name": "Kempsey",
+   "network": "data/f3/places_paper1/2161658.json",
+   "paper1_index": 18,
+   "attempts": {
+    "24": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 174,
+      "share_states_ok": 0.95,
+      "ok": true
+     }
+    ],
+    "32": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 197,
+      "share_states_ok": 0.7,
+      "ok": true
+     }
+    ]
+   },
+   "seconds": 0.19,
+   "accepted": {
+    "24": {
+     "attempt": 0,
+     "R": 15,
+     "n_nodes": 244,
+     "share_states_ok": 0.95
+    },
+    "32": {
+     "attempt": 0,
+     "R": 19,
+     "n_nodes": 324,
+     "share_states_ok": 0.7
+    }
+   }
+  },
+  {
+   "pos": 478,
+   "geonameid": "6620339",
+   "name": "Karratha",
+   "network": "data/f3/places_paper1/6620339.json",
+   "paper1_index": 19,
+   "attempts": {
+    "24": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 92,
+      "share_states_ok": 0.75,
+      "ok": true
+     }
+    ],
+    "32": [
+     {
+      "attempt": 2,
+      "band_candidates_base": 207,
+      "share_states_ok": 1.0,
+      "ok": true
+     }
+    ]
+   },
+   "seconds": 0.17,
+   "accepted": {
+    "24": {
+     "attempt": 0,
+     "R": 13,
+     "n_nodes": 184,
+     "share_states_ok": 0.75
+    },
+    "32": {
+     "attempt": 2,
+     "R": 16,
+     "n_nodes": 341,
+     "share_states_ok": 1.0
+    }
+   }
+  },
+  {
+   "pos": 488,
+   "geonameid": "2158220",
+   "name": "Medowie",
+   "network": "data/f3/places_paper1/2158220.json",
+   "paper1_index": 20,
+   "attempts": {
+    "24": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 247,
+      "share_states_ok": 0.85,
+      "ok": true
+     }
+    ],
+    "32": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 300,
+      "share_states_ok": 0.7,
+      "ok": true
+     }
+    ]
+   },
+   "seconds": 0.2,
+   "accepted": {
+    "24": {
+     "attempt": 0,
+     "R": 12,
+     "n_nodes": 313,
+     "share_states_ok": 0.85
+    },
+    "32": {
+     "attempt": 0,
+     "R": 16,
+     "n_nodes": 411,
+     "share_states_ok": 0.7
+    }
+   }
+  },
+  {
+   "pos": 490,
+   "geonameid": "8310752",
+   "name": "Ocean Shores",
+   "network": "data/f3/places_paper1/8310752.json",
+   "paper1_index": 21,
+   "attempts": {
+    "24": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 218,
+      "share_states_ok": 0.4,
+      "ok": false
+     },
+     {
+      "attempt": 1,
+      "band_candidates_base": 223,
+      "share_states_ok": 0.75,
+      "ok": true
+     }
+    ],
+    "32": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 268,
+      "share_states_ok": 0.6,
+      "ok": true
+     }
+    ]
+   },
+   "seconds": 0.27,
+   "accepted": {
+    "24": {
+     "attempt": 1,
+     "R": 17,
+     "n_nodes": 282,
+     "share_states_ok": 0.75
+    },
+    "32": {
+     "attempt": 0,
+     "R": 21,
+     "n_nodes": 387,
+     "share_states_ok": 0.6
+    }
+   }
+  },
+  {
+   "pos": 513,
+   "geonameid": "2168372",
+   "name": "Drouin",
+   "network": "data/f3/places_paper1/2168372.json",
+   "paper1_index": 22,
+   "attempts": {
+    "24": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 138,
+      "share_states_ok": 0.6,
+      "ok": true
+     }
+    ],
+    "32": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 281,
+      "share_states_ok": 0.8,
+      "ok": true
+     }
+    ]
+   },
+   "seconds": 0.15,
+   "accepted": {
+    "24": {
+     "attempt": 0,
+     "R": 12,
+     "n_nodes": 182,
+     "share_states_ok": 0.6
+    },
+    "32": {
+     "attempt": 0,
+     "R": 16,
+     "n_nodes": 361,
+     "share_states_ok": 0.8
+    }
+   }
+  },
+  {
+   "pos": 517,
+   "geonameid": "2074113",
+   "name": "Collie",
+   "network": "data/f3/places_paper1/2074113.json",
+   "paper1_index": 23,
+   "attempts": {
+    "24": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 183,
+      "share_states_ok": 0.8,
+      "ok": true
+     }
+    ],
+    "32": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 218,
+      "share_states_ok": 0.9,
+      "ok": true
+     }
+    ]
+   },
+   "seconds": 0.17,
+   "accepted": {
+    "24": {
+     "attempt": 0,
+     "R": 12,
+     "n_nodes": 246,
+     "share_states_ok": 0.8
+    },
+    "32": {
+     "attempt": 0,
+     "R": 16,
+     "n_nodes": 365,
+     "share_states_ok": 0.9
+    }
+   }
+  },
+  {
+   "pos": 520,
+   "geonameid": "7302640",
+   "name": "Toormina",
+   "network": "data/f3/places_paper1/7302640.json",
+   "paper1_index": 24,
+   "attempts": {
+    "24": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 192,
+      "share_states_ok": 0.3,
+      "ok": false
+     },
+     {
+      "attempt": 1,
+      "band_candidates_base": 184,
+      "share_states_ok": 0.7,
+      "ok": true
+     }
+    ],
+    "32": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 342,
+      "share_states_ok": 0.7,
+      "ok": true
+     }
+    ]
+   },
+   "seconds": 0.23,
+   "accepted": {
+    "24": {
+     "attempt": 1,
+     "R": 12,
+     "n_nodes": 246,
+     "share_states_ok": 0.7
+    },
+    "32": {
+     "attempt": 0,
+     "R": 17,
+     "n_nodes": 502,
+     "share_states_ok": 0.7
+    }
+   }
+  },
+  {
+   "pos": 538,
+   "geonameid": "2155859",
+   "name": "Nambucca",
+   "network": "data/f3/places_paper1/2155859.json",
+   "paper1_index": 25,
+   "attempts": {
+    "24": [
+     {
+      "attempt": 1,
+      "band_candidates_base": 141,
+      "share_states_ok": 0.45,
+      "ok": false
+     },
+     {
+      "attempt": 2,
+      "band_candidates_base": 86,
+      "share_states_ok": 0.5,
+      "ok": false
+     },
+     {
+      "attempt": 3,
+      "band_candidates_base": 143,
+      "share_states_ok": 0.45,
+      "ok": false
+     },
+     {
+      "attempt": 4,
+      "band_candidates_base": 161,
+      "share_states_ok": 0.35,
+      "ok": false
+     },
+     {
+      "attempt": 5,
+      "band_candidates_base": 86,
+      "share_states_ok": 0.5,
+      "ok": false
+     },
+     {
+      "attempt": 9,
+      "band_candidates_base": 178,
+      "share_states_ok": 0.45,
+      "ok": false
+     },
+     {
+      "attempt": 10,
+      "band_candidates_base": 88,
+      "share_states_ok": 0.35,
+      "ok": false
+     },
+     {
+      "attempt": 13,
+      "band_candidates_base": 88,
+      "share_states_ok": 0.35,
+      "ok": false
+     },
+     {
+      "attempt": 16,
+      "band_candidates_base": 88,
+      "share_states_ok": 0.35,
+      "ok": false
+     },
+     {
+      "attempt": 17,
+      "band_candidates_base": 144,
+      "share_states_ok": 1.0,
+      "ok": true
+     }
+    ],
+    "32": [
+     {
+      "attempt": 1,
+      "band_candidates_base": 244,
+      "share_states_ok": 0.15,
+      "ok": false
+     },
+     {
+      "attempt": 2,
+      "band_candidates_base": 242,
+      "share_states_ok": 0.55,
+      "ok": false
+     },
+     {
+      "attempt": 3,
+      "band_candidates_base": 234,
+      "share_states_ok": 0.6,
+      "ok": true
+     }
+    ]
+   },
+   "seconds": 0.72,
+   "accepted": {
+    "24": {
+     "attempt": 17,
+     "R": 12,
+     "n_nodes": 230,
+     "share_states_ok": 1.0
+    },
+    "32": {
+     "attempt": 3,
+     "R": 16,
+     "n_nodes": 302,
+     "share_states_ok": 0.6
+    }
+   }
+  },
+  {
+   "pos": 549,
+   "geonameid": "2144528",
+   "name": "Warrnambool",
+   "network": "data/f3/places_paper1/2144528.json",
+   "paper1_index": 26,
+   "attempts": {
+    "24": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 280,
+      "share_states_ok": 0.7,
+      "ok": true
+     }
+    ],
+    "32": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 508,
+      "share_states_ok": 0.75,
+      "ok": true
+     }
+    ]
+   },
+   "seconds": 0.34,
+   "accepted": {
+    "24": {
+     "attempt": 0,
+     "R": 12,
+     "n_nodes": 376,
+     "share_states_ok": 0.7
+    },
+    "32": {
+     "attempt": 0,
+     "R": 16,
+     "n_nodes": 682,
+     "share_states_ok": 0.75
+    }
+   }
+  },
+  {
+   "pos": 553,
+   "geonameid": "7302624",
+   "name": "Phillip Island",
+   "network": "data/f3/places_paper1/7302624.json",
+   "paper1_index": 27,
+   "attempts": {
+    "24": [
+     {
+      "attempt": 8,
+      "band_candidates_base": 275,
+      "share_states_ok": 0.85,
+      "ok": true
+     }
+    ],
+    "32": [
+     {
+      "attempt": 8,
+      "band_candidates_base": 465,
+      "share_states_ok": 0.6,
+      "ok": true
+     }
+    ]
+   },
+   "seconds": 0.85,
+   "accepted": {
+    "24": {
+     "attempt": 8,
+     "R": 14,
+     "n_nodes": 342,
+     "share_states_ok": 0.85
+    },
+    "32": {
+     "attempt": 8,
+     "R": 18,
+     "n_nodes": 596,
+     "share_states_ok": 0.6
+    }
+   }
+  },
+  {
+   "pos": 561,
+   "geonameid": "2160517",
+   "name": "Launceston",
+   "network": "data/f3/places_paper1/2160517.json",
+   "paper1_index": 28,
+   "attempts": {
+    "24": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 326,
+      "share_states_ok": 0.9,
+      "ok": true
+     }
+    ],
+    "32": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 691,
+      "share_states_ok": 0.85,
+      "ok": true
+     }
+    ]
+   },
+   "seconds": 0.39,
+   "accepted": {
+    "24": {
+     "attempt": 0,
+     "R": 12,
+     "n_nodes": 426,
+     "share_states_ok": 0.9
+    },
+    "32": {
+     "attempt": 0,
+     "R": 16,
+     "n_nodes": 780,
+     "share_states_ok": 0.85
+    }
+   }
+  },
+  {
+   "pos": 577,
+   "geonameid": "2073124",
+   "name": "Darwin",
+   "network": "data/f3/places_paper1/2073124.json",
+   "paper1_index": 29,
+   "attempts": {
+    "24": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 161,
+      "share_states_ok": 0.6,
+      "ok": true
+     }
+    ],
+    "32": [
+     {
+      "attempt": 2,
+      "band_candidates_base": 211,
+      "share_states_ok": 0.75,
+      "ok": true
+     }
+    ]
+   },
+   "seconds": 0.23,
+   "accepted": {
+    "24": {
+     "attempt": 0,
+     "R": 13,
+     "n_nodes": 230,
+     "share_states_ok": 0.6
+    },
+    "32": {
+     "attempt": 2,
+     "R": 17,
+     "n_nodes": 366,
+     "share_states_ok": 0.75
+    }
+   }
+  },
+  {
+   "pos": 581,
+   "geonameid": "2066981",
+   "name": "Margaret River",
+   "network": "data/f3/places_paper1/2066981.json",
+   "paper1_index": 30,
+   "attempts": {
+    "24": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 169,
+      "share_states_ok": 0.9,
+      "ok": true
+     }
+    ],
+    "32": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 304,
+      "share_states_ok": 0.65,
+      "ok": true
+     }
+    ]
+   },
+   "seconds": 0.19,
+   "accepted": {
+    "24": {
+     "attempt": 0,
+     "R": 12,
+     "n_nodes": 262,
+     "share_states_ok": 0.9
+    },
+    "32": {
+     "attempt": 0,
+     "R": 16,
+     "n_nodes": 421,
+     "share_states_ok": 0.65
+    }
+   }
+  },
+  {
+   "pos": 583,
+   "geonameid": "2168305",
+   "name": "Dubbo",
+   "network": "data/f3/places_paper1/2168305.json",
+   "paper1_index": 31,
+   "attempts": {
+    "24": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 216,
+      "share_states_ok": 0.75,
+      "ok": true
+     }
+    ],
+    "32": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 312,
+      "share_states_ok": 0.8,
+      "ok": true
+     }
+    ]
+   },
+   "seconds": 0.23,
+   "accepted": {
+    "24": {
+     "attempt": 0,
+     "R": 12,
+     "n_nodes": 281,
+     "share_states_ok": 0.75
+    },
+    "32": {
+     "attempt": 0,
+     "R": 16,
+     "n_nodes": 474,
+     "share_states_ok": 0.8
+    }
+   }
+  },
+  {
+   "pos": 596,
+   "geonameid": "2169068",
+   "name": "Deniliquin",
+   "network": "data/f3/places_paper1/2169068.json",
+   "paper1_index": 32,
+   "attempts": {
+    "24": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 270,
+      "share_states_ok": 0.8,
+      "ok": true
+     }
+    ],
+    "32": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 293,
+      "share_states_ok": 0.7,
+      "ok": true
+     }
+    ]
+   },
+   "seconds": 0.25,
+   "accepted": {
+    "24": {
+     "attempt": 0,
+     "R": 12,
+     "n_nodes": 366,
+     "share_states_ok": 0.8
+    },
+    "32": {
+     "attempt": 0,
+     "R": 18,
+     "n_nodes": 427,
+     "share_states_ok": 0.7
+    }
+   }
+  },
+  {
+   "pos": 600,
+   "geonameid": "2176225",
+   "name": "Benalla",
+   "network": "data/f3/places_paper1/2176225.json",
+   "paper1_index": 33,
+   "attempts": {
+    "24": [
+     {
+      "attempt": 1,
+      "band_candidates_base": 144,
+      "share_states_ok": 0.95,
+      "ok": true
+     }
+    ],
+    "32": [
+     {
+      "attempt": 1,
+      "band_candidates_base": 271,
+      "share_states_ok": 0.7,
+      "ok": true
+     }
+    ]
+   },
+   "seconds": 0.19,
+   "accepted": {
+    "24": {
+     "attempt": 1,
+     "R": 12,
+     "n_nodes": 203,
+     "share_states_ok": 0.95
+    },
+    "32": {
+     "attempt": 1,
+     "R": 16,
+     "n_nodes": 375,
+     "share_states_ok": 0.7
+    }
+   }
+  },
+  {
+   "pos": 612,
+   "geonameid": "6690772",
+   "name": "Corlette",
+   "network": "data/f3/places_paper1/6690772.json",
+   "paper1_index": 34,
+   "attempts": {
+    "24": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 192,
+      "share_states_ok": 0.4,
+      "ok": false
+     },
+     {
+      "attempt": 1,
+      "band_candidates_base": 192,
+      "share_states_ok": 0.4,
+      "ok": false
+     },
+     {
+      "attempt": 2,
+      "band_candidates_base": 192,
+      "share_states_ok": 0.4,
+      "ok": false
+     },
+     {
+      "attempt": 3,
+      "band_candidates_base": 192,
+      "share_states_ok": 0.4,
+      "ok": false
+     },
+     {
+      "attempt": 4,
+      "band_candidates_base": 160,
+      "share_states_ok": 0.45,
+      "ok": false
+     },
+     {
+      "attempt": 5,
+      "band_candidates_base": 229,
+      "share_states_ok": 0.35,
+      "ok": false
+     },
+     {
+      "attempt": 6,
+      "band_candidates_base": 229,
+      "share_states_ok": 0.35,
+      "ok": false
+     },
+     {
+      "attempt": 7,
+      "band_candidates_base": 192,
+      "share_states_ok": 0.4,
+      "ok": false
+     },
+     {
+      "attempt": 8,
+      "band_candidates_base": 229,
+      "share_states_ok": 0.35,
+      "ok": false
+     },
+     {
+      "attempt": 9,
+      "band_candidates_base": 237,
+      "share_states_ok": 0.4,
+      "ok": false
+     },
+     {
+      "attempt": 10,
+      "band_candidates_base": 192,
+      "share_states_ok": 0.4,
+      "ok": false
+     },
+     {
+      "attempt": 11,
+      "band_candidates_base": 192,
+      "share_states_ok": 0.4,
+      "ok": false
+     },
+     {
+      "attempt": 12,
+      "band_candidates_base": 192,
+      "share_states_ok": 0.4,
+      "ok": false
+     },
+     {
+      "attempt": 13,
+      "band_candidates_base": 192,
+      "share_states_ok": 0.4,
+      "ok": false
+     },
+     {
+      "attempt": 14,
+      "band_candidates_base": 229,
+      "share_states_ok": 0.35,
+      "ok": false
+     },
+     {
+      "attempt": 15,
+      "band_candidates_base": 229,
+      "share_states_ok": 0.35,
+      "ok": false
+     },
+     {
+      "attempt": 16,
+      "band_candidates_base": 192,
+      "share_states_ok": 0.4,
+      "ok": false
+     },
+     {
+      "attempt": 17,
+      "band_candidates_base": 192,
+      "share_states_ok": 0.4,
+      "ok": false
+     },
+     {
+      "attempt": 18,
+      "band_candidates_base": 168,
+      "share_states_ok": 0.9,
+      "ok": true
+     }
+    ],
+    "32": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 244,
+      "share_states_ok": 1.0,
+      "ok": true
+     }
+    ]
+   },
+   "seconds": 1.39,
+   "accepted": {
+    "24": {
+     "attempt": 18,
+     "R": 17,
+     "n_nodes": 227,
+     "share_states_ok": 0.9
+    },
+    "32": {
+     "attempt": 0,
+     "R": 16,
+     "n_nodes": 422,
+     "share_states_ok": 1.0
+    }
+   }
+  },
+  {
+   "pos": 613,
+   "geonameid": "2149645",
+   "name": "Shepparton",
+   "network": "data/f3/places_paper1/2149645.json",
+   "paper1_index": 35,
+   "attempts": {
+    "24": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 318,
+      "share_states_ok": 0.55,
+      "ok": false
+     },
+     {
+      "attempt": 1,
+      "band_candidates_base": 323,
+      "share_states_ok": 0.8,
+      "ok": true
+     }
+    ],
+    "32": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 527,
+      "share_states_ok": 0.7,
+      "ok": true
+     }
+    ]
+   },
+   "seconds": 0.44,
+   "accepted": {
+    "24": {
+     "attempt": 1,
+     "R": 12,
+     "n_nodes": 394,
+     "share_states_ok": 0.8
+    },
+    "32": {
+     "attempt": 0,
+     "R": 16,
+     "n_nodes": 606,
+     "share_states_ok": 0.7
+    }
+   }
+  },
+  {
+   "pos": 617,
+   "geonameid": "2148431",
+   "name": "Stawell",
+   "network": "data/f3/places_paper1/2148431.json",
+   "paper1_index": 36,
+   "attempts": {
+    "24": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 208,
+      "share_states_ok": 0.8,
+      "ok": true
+     }
+    ],
+    "32": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 287,
+      "share_states_ok": 0.85,
+      "ok": true
+     }
+    ]
+   },
+   "seconds": 0.26,
+   "accepted": {
+    "24": {
+     "attempt": 0,
+     "R": 12,
+     "n_nodes": 296,
+     "share_states_ok": 0.8
+    },
+    "32": {
+     "attempt": 0,
+     "R": 16,
+     "n_nodes": 482,
+     "share_states_ok": 0.85
+    }
+   }
+  },
+  {
+   "pos": 619,
+   "geonameid": "2148507",
+   "name": "Stanthorpe",
+   "network": "data/f3/places_paper1/2148507.json",
+   "paper1_index": 37,
+   "attempts": {
+    "24": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 215,
+      "share_states_ok": 0.6,
+      "ok": true
+     }
+    ],
+    "32": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 278,
+      "share_states_ok": 0.55,
+      "ok": false
+     },
+     {
+      "attempt": 4,
+      "band_candidates_base": 294,
+      "share_states_ok": 0.8,
+      "ok": true
+     }
+    ]
+   },
+   "seconds": 0.4,
+   "accepted": {
+    "24": {
+     "attempt": 0,
+     "R": 14,
+     "n_nodes": 279,
+     "share_states_ok": 0.6
+    },
+    "32": {
+     "attempt": 4,
+     "R": 17,
+     "n_nodes": 394,
+     "share_states_ok": 0.8
+    }
+   }
+  },
+  {
+   "pos": 621,
+   "geonameid": "8219811",
+   "name": "Tannum Sands",
+   "network": "data/f3/places_paper1/8219811.json",
+   "paper1_index": 38,
+   "attempts": {
+    "24": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 157,
+      "share_states_ok": 0.75,
+      "ok": true
+     }
+    ],
+    "32": [
+     {
+      "attempt": 10,
+      "band_candidates_base": 221,
+      "share_states_ok": 0.45,
+      "ok": false
+     },
+     {
+      "attempt": 16,
+      "band_candidates_base": 252,
+      "share_states_ok": 0.9,
+      "ok": true
+     }
+    ]
+   },
+   "seconds": 0.45,
+   "accepted": {
+    "24": {
+     "attempt": 0,
+     "R": 13,
+     "n_nodes": 225,
+     "share_states_ok": 0.75
+    },
+    "32": {
+     "attempt": 16,
+     "R": 21,
+     "n_nodes": 347,
+     "share_states_ok": 0.9
+    }
+   }
+  },
+  {
+   "pos": 622,
+   "geonameid": "6533368",
+   "name": "Moranbah",
+   "network": "data/f3/places_paper1/6533368.json",
+   "paper1_index": 39,
+   "attempts": {
+    "24": [
+     {
+      "attempt": 1,
+      "band_candidates_base": 162,
+      "share_states_ok": 0.9,
+      "ok": true
+     }
+    ],
+    "32": [
+     {
+      "attempt": 1,
+      "band_candidates_base": 218,
+      "share_states_ok": 0.75,
+      "ok": true
+     }
+    ]
+   },
+   "seconds": 0.17,
+   "accepted": {
+    "24": {
+     "attempt": 1,
+     "R": 12,
+     "n_nodes": 226,
+     "share_states_ok": 0.9
+    },
+    "32": {
+     "attempt": 1,
+     "R": 16,
+     "n_nodes": 340,
+     "share_states_ok": 0.75
+    }
+   }
+  },
+  {
+   "pos": 624,
+   "geonameid": "2142747",
+   "name": "Wynyard",
+   "network": "data/f3/places_paper1/2142747.json",
+   "paper1_index": 40,
+   "attempts": {
+    "24": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 126,
+      "share_states_ok": 0.55,
+      "ok": false
+     },
+     {
+      "attempt": 2,
+      "band_candidates_base": 130,
+      "share_states_ok": 0.65,
+      "ok": true
+     }
+    ],
+    "32": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 169,
+      "share_states_ok": 0.75,
+      "ok": true
+     }
+    ]
+   },
+   "seconds": 0.16,
+   "accepted": {
+    "24": {
+     "attempt": 2,
+     "R": 13,
+     "n_nodes": 183,
+     "share_states_ok": 0.65
+    },
+    "32": {
+     "attempt": 0,
+     "R": 17,
+     "n_nodes": 266,
+     "share_states_ok": 0.75
+    }
+   }
+  },
+  {
+   "pos": 644,
+   "geonameid": "2177756",
+   "name": "Ararat",
+   "network": "data/f3/places_paper1/2177756.json",
+   "paper1_index": 41,
+   "attempts": {
+    "24": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 218,
+      "share_states_ok": 1.0,
+      "ok": true
+     }
+    ],
+    "32": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 294,
+      "share_states_ok": 0.95,
+      "ok": true
+     }
+    ]
+   },
+   "seconds": 0.25,
+   "accepted": {
+    "24": {
+     "attempt": 0,
+     "R": 12,
+     "n_nodes": 331,
+     "share_states_ok": 1.0
+    },
+    "32": {
+     "attempt": 0,
+     "R": 16,
+     "n_nodes": 521,
+     "share_states_ok": 0.95
+    }
+   }
+  },
+  {
+   "pos": 651,
+   "geonameid": "10114337",
+   "name": "North Tamworth",
+   "network": "data/f3/places_paper1/10114337.json",
+   "paper1_index": 42,
+   "attempts": {
+    "24": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 155,
+      "share_states_ok": 1.0,
+      "ok": true
+     }
+    ],
+    "32": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 217,
+      "share_states_ok": 0.95,
+      "ok": true
+     }
+    ]
+   },
+   "seconds": 0.19,
+   "accepted": {
+    "24": {
+     "attempt": 0,
+     "R": 12,
+     "n_nodes": 251,
+     "share_states_ok": 1.0
+    },
+    "32": {
+     "attempt": 0,
+     "R": 16,
+     "n_nodes": 431,
+     "share_states_ok": 0.95
+    }
+   }
+  },
+  {
+   "pos": 660,
+   "geonameid": "2149475",
+   "name": "Singleton",
+   "network": "data/f3/places_paper1/2149475.json",
+   "paper1_index": 43,
+   "attempts": {
+    "24": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 200,
+      "share_states_ok": 0.6,
+      "ok": true
+     }
+    ],
+    "32": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 261,
+      "share_states_ok": 0.65,
+      "ok": true
+     }
+    ]
+   },
+   "seconds": 0.17,
+   "accepted": {
+    "24": {
+     "attempt": 0,
+     "R": 12,
+     "n_nodes": 235,
+     "share_states_ok": 0.6
+    },
+    "32": {
+     "attempt": 0,
+     "R": 17,
+     "n_nodes": 358,
+     "share_states_ok": 0.65
+    }
+   }
+  },
+  {
+   "pos": 669,
+   "geonameid": "2176938",
+   "name": "Bannockburn",
+   "network": "data/f3/places_paper1/2176938.json",
+   "paper1_index": 44,
+   "attempts": {
+    "24": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 140,
+      "share_states_ok": 0.8,
+      "ok": true
+     }
+    ],
+    "32": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 200,
+      "share_states_ok": 0.8,
+      "ok": true
+     }
+    ]
+   },
+   "seconds": 0.15,
+   "accepted": {
+    "24": {
+     "attempt": 0,
+     "R": 12,
+     "n_nodes": 240,
+     "share_states_ok": 0.8
+    },
+    "32": {
+     "attempt": 0,
+     "R": 16,
+     "n_nodes": 344,
+     "share_states_ok": 0.8
+    }
+   }
+  },
+  {
+   "pos": 700,
+   "geonameid": "12008915",
+   "name": "Figtree",
+   "network": "data/f3/places_paper1/12008915.json",
+   "paper1_index": null,
+   "attempts": {
+    "24": []
+   },
+   "seconds": 0.01
+  },
+  {
+   "pos": 701,
+   "geonameid": "8348276",
+   "name": "Aveley",
+   "network": "data/f3/places_paper1/8348276.json",
+   "paper1_index": 45,
+   "attempts": {
+    "24": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 119,
+      "share_states_ok": 0.9,
+      "ok": true
+     }
+    ],
+    "32": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 227,
+      "share_states_ok": 0.6,
+      "ok": true
+     }
+    ]
+   },
+   "seconds": 0.16,
+   "accepted": {
+    "24": {
+     "attempt": 0,
+     "R": 13,
+     "n_nodes": 176,
+     "share_states_ok": 0.9
+    },
+    "32": {
+     "attempt": 0,
+     "R": 17,
+     "n_nodes": 335,
+     "share_states_ok": 0.6
+    }
+   }
+  },
+  {
+   "pos": 707,
+   "geonameid": "2156404",
+   "name": "Mudgee",
+   "network": "data/f3/places_paper1/2156404.json",
+   "paper1_index": 46,
+   "attempts": {
+    "24": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 239,
+      "share_states_ok": 0.8,
+      "ok": true
+     }
+    ],
+    "32": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 333,
+      "share_states_ok": 0.7,
+      "ok": true
+     }
+    ]
+   },
+   "seconds": 0.26,
+   "accepted": {
+    "24": {
+     "attempt": 0,
+     "R": 14,
+     "n_nodes": 341,
+     "share_states_ok": 0.8
+    },
+    "32": {
+     "attempt": 0,
+     "R": 18,
+     "n_nodes": 491,
+     "share_states_ok": 0.7
+    }
+   }
+  },
+  {
+   "pos": 760,
+   "geonameid": "2153778",
+   "name": "Parkes",
+   "network": "data/f3/places_paper1/2153778.json",
+   "paper1_index": 47,
+   "attempts": {
+    "24": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 230,
+      "share_states_ok": 0.95,
+      "ok": true
+     }
+    ],
+    "32": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 354,
+      "share_states_ok": 0.9,
+      "ok": true
+     }
+    ]
+   },
+   "seconds": 0.26,
+   "accepted": {
+    "24": {
+     "attempt": 0,
+     "R": 12,
+     "n_nodes": 331,
+     "share_states_ok": 0.95
+    },
+    "32": {
+     "attempt": 0,
+     "R": 16,
+     "n_nodes": 537,
+     "share_states_ok": 0.9
+    }
+   }
+  },
+  {
+   "pos": 762,
+   "geonameid": "2144157",
+   "name": "Wellington Point",
+   "network": "data/f3/places_paper1/2144157.json",
+   "paper1_index": 48,
+   "attempts": {
+    "24": [
+     {
+      "attempt": 1,
+      "band_candidates_base": 114,
+      "share_states_ok": 0.5,
+      "ok": false
+     },
+     {
+      "attempt": 2,
+      "band_candidates_base": 123,
+      "share_states_ok": 0.7,
+      "ok": true
+     }
+    ],
+    "32": [
+     {
+      "attempt": 2,
+      "band_candidates_base": 193,
+      "share_states_ok": 0.65,
+      "ok": true
+     }
+    ]
+   },
+   "seconds": 0.2,
+   "accepted": {
+    "24": {
+     "attempt": 2,
+     "R": 14,
+     "n_nodes": 180,
+     "share_states_ok": 0.7
+    },
+    "32": {
+     "attempt": 2,
+     "R": 18,
+     "n_nodes": 295,
+     "share_states_ok": 0.65
+    }
+   }
+  },
+  {
+   "pos": 768,
+   "geonameid": "2070998",
+   "name": "Geraldton",
+   "network": "data/f3/places_paper1/2070998.json",
+   "paper1_index": 49,
+   "attempts": {
+    "24": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 141,
+      "share_states_ok": 0.9,
+      "ok": true
+     }
+    ],
+    "32": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 286,
+      "share_states_ok": 0.95,
+      "ok": true
+     }
+    ]
+   },
+   "seconds": 0.19,
+   "accepted": {
+    "24": {
+     "attempt": 0,
+     "R": 12,
+     "n_nodes": 214,
+     "share_states_ok": 0.9
+    },
+    "32": {
+     "attempt": 0,
+     "R": 16,
+     "n_nodes": 438,
+     "share_states_ok": 0.95
+    }
+   }
+  },
+  {
+   "pos": 781,
+   "geonameid": "2169535",
+   "name": "Dalby",
+   "network": "data/f3/places_paper1/2169535.json",
+   "paper1_index": 50,
+   "attempts": {
+    "24": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 267,
+      "share_states_ok": 0.75,
+      "ok": true
+     }
+    ],
+    "32": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 383,
+      "share_states_ok": 0.9,
+      "ok": true
+     }
+    ]
+   },
+   "seconds": 0.26,
+   "accepted": {
+    "24": {
+     "attempt": 0,
+     "R": 12,
+     "n_nodes": 310,
+     "share_states_ok": 0.75
+    },
+    "32": {
+     "attempt": 0,
+     "R": 16,
+     "n_nodes": 542,
+     "share_states_ok": 0.9
+    }
+   }
+  },
+  {
+   "pos": 783,
+   "geonameid": "2147618",
+   "name": "Tahmoor",
+   "network": "data/f3/places_paper1/2147618.json",
+   "paper1_index": 51,
+   "attempts": {
+    "24": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 170,
+      "share_states_ok": 0.75,
+      "ok": true
+     }
+    ],
+    "32": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 295,
+      "share_states_ok": 0.4,
+      "ok": false
+     },
+     {
+      "attempt": 1,
+      "band_candidates_base": 325,
+      "share_states_ok": 0.35,
+      "ok": false
+     },
+     {
+      "attempt": 2,
+      "band_candidates_base": 329,
+      "share_states_ok": 0.35,
+      "ok": false
+     },
+     {
+      "attempt": 3,
+      "band_candidates_base": 288,
+      "share_states_ok": 0.75,
+      "ok": true
+     }
+    ]
+   },
+   "seconds": 0.5,
+   "accepted": {
+    "24": {
+     "attempt": 0,
+     "R": 12,
+     "n_nodes": 223,
+     "share_states_ok": 0.75
+    },
+    "32": {
+     "attempt": 3,
+     "R": 16,
+     "n_nodes": 413,
+     "share_states_ok": 0.75
+    }
+   }
+  },
+  {
+   "pos": 788,
+   "geonameid": "2068823",
+   "name": "Kalgoorlie",
+   "network": "data/f3/places_paper1/2068823.json",
+   "paper1_index": 52,
+   "attempts": {
+    "24": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 223,
+      "share_states_ok": 1.0,
+      "ok": true
+     }
+    ],
+    "32": [
+     {
+      "attempt": 2,
+      "band_candidates_base": 372,
+      "share_states_ok": 0.7,
+      "ok": true
+     }
+    ]
+   },
+   "seconds": 0.38,
+   "accepted": {
+    "24": {
+     "attempt": 0,
+     "R": 12,
+     "n_nodes": 316,
+     "share_states_ok": 1.0
+    },
+    "32": {
+     "attempt": 2,
+     "R": 16,
+     "n_nodes": 568,
+     "share_states_ok": 0.7
+    }
+   }
+  },
+  {
+   "pos": 790,
+   "geonameid": "2168943",
+   "name": "Devonport",
+   "network": "data/f3/places_paper1/2168943.json",
+   "paper1_index": 53,
+   "attempts": {
+    "24": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 277,
+      "share_states_ok": 0.8,
+      "ok": true
+     }
+    ],
+    "32": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 386,
+      "share_states_ok": 0.6,
+      "ok": true
+     }
+    ]
+   },
+   "seconds": 0.23,
+   "accepted": {
+    "24": {
+     "attempt": 0,
+     "R": 12,
+     "n_nodes": 358,
+     "share_states_ok": 0.8
+    },
+    "32": {
+     "attempt": 0,
+     "R": 16,
+     "n_nodes": 568,
+     "share_states_ok": 0.6
+    }
+   }
+  },
+  {
+   "pos": 796,
+   "geonameid": "2164972",
+   "name": "Goondiwindi",
+   "network": "data/f3/places_paper1/2164972.json",
+   "paper1_index": 54,
+   "attempts": {
+    "24": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 160,
+      "share_states_ok": 0.75,
+      "ok": true
+     }
+    ],
+    "32": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 172,
+      "share_states_ok": 0.8,
+      "ok": true
+     }
+    ]
+   },
+   "seconds": 0.15,
+   "accepted": {
+    "24": {
+     "attempt": 0,
+     "R": 13,
+     "n_nodes": 210,
+     "share_states_ok": 0.75
+    },
+    "32": {
+     "attempt": 0,
+     "R": 17,
+     "n_nodes": 324,
+     "share_states_ok": 0.8
+    }
+   }
+  },
+  {
+   "pos": 803,
+   "geonameid": "11523845",
+   "name": "Bathurst city centre",
+   "network": "data/f3/places_paper1/11523845.json",
+   "paper1_index": 55,
+   "attempts": {
+    "24": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 167,
+      "share_states_ok": 0.9,
+      "ok": true
+     }
+    ],
+    "32": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 305,
+      "share_states_ok": 0.7,
+      "ok": true
+     }
+    ]
+   },
+   "seconds": 0.22,
+   "accepted": {
+    "24": {
+     "attempt": 0,
+     "R": 12,
+     "n_nodes": 274,
+     "share_states_ok": 0.9
+    },
+    "32": {
+     "attempt": 0,
+     "R": 16,
+     "n_nodes": 474,
+     "share_states_ok": 0.7
+    }
+   }
+  },
+  {
+   "pos": 810,
+   "geonameid": "2150096",
+   "name": "Scone",
+   "network": "data/f3/places_paper1/2150096.json",
+   "paper1_index": 56,
+   "attempts": {
+    "24": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 135,
+      "share_states_ok": 0.65,
+      "ok": true
+     }
+    ],
+    "32": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 134,
+      "share_states_ok": 0.9,
+      "ok": true
+     }
+    ]
+   },
+   "seconds": 0.13,
+   "accepted": {
+    "24": {
+     "attempt": 0,
+     "R": 12,
+     "n_nodes": 213,
+     "share_states_ok": 0.65
+    },
+    "32": {
+     "attempt": 0,
+     "R": 16,
+     "n_nodes": 269,
+     "share_states_ok": 0.9
+    }
+   }
+  },
+  {
+   "pos": 816,
+   "geonameid": "7304352",
+   "name": "Sanctuary Point",
+   "network": "data/f3/places_paper1/7304352.json",
+   "paper1_index": 57,
+   "attempts": {
+    "24": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 196,
+      "share_states_ok": 0.8,
+      "ok": true
+     }
+    ],
+    "32": [
+     {
+      "attempt": 2,
+      "band_candidates_base": 313,
+      "share_states_ok": 0.65,
+      "ok": true
+     }
+    ]
+   },
+   "seconds": 0.27,
+   "accepted": {
+    "24": {
+     "attempt": 0,
+     "R": 14,
+     "n_nodes": 274,
+     "share_states_ok": 0.8
+    },
+    "32": {
+     "attempt": 2,
+     "R": 20,
+     "n_nodes": 408,
+     "share_states_ok": 0.65
+    }
+   }
+  },
+  {
+   "pos": 819,
+   "geonameid": "2165828",
+   "name": "Gatton",
+   "network": "data/f3/places_paper1/2165828.json",
+   "paper1_index": 58,
+   "attempts": {
+    "24": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 217,
+      "share_states_ok": 0.8,
+      "ok": true
+     }
+    ],
+    "32": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 310,
+      "share_states_ok": 0.45,
+      "ok": false
+     },
+     {
+      "attempt": 1,
+      "band_candidates_base": 316,
+      "share_states_ok": 0.8,
+      "ok": true
+     }
+    ]
+   },
+   "seconds": 0.33,
+   "accepted": {
+    "24": {
+     "attempt": 0,
+     "R": 12,
+     "n_nodes": 275,
+     "share_states_ok": 0.8
+    },
+    "32": {
+     "attempt": 1,
+     "R": 16,
+     "n_nodes": 429,
+     "share_states_ok": 0.8
+    }
+   }
+  },
+  {
+   "pos": 838,
+   "geonameid": "2170139",
+   "name": "Cowra",
+   "network": "data/f3/places_paper1/2170139.json",
+   "paper1_index": 59,
+   "attempts": {
+    "24": [
+     {
+      "attempt": 1,
+      "band_candidates_base": 195,
+      "share_states_ok": 0.75,
+      "ok": true
+     }
+    ],
+    "32": [
+     {
+      "attempt": 0,
+      "band_candidates_base": 356,
+      "share_states_ok": 0.65,
+      "ok": true
+     }
+    ]
+   },
+   "seconds": 0.28,
+   "accepted": {
+    "24": {
+     "attempt": 1,
+     "R": 12,
+     "n_nodes": 264,
+     "share_states_ok": 0.75
+    },
+    "32": {
+     "attempt": 0,
+     "R": 21,
+     "n_nodes": 485,
+     "share_states_ok": 0.65
+    }
+   }
+  }
+ ],
+ "seconds": 22.9,
+ "attribution": "(c) OpenStreetMap contributors, ODbL 1.0; GeoNames CC BY 4.0"
+}

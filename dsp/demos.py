@@ -15,6 +15,15 @@ So A3 and A5 are subsets of A4, and A3 and A5 keep exactly one transition per ro
 whose last transition does not enter the goal (truncated by an inactive edge) gives A3 and A5
 nothing; a goal-reaching route with fewer than two transitions is an error, because A5 could
 not match it.
+
+Paper 1, one-step labels (labels="onestep", off by default): the same routes are converted by
+amendment 12's RLPD conversion (dsp.baselines.onestep_transitions): label = the hop's one-step
+reward, done only on entering the goal, next state = the hop's target with its admissible next
+actions, so the TD target bootstraps it. Both the pre-seed library and the per-iteration A* route
+follow the flag. The selection rules are unchanged, and the walk and truncation are the thesis
+conversion's, so each route yields the same (state, action) list and A5 draws the same index; the
+goal-entering transition is identical under both labelings (G_T = r_T, done=True), so A3's pool
+does not depend on the flag (tests/test_paper1_w1.py).
 """
 from __future__ import annotations
 
@@ -25,6 +34,7 @@ from qwarm.replay.expert_replay_buffer import ExpertReplayBuffer, Transition
 from qwarm.training.expert_seeding import discover_all_paths
 
 SELECTIONS = ("full", "goal_entering", "random_nonfinal")
+LABELS = ("return", "onestep")          # "return": the thesis Monte Carlo labels (every earlier unit)
 
 
 def select_route(trans: list[Transition], mode: str, rng: np.random.Generator) -> list[Transition]:
@@ -56,11 +66,14 @@ class DemoBuffer(ExpertReplayBuffer):
     Pools at least as large as the target are sampled by the thesis sampler either way."""
 
     def __init__(self, selection: str | None, select_seed: int, expert_fill: bool = False,
-                 **kw) -> None:
+                 labels: str = "return", **kw) -> None:
         super().__init__(**kw)
         if selection is not None and selection not in SELECTIONS:
             raise ValueError(selection)
+        if labels not in LABELS:
+            raise ValueError(f"labels {labels!r}: one of {LABELS}")
         self.selection = selection
+        self.labels = labels
         self.expert_fill = expert_fill
         self.select_rng = np.random.default_rng(select_seed)
         self.counts = {"routes": 0, "routes_reaching_goal": 0, "route_transitions": 0,
@@ -82,7 +95,12 @@ class DemoBuffer(ExpertReplayBuffer):
 
     def add_expert_path(self, dyn_graph, env_class, path, iteration, goal_node=None, gamma=0.95,
                         env_kwargs=None) -> int:
-        """The trainer's per-iteration refresh: thesis conversion, then this arm's selection."""
+        """The trainer's per-iteration refresh: thesis conversion (or, with labels="onestep",
+        amendment 12's one-step conversion), then this arm's selection."""
+        if self.labels == "onestep":
+            from dsp.baselines import onestep_transitions      # lazy: dsp.baselines imports this module
+            return self.add_route(onestep_transitions(dyn_graph, path, iteration, goal_node, env_kwargs),
+                                  "refresh")
         scratch = ExpertReplayBuffer(expert_ratio=0.0, rng=np.random.default_rng(0))
         scratch.add_expert_path(dyn_graph, env_class, path, iteration, goal_node=goal_node,
                                 gamma=gamma, env_kwargs=env_kwargs)
@@ -111,8 +129,16 @@ class DemoBuffer(ExpertReplayBuffer):
 
 
 def preseed_library(g, oracles, queries, n_states: int, k_paths: int, gamma: float,
-                    env_kwargs: dict) -> list[dict]:
-    """The thesis pre-seed library (train_gnn_dqn's own call, same arguments, same order)."""
+                    env_kwargs: dict, labels: str = "return") -> list[dict]:
+    """The thesis pre-seed library (train_gnn_dqn's own call, same arguments, same order).
+    labels="onestep": the same routes on the same perturbation states, converted one-step
+    (amendment 12's onestep_preseed context)."""
+    if labels not in LABELS:
+        raise ValueError(f"labels {labels!r}: one of {LABELS}")
+    if labels == "onestep":
+        from dsp.baselines import onestep_preseed
+        with onestep_preseed():
+            return preseed_library(g, oracles, queries, n_states, k_paths, gamma, env_kwargs)
     return discover_all_paths(g, oracles, queries, n_perturbation_states=n_states,
                               n_shortest_paths=k_paths, base_iteration=0, gamma=gamma,
                               env_kwargs=env_kwargs)

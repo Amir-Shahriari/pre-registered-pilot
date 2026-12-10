@@ -1,0 +1,113 @@
+# Amendment 13 (prereg/amendments/2026-12-10_paper1_confirmatory.md), T1 and T2 on F3 roads, d = 32, training seed 2.
+# Arms A3, A4, A5, A4-1s, A5-1s, A3-m0, A4-m0 on stage B's 60 registered places (420 units).
+# Everything that builds, trains and evaluates a unit is configs/stage_b_f3.yaml's unless listed here.
+# Seeds: the instances are stage B's registered F3 d = 32 instances (read in place, place = seed index 0-59);
+# training seed 2 of place i is i + 300 (train_seed_offsets), so units are s300-s359. F3 training seeds used
+# before: 0-59 (stage B, amendment 5), 200-209 (amendment 12 pilot); 300-359 are unused. `dev` profile: dev places only.
+
+name: demo_signal_pilot_paper1_t12_f3_s2
+family: F3
+results_dir: paper1_t12_f3_s2
+train_seed_offsets:
+- 300
+places:
+  gazetteer: geonames_cities5000
+  country: AU
+  feature_class: P
+  min_population: 5000
+  order_seed: 20261125
+  direction: forward
+  min_separation_km: 20.0
+  bbox_half_m: 5000
+  max_places_tried: 400
+weights:
+  max_distance: 30.0
+  max_time: 15.0
+  deactivate_prob: 0.075
+  node_deactivate_prob: 0.025
+diameters:
+- 32
+instances:
+  master_seed: 20261125
+  max_attempts: 20
+  eval_check_states: 20
+  eval_min_share: 0.6
+seeds:
+  first: 0
+  n: 60
+arms:
+- A3_goal_adjacent
+- A4_full_route
+- A5_matched_count
+- A4_full_route_1s
+- A5_matched_count_1s
+- A3_goal_adjacent_m0
+- A4_full_route_m0
+required_arms:
+- A3_goal_adjacent
+- A4_full_route
+- A5_matched_count
+- A4_full_route_1s
+- A5_matched_count_1s
+- A3_goal_adjacent_m0
+- A4_full_route_m0
+model:
+  n_layers: 2
+train:
+  n_iterations: 100
+  episodes_per_iteration: 200
+  grad_steps_per_episode: 4
+  batch_size: 64
+  hidden_dim: 64
+  lr: 0.0001
+  gamma: 0.99
+  target_update_interval: 100
+  epsilon_start: 0.4
+  epsilon_end: 0.05
+  epsilon_decay_iterations: 10
+  expert_ratio: 0.3
+  expert_fill: true
+  pre_seed_n_states: 3
+  pre_seed_k_paths: 3
+  oracle_pool: classical_only
+  her_k: 4
+  n_pretrain: 1000
+reward:
+  mask_visited: true
+  beta: 5.0
+  calib_paths: 25
+  calib_rng_seed: 7
+eval:
+  budgets:
+  - 300
+  - 1000
+  primary_budget: 300
+  n_heldout_starts: 40
+  heldout_band:
+  - 0.5
+  - 1.0
+  max_eval_redraws: 20
+  checkpoint_every: 1
+  primary_window: 10
+device: cpu
+runtime:
+  threads_per_run: 1
+  workers: 31
+profiles:
+  smoke:
+    instances_file: results/stage_b_f3_bench/instances.json
+    place_direction: backward
+    seed_indices:
+    - 0
+    n_iterations: 2
+    episodes_per_iteration: 10
+  dev:
+    instances_file: results/stage_b_f3_bench/instances.json
+    place_direction: backward
+    seed_indices:
+    - 0
+    - 1
+design: paper1
+instances_file: results/stage_b_f3/instances.json
+save:
+  final_weights: true

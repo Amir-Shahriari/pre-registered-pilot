@@ -1,0 +1,97 @@
+{
+ "download_page": {
+  "official_url": "http://www.diag.uniroma1.it/challenge9/download.shtml",
+  "official_status": 404,
+  "checked_utc": "2026-12-09T15:34:53Z",
+  "capture_timestamp": "20261008070953",
+  "capture_url": "https://web.archive.org/web/20261008070953id_/http://www.diag.uniroma1.it//challenge9/download.shtml",
+  "licence_statement_found": true
+ },
+ "licence_quoted": "Unless otherwise stated, the files available at this page contain data/software in the public domain and can be freely downloaded.",
+ "files": [
+  {
+   "official_url": "http://www.diag.uniroma1.it/challenge9/data/USA-road-d/USA-road-d.NY.gr.gz",
+   "official_status": 404,
+   "source_url": "https://web.archive.org/web/20260505164342id_/https://www.diag.uniroma1.it/challenge9/data/USA-road-d/USA-road-d.NY.gr.gz",
+   "via": "internet_archive",
+   "capture_timestamp": "20260505164342",
+   "downloaded_utc": "2026-12-09T14:52:17Z",
+   "size_bytes": 3667907,
+   "md5": "66f4bfb48892ab46ca8e213e4034f35f",
+   "sha256": "7b2446c7ffe6179efbc42af6812448e8cb782f12968ca2bb1d50d979343056d4",
+   "region": "NY",
+   "kind": "d.gr",
+   "file": "USA-road-d.NY.gr.gz"
+  },
+  {
+   "official_url": "http://www.diag.uniroma1.it/challenge9/data/USA-road-t/USA-road-t.NY.gr.gz",
+   "official_status": 404,
+   "source_url": "https://web.archive.org/web/20240123141344id_/http://www.diag.uniroma1.it/challenge9/data/USA-road-t/USA-road-t.NY.gr.gz",
+   "via": "internet_archive",
+   "capture_timestamp": "20240123141344",
+   "downloaded_utc": "2026-12-09T14:52:31Z",
+   "size_bytes": 3767743,
+   "md5": "5125b94e861c1bf72b4e54a12f24cf9a",
+   "sha256": "de902573142dbf12c42b065d9a6a679e4794372eb91d2748ee78089720377156",
+   "region": "NY",
+   "kind": "t.gr",
+   "file": "USA-road-t.NY.gr.gz"
+  },
+  {
+   "official_url": "http://www.diag.uniroma1.it/challenge9/data/USA-road-d/USA-road-d.NY.co.gz",
+   "official_status": 404,
+   "source_url": "https://web.archive.org/web/20161221090215id_/http://www.dis.uniroma1.it/challenge9/data/USA-road-d/USA-road-d.NY.co.gz",
+   "via": "internet_archive",
+   "capture_timestamp": "20161221090215",
+   "downloaded_utc": "2026-12-09T14:53:04Z",
+   "size_bytes": 2058598,
+   "md5": "9998f4496c3ac797717e0384e737c14f",
+   "sha256": "02547a628742164e02bd73f59e33a65d23dfac8fc54c09275c8b9169c38eafdf",
+   "region": "NY",
+   "kind": "co",
+   "file": "USA-road-d.NY.co.gz"
+  },
+  {
+   "official_url": "http://www.diag.uniroma1.it/challenge9/data/USA-road-d/USA-road-d.BAY.gr.gz",
+   "official_status": 404,
+   "source_url": "https://web.archive.org/web/20240122163700id_/http://www.diag.uniroma1.it/challenge9/data/USA-road-d/USA-road-d.BAY.gr.gz",
+   "via": "internet_archive",
+   "capture_timestamp": "20240122163700",
+   "downloaded_utc": "2026-12-09T14:53:16Z",
+   "size_bytes": 4130672,
+   "md5": "0d23edd1bd36f258b3168edb44b1981c",
+   "sha256": "630c4a96869b3ecdd631ceb0f63923fb954ee4c7c26d983863612e2c4442462e",
+   "region": "BAY",
+   "kind": "d.gr",
+   "file": "USA-road-d.BAY.gr.gz"
+  },
+  {
+   "official_url": "http://www.diag.uniroma1.it/challenge9/data/USA-road-t/USA-road-t.BAY.gr.gz",
+   "official_status": 404,
+   "source_url": "https://web.archive.org/web/20240122164126id_/http://www.diag.uniroma1.it/challenge9/data/USA-road-t/USA-road-t.BAY.gr.gz",
+   "via": "internet_archive",
+   "capture_timestamp": "20240122164126",
+   "downloaded_utc": "2026-12-09T14:53:28Z",
+   "size_bytes": 4237427,
+   "md5": "a5cb8ba5b4bd896d1ebb7646a75e703c",
+   "sha256": "85d597078d13907e60ff826d8c7fe0b18ca4c690d003751e27e30ee4011091c3",
+   "region": "BAY",
+   "kind": "t.gr",
+   "file": "USA-road-t.BAY.gr.gz"
+  },
+  {
+   "official_url": "http://www.diag.uniroma1.it/challenge9/data/USA-road-d/USA-road-d.BAY.co.gz",
+   "official_status": 404,
+   "source_url": "https://web.archive.org/web/20161221081605id_/http://www.dis.uniroma1.it/challenge9/data/USA-road-d/USA-road-d.BAY.co.gz",
+   "via": "internet_archive",
+   "capture_timestamp": "20161221081605",
+   "downloaded_utc": "2026-12-09T14:54:09Z",
+   "size_bytes": 2581007,
+   "md5": "7c43195d90052055a453014164593bae",
+   "sha256": "67330855e3082dae03609f5b3012fe13ad2d982139d79c3040e77dad55ffd338",
+   "region": "BAY",
+   "kind": "co",
+   "file": "USA-road-d.BAY.co.gz"
+  }
+ ]
+}

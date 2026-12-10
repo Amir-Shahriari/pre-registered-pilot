@@ -91,7 +91,9 @@ def check_preregistered(required: tuple[str, ...] = ()) -> dict:
 
 
 def _describe(inst: dict) -> str:
-    if inst.get("family") == "F3":
+    if inst.get("family") == "DIMACS":
+        where = f"{inst['region']} centre {inst['centre_dimacs_id']} (walk {inst['walk_position']}), R {inst['R']}"
+    elif inst.get("family") == "F3":
         where = f"place {inst['geonameid']} centre {inst['centre']} (attempt {inst['attempt']}), R {inst['R']}"
     elif inst.get("family") == "F2":
         where = f"point set {inst['attempt']}, R {inst['R']}"
@@ -108,7 +110,28 @@ def build_instances(cfg: dict, idxs: list[int], out: pathlib.Path) -> list[dict]
     from dsp.reward import calibrate
     R = cfg["reward"]
     extra = {}
-    if family(cfg) == "F3":
+    if family(cfg) == "DIMACS":         # paper 1: one region per config; make_cell calibrates
+        from dsp.dimacs import load_region, make_cell
+        X = cfg["dimacs"]
+        region = load_region(X["region"])
+        insts, extra["ball_walk"] = [], {}
+        for D in cfg["diameters"]:
+            cell, extra["ball_walk"][str(D)] = make_cell(cfg, region, D, max(idxs) + 1, X["direction"])
+            if len(cell) < max(idxs) + 1:
+                raise SystemExit(f"DIMACS {X['region']} d{D}: {len(cell)} accepted balls, need {max(idxs) + 1}")
+            for i in idxs:
+                cell[i]["seed_index"] = i
+                insts.append(cell[i])
+        for inst in insts:
+            print(_describe(inst), flush=True)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_bytes(json.dumps({"instances": insts, **extra, "git_commit": stack.git_commit(),
+                                    "git_dirty": stack.git_dirty()}, indent=1).encode())
+        return insts
+    if family(cfg) == "F3" and cfg["places"].get("from_instances"):     # amendment 13: registered places
+        from dsp.instances import make_f3_instances_at_places
+        insts, extra["place_log"] = make_f3_instances_at_places(cfg, idxs, cfg["places"]["from_instances"])
+    elif family(cfg) == "F3":
         insts, extra["place_walk"] = make_f3_instances(cfg, idxs)
     else:
         insts = [make_instance(cfg, i, D) for D in cfg["diameters"] for i in idxs]
@@ -232,6 +255,11 @@ def main() -> None:
     insts = json.load(open(inst_path))["instances"]
     if any(i["master_seed"] != cfg["instances"]["master_seed"] for i in insts):
         raise SystemExit(f"{inst_path} was built from another master seed than this config/profile")
+    if cfg.get("train_seed_offsets") is not None:     # amendment 13: several training seeds per instance
+        from dsp.instances import with_train_seeds
+        offs = [int(o) for o in cfg["train_seed_offsets"]]
+        insts = with_train_seeds([i for i in insts if i["seed_index"] in idxs], offs)
+        idxs = [i + o for o in offs for i in idxs]
     diam = [int(x) for x in a.diameters.split(",")] if a.diameters else cfg["diameters"]
     cfg_sha = stack.sha256_file(ROOT / a.config)
     n_threads = int(cfg["runtime"]["threads_per_run"])

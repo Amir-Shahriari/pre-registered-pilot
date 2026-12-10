@@ -21,6 +21,16 @@ mixed into every batch at ratio 0.30; with train.expert_fill, A3/A4/A5 draw a sm
 replacement so every batch holds round(0.30 x batch) expert transitions. No arm gets the
 thesis's adjacency-read goal-adjacent block.
 
+Paper 1 variants (paper1 design only): a parent arm run unchanged (same instance, seeding and
+demonstration routes) except for one setting.
+  A4_full_route_1s     A4 with one-step demonstration labels (dsp.demos, labels="onestep")
+  A5_matched_count_1s  A5 with one-step demonstration labels
+  A3_goal_adjacent_m0  A3 with the margin loss off (imitation_lambda 0)
+  A4_full_route_m0     A4 with the margin loss off
+Config switches, absent in every earlier config (absent = the thesis behaviour, bit for bit):
+train.imitation_lambda, train.imitation_margin (passed to the agent only when present) and
+train.demo_labels ("return" | "onestep"). A variant arm's own setting overrides the train block.
+
 Checkpoints (eval.checkpoint_every = c > 0): after every c-th training iteration the agent is
 evaluated exactly as the final evaluation of a run with that many iterations would evaluate it
 (a copy of the graph is advanced to the evaluation state). The global Python, numpy and torch
@@ -53,12 +63,24 @@ from qwarm.utils.seeding import set_global_seed
 ARMS = ("A0_cold", "A1_her", "A2_pretrain_once", "A3_goal_adjacent", "A4_full_route",
         "A5_matched_count", "A3_native",
         # amendment 12: external baselines, dsp/baselines.py (baselines_pilot design only)
-        "B1_rlpd_goal_entering", "B2_rlpd_full_route", "B3_jsrl")
-BASELINE_ARMS = ARMS[7:]
+        "B1_rlpd_goal_entering", "B2_rlpd_full_route", "B3_jsrl",
+        # paper 1: variants of A3, A4, A5 (paper1 design only)
+        "A4_full_route_1s", "A5_matched_count_1s", "A3_goal_adjacent_m0", "A4_full_route_m0")
+BASELINE_ARMS = ARMS[7:10]
+PAPER1_ARMS = ARMS[10:]
+# variant -> (parent arm, the settings it overrides)
+VARIANTS = {"A4_full_route_1s": ("A4_full_route", {"demo_labels": "onestep"}),
+            "A5_matched_count_1s": ("A5_matched_count", {"demo_labels": "onestep"}),
+            "A3_goal_adjacent_m0": ("A3_goal_adjacent", {"imitation_lambda": 0.0}),
+            "A4_full_route_m0": ("A4_full_route", {"imitation_lambda": 0.0})}
+SETTING_KEYS = ("demo_labels", "imitation_lambda", "imitation_margin")
 PRIMARY_ARMS = ARMS[:6]
 SELECTION = {"A3_goal_adjacent": "goal_entering", "A4_full_route": "full",
              "A5_matched_count": "random_nonfinal", "A3_native": "goal_entering"}
 FILL_ARMS = ("A3_goal_adjacent", "A4_full_route", "A5_matched_count")   # expert_fill applies
+# paper 1 variants: their parent's selection and fill rule
+SELECTION.update({v: SELECTION[p] for v, (p, _) in VARIANTS.items()})
+FILL_ARMS = FILL_ARMS + tuple(v for v, (p, _) in VARIANTS.items() if p in FILL_ARMS)
 SELECT_SEED_OFFSET = 7919        # A5's draw stream: seed + offset, separate from every other stream
 # Arms each design must include (amendment 2): stage A (F1) all primary arms; stage B families F2
 # and F3 drop HER and A3-native; the depth axis (F1 at n_layers != 2) runs A0, A3, A4.
@@ -79,7 +101,27 @@ REQUIRED_ARMS = {"F1": PRIMARY_ARMS,
                  "marker_followup": ("A3_goal_adjacent", "A4_full_route"),
                  # amendment 12: implementation pilot of RLPD- and JSRL-style baselines
                  "baselines_pilot": ("A3_goal_adjacent", "A4_full_route", "B1_rlpd_goal_entering",
-                                     "B2_rlpd_full_route", "B3_jsrl")}
+                                     "B2_rlpd_full_route", "B3_jsrl"),
+                 # paper 1: the variant arms (and any earlier A-arm); which arms the paper1
+                 # configs must list is fixed by its amendment, not here
+                 "paper1": ()}
+
+
+def parent_arm(arm: str) -> str:
+    """The arm whose code path, selection, fill rule and streams a variant uses (itself otherwise)."""
+    return VARIANTS[arm][0] if arm in VARIANTS else arm
+
+
+def arm_settings(arm: str, T: dict) -> dict:
+    """The non-thesis settings this unit runs with: the train block's switches when present,
+    overridden by the variant arm's own. Empty for every earlier arm under every earlier config."""
+    s = {k: T[k] for k in SETTING_KEYS if k in T}
+    s.update(VARIANTS.get(arm, (None, {}))[1])
+    if s.get("demo_labels", "return") not in ("return", "onestep"):
+        raise ValueError(f"train.demo_labels {s['demo_labels']!r}: 'return' or 'onestep'")
+    if float(s.get("imitation_lambda", 0.0)) < 0 or float(s.get("imitation_margin", 0.0)) < 0:
+        raise ValueError(f"imitation settings {s}: must be >= 0")
+    return s
 
 
 def check_config(cfg: dict) -> None:
@@ -92,6 +134,10 @@ def check_config(cfg: dict) -> None:
     design = cfg.get("design") or ("depth" if int(cfg.get("model", {}).get("n_layers", 2)) != 2
                                    else cfg.get("family", "F1"))
     need = REQUIRED_ARMS[design]
+    if design == "paper1":              # amendment 13: each paper1 config names its own arms exactly
+        need = tuple(cfg.get("required_arms", ()))
+        if not need or set(need) != set(cfg["arms"]):
+            raise ValueError(f"paper1: required_arms {list(need)} must equal arms {cfg['arms']}")
     if not set(need) <= set(cfg["arms"]) <= set(ARMS):
         raise ValueError(f"arms {cfg['arms']}: need {need}, allowed {ARMS}")
     if int(cfg.get("model", {}).get("n_layers", 2)) < 1:
@@ -106,6 +152,19 @@ def check_config(cfg: dict) -> None:
         raise ValueError("arms B1-B3: baselines_pilot design only")
     if design == "baselines_pilot" and marker is not None:
         raise ValueError("baselines_pilot: no goal marker")
+    if set(cfg["arms"]) & set(PAPER1_ARMS) and design != "paper1":
+        raise ValueError("arms A4-1s, A5-1s, A3-m0, A4-m0: paper1 design only")
+    if design == "paper1" and (marker is not None or set(cfg["arms"]) & set(BASELINE_ARMS)):
+        raise ValueError("paper1: no goal marker, no B arms")
+    enc = cfg.get("model", {}).get("encoder")
+    if enc is not None:
+        from dsp.encoders import ENCODERS
+        if enc not in ENCODERS:
+            raise ValueError(f"model.encoder {enc!r}: one of {ENCODERS}")
+        if enc != "sage" and design != "paper1":
+            raise ValueError("model.encoder other than sage: paper1 design only")
+    for arm in cfg["arms"]:
+        arm_settings(arm, T)
     for arm, ds in cfg.get("arm_diameters", {}).items():
         if arm not in cfg["arms"] or not set(ds) <= set(cfg["diameters"]):
             raise ValueError(f"arm_diameters[{arm}] = {ds}")
@@ -129,14 +188,16 @@ def preseed_cap(T: dict) -> int:
 
 
 def preseed_routes(g, oracles, queries, T: dict, k_paths: int, env_kwargs: dict,
-                   max_states: int = MAX_PRESEED_STATES) -> tuple[list, int]:
+                   max_states: int = MAX_PRESEED_STATES, labels: str = "return") -> tuple[list, int]:
     """The thesis pre-seed library over T["pre_seed_n_states"] perturbation states. If it is
     empty (the query is unsolvable in all of them, e.g. a corner goal cut off), the smallest
     larger number of states, up to max_states, that yields at least one route. A no-op
     whenever the thesis library is non-empty (every stage A instance). discover_all_paths
-    restores the graph and its random state, so the training stream is unaffected."""
+    restores the graph and its random state, so the training stream is unaffected. labels:
+    dsp.demos.preseed_library's (paper 1); the routes, so the state count, do not depend on it."""
+    extra = {} if labels == "return" else {"labels": labels}
     for n in range(int(T["pre_seed_n_states"]), max_states + 1):
-        lib = preseed_library(g, oracles, queries, n, k_paths, T["gamma"], env_kwargs)
+        lib = preseed_library(g, oracles, queries, n, k_paths, T["gamma"], env_kwargs, **extra)
         if lib:
             return lib, n
     raise RuntimeError(f"no solver route in {max_states} perturbation states")
@@ -229,6 +290,8 @@ def final_weights(agent, g, src: str, dst: str, ev: dict) -> dict:
          "heldout_starts": [r["start"] for r in ev["heldout"]]}
     if agent.goal_marker is not None:   # amendment 11: x above already carries the marker column
         w["goal_marker"] = agent.goal_marker
+    if getattr(agent, "encoder_kind", "sage") != "sage":   # paper 1 (dsp/encoders.py)
+        w["encoder_kind"] = agent.encoder_kind
     return w
 
 
@@ -239,6 +302,10 @@ def run_arm(arm: str, inst: dict, cfg: dict, device: torch.device) -> dict:
         from dsp.baselines import run_baseline_arm
         return run_baseline_arm(arm, inst, cfg, device)
     T, R, E = cfg["train"], cfg["reward"], cfg["eval"]
+    settings = arm_settings(arm, T)     # paper 1; {} for every earlier arm and config
+    base = parent_arm(arm)              # a variant runs its parent's code path below
+    labels = settings.get("demo_labels", "return")
+    agent_kw = {k: float(settings[k]) for k in ("imitation_lambda", "imitation_margin") if k in settings}
     seed = int(inst["seed_index"])
     calib = inst["calibration"]
     set_global_seed(seed)
@@ -249,15 +316,16 @@ def run_arm(arm: str, inst: dict, cfg: dict, device: torch.device) -> dict:
     agent = FastGNNDQN(node_in_dim=5 if marker else 4, hidden_dim=T["hidden_dim"], lr=T["lr"], gamma=T["gamma"],
                        target_update_interval=T["target_update_interval"], seed=seed, device=device,
                        n_layers=int(cfg.get("model", {}).get("n_layers", 2)),
-                       goal_marker=marker, marker_goal=dst if marker else None)
+                       goal_marker=marker, marker_goal=dst if marker else None, **agent_kw,
+                       **({"encoder": cfg["model"]["encoder"]} if cfg.get("model", {}).get("encoder") else {}))
     env_kwargs = {"mask_visited": True, "goal_bonus": calib["goal_bonus"],
                   "cost_scale": calib["cost_scale"]}
     k_paths = pool_pre_seed_k_paths(T["oracle_pool"], T["pre_seed_k_paths"])
-    ratio = T["expert_ratio"] if arm in SELECTION else 0.0
-    buf = DemoBuffer(SELECTION.get(arm, "full" if arm == "A2_pretrain_once" else None),
+    ratio = T["expert_ratio"] if base in SELECTION else 0.0
+    buf = DemoBuffer(SELECTION.get(base, "full" if base == "A2_pretrain_once" else None),
                      select_seed=seed + SELECT_SEED_OFFSET, expert_ratio=ratio,
-                     expert_fill=bool(T["expert_fill"]) and arm in FILL_ARMS,
-                     rng=np.random.default_rng(seed))
+                     expert_fill=bool(T["expert_fill"]) and base in FILL_ARMS,
+                     rng=np.random.default_rng(seed), labels=labels)
     log: list[int] = []
     extra: dict = {}
     every = int(E.get("checkpoint_every", 0))
@@ -291,19 +359,19 @@ def run_arm(arm: str, inst: dict, cfg: dict, device: torch.device) -> dict:
                              iteration_callback=checkpoint)
 
     t0 = time.perf_counter()
-    if arm == "A0_cold":
+    if base == "A0_cold":
         logs = train([], False)
-    elif arm == "A1_her":
+    elif base == "A1_her":
         logs = train([], False, her_k=T["her_k"])
     else:
         oracles = build_oracle_pool(g.nodes, g.graph, T["oracle_pool"], seed)
         lib, n_states = preseed_routes(g, oracles, queries, T, k_paths, env_kwargs,
-                                       max_states=preseed_cap(T))
+                                       max_states=preseed_cap(T), labels=labels)
         for entry in lib:
             buf.add_route(entry["transitions"], "preseed")
         extra["preseed_routes"] = len(lib)
         extra["preseed_states"] = n_states
-        if arm == "A2_pretrain_once":
+        if base == "A2_pretrain_once":
             extra["pretrain_pool"] = len(buf.expert_pool)
             extra.update(pa.pretrain_dqfd(agent, g, buf, T["n_pretrain"], seed))
             buf.expert_pool.clear()          # demonstrations removed entirely
@@ -329,6 +397,15 @@ def run_arm(arm: str, inst: dict, cfg: dict, device: torch.device) -> dict:
         "checkpoint_eval_s": ckpt_s[0], "iter_train_s": iter_train_s, "curve": curve,
         "device_used": str(next(agent._encoder_raw.parameters()).device),
     }
+    if settings:                        # paper 1 only: absent from every earlier row
+        row["variant"] = {"parent_arm": base, **settings,
+                          "agent_imitation_lambda": float(agent.imitation_lambda),
+                          "agent_imitation_margin": float(agent.imitation_margin)}
+    if getattr(agent, "encoder_kind", "sage") != "sage":   # paper 1 (dsp/encoders.py); default rows unchanged
+        from dsp.encoders import param_counts
+        row["encoder"] = agent.encoder_kind
+        row["width"] = int(agent.hidden_dim)
+        row["param_counts"] = param_counts(agent)
     if cfg.get("save", {}).get("final_weights"):
         row["_weights"] = final_weights(agent, g, src, dst, ev)
     del agent

@@ -1,0 +1,93 @@
+# Amendment 13 (prereg/amendments/2026-12-10_paper1_confirmatory.md), T1 labelling and T2 margin-off, F2 d = 32, L = 2.
+# Arms A4-1s, A5-1s, A3-m0, A4-m0 and A5 on amendment 8's F2 d = 32 instances, seeds 0-119 (600 units).
+# Everything that builds, trains and evaluates a unit is configs/followup_depth_f2_L2.yaml's unless listed here.
+# Seeds: DELIBERATELY REUSES amendment 8's instances and training seeds 0-119, so the new arms pair by seed
+# with the registered A3/A4 units (stage B 0-59, amendment 8 L = 2 60-119), read through their manifests.
+# A5 runs on all 120 seeds here (stage B has A5 only on 0-59). `dev` profile: dev instances only.
+
+name: demo_signal_pilot_paper1_t12_f2
+family: F2
+design: paper1
+results_dir: paper1_t12_f2
+instances_file: results/followup_depth_f2/instances.json
+rgg:
+  mean_degree: 6.0
+  side: 140.0
+weights:
+  max_distance: 30.0
+  max_time: 15.0
+  deactivate_prob: 0.15
+  node_deactivate_prob: 0.05
+diameters:
+- 32
+instances:
+  master_seed: 20261126
+  max_attempts: 20
+  eval_check_states: 20
+  eval_min_share: 0.6
+seeds:
+  first: 0
+  n: 120
+arms:
+- A4_full_route_1s
+- A5_matched_count_1s
+- A3_goal_adjacent_m0
+- A4_full_route_m0
+- A5_matched_count
+required_arms:
+- A4_full_route_1s
+- A5_matched_count_1s
+- A3_goal_adjacent_m0
+- A4_full_route_m0
+- A5_matched_count
+model:
+  n_layers: 2
+train:
+  n_iterations: 100
+  episodes_per_iteration: 200
+  grad_steps_per_episode: 4
+  batch_size: 64
+  hidden_dim: 64
+  lr: 0.0001
+  gamma: 0.99
+  target_update_interval: 100
+  epsilon_start: 0.4
+  epsilon_end: 0.05
+  epsilon_decay_iterations: 10
+  expert_ratio: 0.3
+  expert_fill: true
+  pre_seed_n_states: 3
+  pre_seed_k_paths: 3
+  oracle_pool: classical_only
+  her_k: 4
+  n_pretrain: 1000
+reward:
+  mask_visited: true
+  beta: 5.0
+  calib_paths: 25
+  calib_rng_seed: 7
+eval:
+  budgets:
+  - 300
+  - 1000
+  primary_budget: 300
+  n_heldout_starts: 40
+  heldout_band:
+  - 0.5
+  - 1.0
+  max_eval_redraws: 20
+  checkpoint_every: 1
+  primary_window: 10
+device: cpu
+runtime:
+  threads_per_run: 1
+  workers: 31
+profiles:
+  dev:
+    instances_file: results/stage_b_f2_bench/instances.json
+    master_seed: 99991126
+    seed_indices:
+    - 0
+    - 1
+save:
+  final_weights: true

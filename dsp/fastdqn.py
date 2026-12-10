@@ -30,6 +30,7 @@ import torch.nn.functional as F
 
 import dsp  # noqa: F401  (sys.path set-up)
 from qwarm.agents.gnn_dqn import GNNDQN, QHead
+from dsp.encoders import ENCODERS, GINEncoder, SharedSAGEEncoder, narrow_width
 from qwarm.utils.device import assert_on
 
 
@@ -84,7 +85,7 @@ GOAL_MARKERS = (None, "on", "zero")
 
 class FastGNNDQN(GNNDQN):
     def __init__(self, *args, n_layers: int = 2, goal_marker: str | None = None,
-                 marker_goal: str | None = None, **kwargs) -> None:
+                 marker_goal: str | None = None, encoder: str = "sage", **kwargs) -> None:
         # Amendment 11: an optional fifth node-feature column. "on": 1 at marker_goal, 0 elsewhere;
         # "zero": 0 everywhere (the control, same input shape, so the same initial weights for a
         # seed). None (every earlier design): the 4 thesis features, unchanged.
@@ -95,24 +96,52 @@ class FastGNNDQN(GNNDQN):
             raise ValueError("goal_marker needs node_in_dim = 5 and marker_goal")
         if goal_marker is None and marker_goal is not None:
             raise ValueError("marker_goal without goal_marker")
+        # Paper 1 (dsp/encoders.py): encoder kind. "sage" (default) is every earlier unit's path.
+        if encoder not in ENCODERS:
+            raise ValueError(f"encoder {encoder!r}: one of {ENCODERS}")
+        self.encoder_kind = encoder
         self.goal_marker, self.marker_goal = goal_marker, marker_goal
         super().__init__(*args, **kwargs)
         # Keyed on the Data object itself (a held reference), not id(): ids are reused after GC.
         self._nbr_cache_data = None
         self._nbr_lists: list[list[int]] | None = None
         self.n_layers = int(n_layers)
-        if self.n_layers != 2:              # the thesis encoder (2 layers) is kept untouched
-            self._rebuild_networks(kwargs.get("node_in_dim", args[0] if args else 4),
-                                   kwargs.get("lr", 1e-4), kwargs.get("seed", 0))
+        self.base_hidden_dim = self.hidden_dim
+        if self.encoder_kind == "sage":
+            if self.n_layers != 2:          # the thesis encoder (2 layers) is kept untouched
+                self._rebuild_networks(kwargs.get("node_in_dim", args[0] if args else 4),
+                                       kwargs.get("lr", 1e-4), kwargs.get("seed", 0))
+        else:
+            self._build_alt_encoder(kwargs.get("node_in_dim", args[0] if args else 4),
+                                    kwargs.get("lr", 1e-4), kwargs.get("seed", 0))
 
-    def _rebuild_networks(self, node_in_dim: int, lr: float, seed: int) -> None:
+    def _build_alt_encoder(self, node_in_dim: int, lr: float, seed: int) -> None:
+        """A non-default encoder kind (dsp/encoders.py). "sage_narrow" sets the width and goes
+        through _rebuild_networks (at n_layers = 2 the width is hidden_dim and nothing is
+        rebuilt: the default agent); "sage_shared" and "gin" rebuild at hidden_dim."""
+        kind = self.encoder_kind
+        if kind == "sage_narrow":
+            self.hidden_dim = narrow_width(node_in_dim, self.base_hidden_dim, self.n_layers,
+                                           self.goal_relative)
+            if self.n_layers != 2 or self.hidden_dim != self.base_hidden_dim:
+                self._rebuild_networks(node_in_dim, lr, seed)
+            return
+        cls = {"sage_shared": SharedSAGEEncoder, "gin": GINEncoder}[kind]
+        self._rebuild_networks(node_in_dim, lr, seed,
+                               make_encoder=lambda: cls(node_in_dim, self.hidden_dim, self.n_layers))
+
+    def _rebuild_networks(self, node_in_dim: int, lr: float, seed: int, make_encoder=None) -> None:
         """Networks, optimiser and targets as GNNDQN.__init__ builds them, re-seeded the same
-        way, with a DeepSAGEEncoder of self.n_layers layers in place of the thesis encoder."""
+        way, with a DeepSAGEEncoder of self.n_layers layers in place of the thesis encoder
+        (or make_encoder(), built at the same point, for a non-default encoder kind)."""
         import copy
         from qwarm.utils.compile import maybe_compile
         from qwarm.utils.seeding import set_global_seed
         set_global_seed(seed)
-        self._encoder_raw = DeepSAGEEncoder(node_in_dim, self.hidden_dim, self.n_layers).to(self.device)
+        if make_encoder is None:
+            self._encoder_raw = DeepSAGEEncoder(node_in_dim, self.hidden_dim, self.n_layers).to(self.device)
+        else:
+            self._encoder_raw = make_encoder().to(self.device)
         self._q_head_raw = QHead(self.hidden_dim, goal_relative=self.goal_relative).to(self.device)
         self.optimizer = torch.optim.AdamW(
             list(self._encoder_raw.parameters()) + list(self._q_head_raw.parameters()),

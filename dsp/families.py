@@ -137,7 +137,12 @@ def rgg_base(seed_seq: list[int], mean_degree: float, side: float) -> tuple[np.n
 
 # ---------------------------------------------------------------- F3
 def load_place(geonameid: str) -> dict:
-    return json.load(open(ROOT / "data" / "f3" / "places" / f"{geonameid}.json", encoding="utf-8"))
+    """data/f3/places/ first (every registered place); else data/f3/places_paper1/ (paper 1's
+    extension of the walk, scripts/f3_extend_places.py), so registered places read as before."""
+    p = ROOT / "data" / "f3" / "places" / f"{geonameid}.json"
+    if not p.exists():
+        p = ROOT / "data" / "f3" / "places_paper1" / f"{geonameid}.json"
+    return json.load(open(p, encoding="utf-8"))
 
 
 def place_centres(place: dict, k: int) -> list[int]:
