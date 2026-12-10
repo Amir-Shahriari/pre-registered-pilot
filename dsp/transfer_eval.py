@@ -104,6 +104,28 @@ def target_states(c: dict, inst: dict, n_states: int, n_starts: int, band, max_t
     raise RuntimeError(f"target seed {inst['seed_index']}: {len(out)} usable states in {max_tries}")
 
 
+def graph_fingerprint(inst: dict) -> str:
+    """SHA-256 of an instance's base graph (node coordinates and edges, canonical JSON)."""
+    import hashlib
+    g = inst["graph"]
+    return hashlib.sha256(json.dumps({"coords": g["coords"], "edges": g["edges"]}, sort_keys=True).encode()).hexdigest()
+
+
+def overlap_check(targets: list[dict], files: list[str]) -> dict:
+    """Amendment 14 condition: no target may be an instance any unit trained on. Compares every
+    target's base-graph fingerprint (and, for F3, its geonameid) with every instance in `files`."""
+    tfp = {graph_fingerprint(t): int(t["seed_index"]) for t in targets}
+    tgid = {t["geonameid"] for t in targets if "geonameid" in t}
+    hits, n = [], 0
+    for f in files:
+        for inst in json.loads((ROOT / f).read_text())["instances"]:
+            n += 1
+            if graph_fingerprint(inst) in tfp or inst.get("geonameid") in tgid:
+                hits.append({"file": f, "seed_index": inst["seed_index"], "target": tfp.get(graph_fingerprint(inst)),
+                             "geonameid": inst.get("geonameid")})
+    return {"files": files, "instances_compared": n, "overlaps": hits}
+
+
 # ---------------------------------------------------------------- agents
 def load_agent(weights_path: pathlib.Path):
     import torch
@@ -205,8 +227,13 @@ def main() -> None:
             if p.exists():
                 raise SystemExit(f"{p} exists; targets are built once")
             insts, log = build_targets(spec)
+            ov = overlap_check(insts, list(spec.get("exclude_instances", [])))
+            if ov["overlaps"]:
+                raise SystemExit(f"{fam}: targets overlap trained instances: {ov['overlaps'][:3]}")
+            print(f"{fam}: no overlap with {ov['instances_compared']} instances in {len(ov['files'])} files", flush=True)
             p.parent.mkdir(parents=True, exist_ok=True)
-            p.write_bytes(json.dumps({"instances": insts, "place_log": log, "git_commit": stack.git_commit(),
+            p.write_bytes(json.dumps({"instances": insts, "place_log": log, "overlap_check": ov,
+                                      "git_commit": stack.git_commit(),
                                       "git_dirty": stack.git_dirty()}, indent=1).encode())
             print(f"{fam}: {len(insts)} targets -> {p.relative_to(ROOT).as_posix()}", flush=True)
         return

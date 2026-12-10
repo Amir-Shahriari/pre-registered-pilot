@@ -137,3 +137,13 @@ def test_e7_aggregates_rows():
     u = A.e7(rows, {"cells": {}})["units"]["E9|d32|A4_full_route"]
     assert u == {"n": 2, "train_s": 15.0, "astar_calls": 6.0, "stored_transitions": 200.0,
                  "median_route_cost_ratio": 1.5, "reach": pytest.approx(0.6)}
+
+
+def test_overlap_check_detects_trained_instances():
+    from dsp.transfer_eval import overlap_check
+    f = "results/stage_b_f2/instances.json"
+    insts = json.loads((ROOT / f).read_text())["instances"][:2]
+    assert len(overlap_check(insts, [f])["overlaps"]) >= 2
+    f3 = json.loads((ROOT / "results/stage_b_f3/instances.json").read_text())["instances"][:1]
+    other = {**f3[0], "graph": {"coords": [[0, 0]], "edges": []}}          # same place, different ball
+    assert overlap_check([other], ["results/stage_b_f3/instances.json"])["overlaps"]

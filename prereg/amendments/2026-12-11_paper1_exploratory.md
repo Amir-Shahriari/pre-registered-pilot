@@ -30,6 +30,8 @@
 
 ## Departures from the spec (implementation facts)
 
+The investigator approved departures 1 and 2 on 2026-12-10, before any amendment 13 outcome was read.
+
 1. **E5 F3 sources, training seed 2 only.** The spec named every amendment 13 F3 d = 32 A3/A4 unit,
    both training seeds. Training seed 1's A3 and A4 are stage B units, which predate
    `save.final_weights` (amendment 10) and have no weights. The sources are therefore the 60 A3 and
@@ -85,6 +87,13 @@
     - **F3:** the 60 held-out places at d = 32 under stage B's acceptance rule, target j at
       `seed_index` 1000 + j.
     - **F2:** new F2 d = 32 instances at seeds 370–429.
+    - **No target is an instance any unit trained on, in any registration.** `dsp.transfer_eval
+      targets` fingerprints each target's base graph (node coordinates and edges, SHA-256). It
+      compares the fingerprints with every instance in every F2 or F3 instance file a registration
+      trains on, comparing geonameids too for F3. The F2 files are stage B, amendments 8, 10 and 12,
+      and amendment 14's E2–E4. The F3 files are stage B, the thesis-rate arm, amendment 12 and
+      amendment 13's d24. Any overlap stops the build. The comparison is recorded in the targets file
+      (`overlap_check`) and reported.
   - **Queries per (agent, target):** 10 perturbation states of the target's own stream × 40
     held-out starts, using the target's goal. Budget 300 is primary and 1000 secondary.
   - States and starts depend only on the target, so every agent sees the same queries.
@@ -129,6 +138,13 @@ widens only for paper1 configs.
 - every training config through `dsp.run`;
 - the transfer pipeline (8 agents, 3 targets each, 400 queries per target);
 - the cost benchmark on every cell.
+
+## 3a. Checks after the merge (filled in before registration)
+
+- Full test suite: (to be filled in).
+- Reproduction check, six registered units: (to be filled in).
+- Amendment 13's units accepted under this registration: (to be filled in).
+- E5 target overlap check: (to be filled in from the targets files).
 
 ## 4. Analyses (descriptive; `dsp/paper1_a14.py`)
 
@@ -219,8 +235,17 @@ These figures use the dev benchmark (code report §8) and amendment 12's pilot c
 
 ## 8. Run order
 
-1. **Merge:** after amendment 13's units and analysis are committed on `paper1-code`, merge this
-   work (branch `paper1-a14-wip`), run the full test suite, and commit. Never push.
+1. **Merge and check:** after amendment 13's units and analysis are committed on `paper1-code`,
+   merge this work (branch `paper1-a14-wip`) and commit. Never push. Then, before registering, check
+   and record in section 3a:
+   - **the full test suite;**
+   - **the reproduction check:** the six registered units of amendment 13 §3a (stage B F2 d32 seed 0
+     A3/A4, amendment 8 F2 L = 4 d32 seed 0 A3/A4, stage B F3 d32 seed 0 A4/A5) rerun with the merged
+     code, identical apart from timing. The merge changes `dsp/encoders.py`, `dsp/fastdqn.py` and
+     `dsp/arms.py`, which amendment 13 registered;
+   - **acceptance:** amendment 13's units are still accepted by `dsp.report.check_units` under the
+     extended registration, through a new `accepted_prior.yaml` entry for amendment 13's
+     registration commit.
 2. **Build the instances from a clean tree:**
    - `python -m dsp.run instances --config <config>` for `paper1_e2_gin_f1`, `paper1_e2_gin_f2`,
      `paper1_e3_base_f2` and `paper1_e4_r010_f2`;
@@ -229,7 +254,9 @@ These figures use the dev benchmark (code report §8) and amendment 12's pilot c
 3. **Register:**
    - add this document, the code, the configs, the instance and target files, and amendment 13's
      unit manifests (`units.sha256`) read here to `prereg/SHA256SUMS`;
-   - extend `prereg/accepted_prior.yaml` by exactly the files whose hash differs;
+   - extend `prereg/accepted_prior.yaml` by exactly the files whose hash differs: the existing
+     c82d53b entry, plus a new entry for amendment 13's registration commit covering its six
+     configs;
    - commit "Register amendment 14".
 4. **Run blind**, under `scripts/keep_awake.py`, inspecting no outcome until every step has
    finished:

@@ -23,6 +23,11 @@ families:
     n_targets: 60
     target_seed_first: 1000
     diameter: 32
+    exclude_instances:   # every F3 instance file any registration trains on (places and graphs compared)
+    - results/stage_b_f3/instances.json
+    - results/stage_b_f3_thesis/instances.json
+    - results/baselines_pilot_f3/instances.json
+    - results/paper1_roads_d24/instances.json
     sources:
     - results: results/paper1_t12_f3_s2
       first: 300
@@ -34,6 +39,14 @@ families:
     n_targets: 60
     target_seed_first: 370
     diameter: 32
+    exclude_instances:   # every F2 instance file any registration trains on (graphs compared)
+    - results/stage_b_f2/instances.json
+    - results/followup_depth_f2/instances.json
+    - results/followup_embed_f2/instances.json
+    - results/baselines_pilot_f2/instances.json
+    - results/paper1_e2_gin_f2/instances.json
+    - results/paper1_e3_base_f2/instances.json
+    - results/paper1_e4_r010_f2/instances.json
     sources:
     - results: results/followup_embed_f2_L2
       first: 120
@@ -51,6 +64,7 @@ profiles:
     F3:
       n_targets: 3
       diameter: 16
+      exclude_instances: [results/stage_b_f3/instances.json]
       sources:
       - results: results/baselines_pilot_f3
         first: 200
@@ -59,6 +73,7 @@ profiles:
     F2:
       n_targets: 3
       master_seed: 99991126
+      exclude_instances: [results/stage_b_f2_bench/instances.json, results/stage_b_f2/instances.json]
       sources:
       - results: results/baselines_pilot_f2
         first: 180
