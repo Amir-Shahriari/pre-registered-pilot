@@ -1,0 +1,110 @@
+# Amendment 14 (prereg/amendments/2026-12-11_paper1_exploratory.md), EXPLORATORY and descriptive.
+# Everything that builds, trains and evaluates a unit is configs/stage_b_f2.yaml's unless listed here.
+# E3: HER (A1_her), RLPD-style A3 (B1), RLPD-style A4 (B2) and JSRL (B3), F2 d = 16 and 32 (480 units).
+# baselines: amendment 12's registered settings, unchanged (configs/baselines_pilot_f2.yaml).
+# Seeds: new F2 instances and training seeds 250-309 (F2 used 0-189 at d32, 0-59 at d16).
+
+name: demo_signal_pilot_paper1_e3_base_f2
+family: F2
+results_dir: paper1_e3_base_f2
+rgg:
+  mean_degree: 6.0
+  side: 140.0
+weights:
+  max_distance: 30.0
+  max_time: 15.0
+  deactivate_prob: 0.15
+  node_deactivate_prob: 0.05
+diameters:
+- 16
+- 32
+instances:
+  master_seed: 20261126
+  max_attempts: 20
+  eval_check_states: 20
+  eval_min_share: 0.6
+seeds:
+  first: 250
+  n: 60
+arms:
+- A1_her
+- B1_rlpd_goal_entering
+- B2_rlpd_full_route
+- B3_jsrl
+model:
+  n_layers: 2
+train:
+  n_iterations: 100
+  episodes_per_iteration: 200
+  grad_steps_per_episode: 4
+  batch_size: 64
+  hidden_dim: 64
+  lr: 0.0001
+  gamma: 0.99
+  target_update_interval: 100
+  epsilon_start: 0.4
+  epsilon_end: 0.05
+  epsilon_decay_iterations: 10
+  expert_ratio: 0.3
+  expert_fill: true
+  pre_seed_n_states: 3
+  pre_seed_k_paths: 3
+  oracle_pool: classical_only
+  her_k: 4
+  n_pretrain: 1000
+reward:
+  mask_visited: true
+  beta: 5.0
+  calib_paths: 25
+  calib_rng_seed: 7
+eval:
+  budgets:
+  - 300
+  - 1000
+  primary_budget: 300
+  n_heldout_starts: 40
+  heldout_band:
+  - 0.5
+  - 1.0
+  max_eval_redraws: 20
+  checkpoint_every: 1
+  primary_window: 10
+device: cpu
+runtime:
+  threads_per_run: 1
+  workers: 31
+profiles:
+  smoke:
+    instances_file: results/stage_b_f2_bench/instances.json
+    master_seed: 99991126
+    seed_indices:
+    - 0
+    n_iterations: 2
+    episodes_per_iteration: 10
+  dev:
+    instances_file: results/stage_b_f2_bench/instances.json
+    master_seed: 99991126
+    seed_indices:
+    - 0
+    - 1
+baselines:
+  rlpd:
+    offline_ratio: 0.5
+    ensemble_size: 10
+    target_subset: 1
+    utd_multiplier: 1.5
+    layer_norm: true
+  jsrl:
+    n_stages: 10
+    ma_horizon: 5
+    tolerance: 0.05
+    eval_episodes: 1
+    h1_states: 10
+design: paper1
+required_arms:
+- A1_her
+- B1_rlpd_goal_entering
+- B2_rlpd_full_route
+- B3_jsrl
+save:
+  final_weights: true

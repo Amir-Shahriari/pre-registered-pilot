@@ -148,14 +148,14 @@ def check_config(cfg: dict) -> None:
             raise ValueError(f"model.goal_marker {marker!r}: 'on' or 'zero', marker_followup design only")
         if set(cfg["arms"]) - {"A3_goal_adjacent", "A4_full_route"}:
             raise ValueError("goal_marker: arms A3 and A4 only (one goal per instance)")
-    if set(cfg["arms"]) & set(BASELINE_ARMS) and design != "baselines_pilot":
-        raise ValueError("arms B1-B3: baselines_pilot design only")
+    if set(cfg["arms"]) & set(BASELINE_ARMS) and design not in ("baselines_pilot", "paper1"):
+        raise ValueError("arms B1-B3: baselines_pilot and paper1 designs only")   # paper1: amendment 14 E3
     if design == "baselines_pilot" and marker is not None:
         raise ValueError("baselines_pilot: no goal marker")
     if set(cfg["arms"]) & set(PAPER1_ARMS) and design != "paper1":
         raise ValueError("arms A4-1s, A5-1s, A3-m0, A4-m0: paper1 design only")
-    if design == "paper1" and (marker is not None or set(cfg["arms"]) & set(BASELINE_ARMS)):
-        raise ValueError("paper1: no goal marker, no B arms")
+    if design == "paper1" and marker is not None:
+        raise ValueError("paper1: no goal marker")
     enc = cfg.get("model", {}).get("encoder")
     if enc is not None:
         from dsp.encoders import ENCODERS

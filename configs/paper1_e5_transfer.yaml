@@ -1,0 +1,66 @@
+# Amendment 14 (prereg/amendments/2026-12-11_paper1_exploratory.md), E5 zero-shot transfer, EXPLORATORY.
+# Inference only (dsp/transfer_eval.py): saved agents are loaded and evaluated; nothing is trained.
+# F3 sources: amendment 13's F3 d = 32 A3 and A4 units with saved weights, training seed 2 (s300-s359,
+#   configs/paper1_t12_f3_s2.yaml). Training seed 1's A3/A4 are stage B units, which saved no weights.
+# F3 targets: the 60 new places (data/f3/places_paper1, walk positions 283-838), never trained on by any
+#   unit, at d = 32 with stage B's acceptance rule; target j has seed_index 1000 + j.
+# F2 sources: amendment 10's F2 d = 32 L = 2 A3 and A4 units (s120-s179, configs/followup_embed_f2_L2.yaml),
+#   the registered default-setting F2 units with saved weights (amendment 13's F2 A3/A4 are stage B and
+#   amendment 8 units, which saved none).
+# F2 targets: new F2 d = 32 instances at seed indices 370-429 (F2 d32 used 0-189; amendment 14 E2-E4 use
+#   190-369), never trained on.
+# Evaluation: 10 perturbation states x 40 held-out starts per (agent, target), the target's own goal,
+#   budget 300 primary (1000 secondary), band [0.5, 1.0] as every registered unit.
+
+name: demo_signal_pilot_paper1_e5_transfer
+design: paper1_transfer
+results_dir: paper1_e5
+families:
+  F3:
+    family: F3
+    target_config: configs/stage_b_f3.yaml
+    target_places: data/f3/places_paper1/acceptance_d24_32.json
+    n_targets: 60
+    target_seed_first: 1000
+    diameter: 32
+    sources:
+    - results: results/paper1_t12_f3_s2
+      first: 300
+      n: 60
+      arms: [A3_goal_adjacent, A4_full_route]
+  F2:
+    family: F2
+    target_config: configs/stage_b_f2.yaml
+    n_targets: 60
+    target_seed_first: 370
+    diameter: 32
+    sources:
+    - results: results/followup_embed_f2_L2
+      first: 120
+      n: 60
+      arms: [A3_goal_adjacent, A4_full_route]
+eval:
+  n_states: 10
+  n_starts: 40
+  band: [0.5, 1.0]
+  max_state_tries: 50
+  budgets: [300, 1000]
+  primary_budget: 300
+profiles:
+  smoke:                 # pipeline check: dev-free sources (amendment 12 pilot units), 3 targets, never analysed
+    F3:
+      n_targets: 3
+      diameter: 16
+      sources:
+      - results: results/baselines_pilot_f3
+        first: 200
+        n: 2
+        arms: [A3_goal_adjacent, A4_full_route]
+    F2:
+      n_targets: 3
+      master_seed: 99991126
+      sources:
+      - results: results/baselines_pilot_f2
+        first: 180
+        n: 2
+        arms: [A3_goal_adjacent, A4_full_route]

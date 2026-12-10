@@ -1,4 +1,4 @@
-# Paper 1 (amendment 14 DRAFT, NOT REGISTERED; paper1-code sprint 2026-12-10). EXPLORATORY matched depth: parameter-matched narrow SAGE encoder at L = 4 (dsp/encoders.py), A3 and A4 on amendment 8's F2 d = 32 instances, seeds 0-119.
+# Amendment 14 (prereg/amendments/2026-12-11_paper1_exploratory.md), E1 EXPLORATORY matched depth: parameter-matched narrow SAGE encoder at L = 4 (dsp/encoders.py), A3 and A4 on amendment 8's F2 d = 32 instances, seeds 0-119.
 # Everything that builds, trains and evaluates a unit is configs/followup_depth_f2_L2.yaml's unless listed here.
 # Seeds: DELIBERATELY REUSES amendment 8's F2 d = 32 instances and training seeds 0-119, so the narrow units
 # pair by seed with amendment 8's (and amendment 11's control) units at the same L. They do not avoid

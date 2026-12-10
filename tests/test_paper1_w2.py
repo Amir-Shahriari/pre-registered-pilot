@@ -91,7 +91,8 @@ def test_narrow_width_rule_and_counts(in_dim):
 def test_closed_form_counts_match_built_agents(kind, L):
     a = _agent(L, encoder=kind)
     pc = param_counts(a)
-    w = narrow_width(4, 64, L) if kind == "sage_narrow" else 64
+    from dsp.encoders import matched_width
+    w = narrow_width(4, 64, L) if kind == "sage_narrow" else matched_width("gin", 4, 64, L) if kind == "gin_matched" else 64
     assert a.hidden_dim == w
     assert pc == agent_param_count(kind, 4, w, L)
     row = next(r for r in width_table() if r["kind"] == kind and r["n_layers"] == L)
