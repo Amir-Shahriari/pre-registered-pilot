@@ -19,6 +19,9 @@
 # Amendment 12 (prereg/amendments/2026-12-06_baselines_pilot.md) extends it again: dsp/arms.py adds
 # arms B1-B3, allowed only in the baselines_pilot design and dispatched before any earlier arm's code
 # (amendment 8 units rerun identical).
+# Amendment 13 (prereg/amendments/2026-12-10_paper1_confirmatory.md) extends it again: dsp/arms.py, dsp/demos.py,
+# dsp/fastdqn.py, dsp/instances.py, dsp/run.py and dsp/families.py change only behind paper1 settings (four
+# registered units and two stage B F3 units rerun identical); the rest are new files.
 - commit: c82d53b
   sha256sums_sha256: 280a250a31e71c0382117817c191f2d63125d5f2f1d9f3196950dff1ca37a689
   configs:
@@ -104,3 +107,22 @@
     - configs/baselines_pilot_f3.yaml               # added: amendment 12 design
     - results/baselines_pilot_f2/instances.json     # added: amendment 12 F2 instances, seeds 180-189 (topology only)
     - results/baselines_pilot_f3/instances.json     # added: amendment 12 F3 instances, seed indices 200-209 (topology only)
+    - dsp/demos.py                                    # amendment 13: one-step labels only when a paper1 arm asks; default labels unchanged
+    - dsp/families.py                                 # amendment 13: load_place falls back to data/f3/places_paper1 for places not in data/f3/places
+    - prereg/amendments/2026-12-10_paper1_confirmatory.md  # added: amendment 13
+    - dsp/encoders.py                                 # added: amendment 13, alternative encoders (used only with model.encoder; no amendment 13 config sets it)
+    - dsp/dimacs.py                                   # added: amendment 13, DIMACS road graphs (DIMACS family only)
+    - dsp/paper1_analysis.py                          # added: amendment 13 statistics library
+    - dsp/paper1_a13.py                               # added: amendment 13 registered analysis
+    - scripts/dimacs_fetch.py                         # added: amendment 13, DIMACS download and checksums
+    - data/dimacs/manifest.json                       # added: amendment 13, DIMACS file checksums
+    - data/dimacs/DATA_SOURCES.md                     # added: amendment 13, DIMACS sources and terms
+    - configs/paper1_t12_f2.yaml                      # added: amendment 13 design
+    - configs/paper1_t12_f3_s1.yaml                   # added: amendment 13 design
+    - configs/paper1_t12_f3_s2.yaml                   # added: amendment 13 design
+    - configs/paper1_roads_d24.yaml                   # added: amendment 13 design
+    - configs/paper1_dimacs_ny.yaml                   # added: amendment 13 design
+    - configs/paper1_dimacs_bay.yaml                  # added: amendment 13 design
+    - results/paper1_roads_d24/instances.json         # added: amendment 13 F3 d24 instances on stage B's places (topology only)
+    - results/paper1_dimacs_ny/instances.json         # added: amendment 13 DIMACS NY instances (topology only)
+    - results/paper1_dimacs_bay/instances.json        # added: amendment 13 DIMACS BAY instances (topology only)
