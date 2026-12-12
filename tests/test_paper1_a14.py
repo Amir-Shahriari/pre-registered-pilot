@@ -134,9 +134,66 @@ def test_e7_aggregates_rows():
                                              "heldout_median_cost_ratio": 1.5, "heldout_reach_rate": 0.5},
                                          1: {"train_s": 20.0, "demo": {"routes": 7, "final_expert_pool": 300},
                                              "heldout_median_cost_ratio": None, "heldout_reach_rate": 0.7}}}}
-    u = A.e7(rows, {"cells": {}})["units"]["E9|d32|A4_full_route"]
-    assert u == {"n": 2, "train_s": 15.0, "astar_calls": 6.0, "stored_transitions": 200.0,
-                 "median_route_cost_ratio": 1.5, "reach": pytest.approx(0.6)}
+    # primary reach differs from the rows' final-evaluation heldout_reach_rate: E7 must use the primary one
+    reach = {"E9": {(32, "A4_full_route"): {0: 0.2, 1: 0.4}}}
+    u = A.e7(rows, {"cells": {}}, reach)["units"]["E9|d32|A4_full_route"]
+    assert u == {"n": 2, "source": "amendment 14", "train_s": 15.0, "train_s_median": 15.0, "astar_calls": 6.0,
+                 "stored_transitions": 200.0, "median_route_cost_ratio": 1.5, "reach": pytest.approx(0.3)}
+
+
+def test_e7_includes_registered_defaults_and_tolerates_old_rows():
+    rows = {"E9": {(32, "A3_goal_adjacent"): {0: {"train_s": 4.0, "demo": {"routes": 3, "final_expert_pool": 3}}}},
+            "default:stage_b_F2_d32": {(32, "A3_goal_adjacent"): {0: {"train_s": 6.0}, 1: {"train_s": 8.0}}}}
+    reach = {"E9": {(32, "A3_goal_adjacent"): {0: 0.5}},
+             "default:stage_b_F2_d32": {(32, "A3_goal_adjacent"): {0: 0.1, 1: 0.3}}}
+    doc = A.e7(rows, {"cells": {}}, reach, defaults={"default:stage_b_F2_d32"})
+    d = doc["units"]["default:stage_b_F2_d32|d32|A3_goal_adjacent"]
+    assert d["source"] == "registered default" and d["n"] == 2
+    assert d["reach"] == pytest.approx(0.2) and d["train_s"] == pytest.approx(7.0)
+    assert d["astar_calls"] is None and d["stored_transitions"] is None          # rows without a demo block
+    assert doc["units"]["E9|d32|A3_goal_adjacent"]["source"] == "amendment 14"
+    assert doc["reach_metric"].startswith("primary")
+
+
+def test_registered_rows_match_manifest_reach():
+    """E7's default rows come from the same manifest-verified units as their primary reach (stage B F2 d16)."""
+    from dsp.paper1_a13 import manifest_reach
+    m, D, arms, seeds = A.REG["stage_b_F2_d16"]
+    rows = A.registered_rows("stage_b_F2_d16")
+    reach = manifest_reach(m, D, arms, seeds)
+    assert set(rows) == {(D, a) for a in arms}
+    for a in arms:
+        assert set(rows[(D, a)]) == set(reach[a]) == set(seeds)
+        for s in seeds:
+            r = rows[(D, a)][s]
+            assert r["arm"] == a and "train_s" in r
+
+
+def test_e6_saves_one_row_per_ball(tmp_path, monkeypatch):
+    rng = np.random.default_rng(0)
+    fake = {}
+    for R in ("NY", "BAY"):
+        insts = [{"seed_index": s, "target_diameter": D,
+                  "covariates": {"deg4_share": float(rng.random()), "right_angle_share": float(rng.random())}}
+                 for D in (16, 32) for s in range(120)]
+        p = tmp_path / f"{R}.json"
+        p.write_text(json.dumps({"instances": insts}))
+        fake[R] = str(p)
+    reach = {(m, D): {arm: {s: (float(rng.random()), {}) for s in range(120)} for arm in (A.A3, A.A4)}
+             for m, D in A.A13_T5.values()}
+    monkeypatch.setattr(A, "A13_T5_INSTANCES", fake)
+    monkeypatch.setattr(A, "manifest_reach", lambda m, D, arms, seeds: reach[(m, D)])
+    monkeypatch.setattr(A, "_spearman_boot", lambda x, y, strata=None, **k: {"rho": 0.0, "ci95": [0.0, 0.0]})
+    doc, pooled = A.e6()
+    balls = doc["balls"]
+    assert len(balls) == 4 * 120
+    assert {(b["region"], b["d"]) for b in balls} == {(R, D) for R in ("NY", "BAY") for D in (16, 32)}
+    b = next(x for x in balls if x["region"] == "BAY" and x["d"] == 32 and x["ball"] == 7)
+    m, D = A.A13_T5["BAY32"]
+    assert b["reach_A3"] == reach[(m, D)][A.A3][7][0] and b["reach_A4"] == reach[(m, D)][A.A4][7][0]
+    assert b["delta"] == pytest.approx(b["reach_A4"] - b["reach_A3"])
+    assert set(b) == {"region", "d", "ball", "reach_A3", "reach_A4", "delta", "deg4_share", "right_angle_share"}
+    json.dumps(doc)                                                               # serialisable into analysis.json
 
 
 def test_overlap_check_detects_trained_instances():

@@ -191,12 +191,25 @@ widens only for paper1 configs.
 - pooled across regions per d, with region as a stratum: ranks are taken within region and the
   bootstrap resamples within region;
 - one figure (`reports/figures/a14_e6_dimacs_structure.png`): binned Δ against right-angle share, by
-  region.
+  region;
+- one row per ball saved in `analysis.json` under `e6.balls`: region, d, ball, A3 and A4 reach (primary
+  metric), Δ, `deg4_share` and `right_angle_share` (480 rows), so that the paper's structure figure can
+  plot balls and covariate values rather than only quartiles (investigator decision, 2026-12-11).
 
 The report states that Δ per ball comes from one seed, and that this analysis was planned on
 2026-12-09, before amendment 13 ran.
 
-**E7, per arm and cell (amendment 14's units):**
+**E7, per arm and cell (amendment 14's units, and the default-setting A3/A4 units of every registered
+cell this amendment reads: stage A F1 d32; stage B F2 d16 and d32, F3 d16 and d32; amendment 8 F2 L = 2;
+amendment 10 F2 L = 2; amendment 13 F3 d32 training seed 2; each labelled "registered default"):**
+- reach is the **primary metric**, mean held-out reach over the last 10 iterations, as in every other
+  analysis (not the final evaluation's `heldout_reach_rate`);
+- a field that an older registered row does not record (no `demo` block) is left out, and reported as
+  missing rather than zero. Training wall times of different registrations were measured under different
+  machine loads (amendment 12's pause; amendment 13's interruptions on 2026-12-11), so the median is
+  reported beside the mean and cross-registration timing is descriptive only;
+- (investigator decision, 2026-12-11: E7 uses the primary metric and includes the default runs wherever
+  saved records exist);
 - training wall time;
 - A* calls (demonstration routes; generation time = calls × the cell's A* time per query);
 - stored demonstration transitions;

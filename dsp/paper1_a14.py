@@ -16,9 +16,13 @@ E5 transfer        per agent: mean reach over held-out targets; per arm with 95%
                    (paired by source seed); transfer / in-instance reach.
 E6 DIMACS          amendment 13's T5 units: per-ball Delta against deg4_share and right_angle_share;
                    Spearman with a ball bootstrap (seed BOOT_SEED), quartile means, pooled over regions
-                   with region as a stratum; one figure.
+                   with region as a stratum; one figure. One row per ball (region, d, ball, A3 and A4
+                   reach, Delta, covariates) is saved under e6.balls.
 E7 cost            per arm and cell: training wall time, A* calls x A* time per call, stored
                    demonstration transitions, inference time per query, route cost ratio; one figure.
+                   Reach is the primary metric (P.primary_reach: mean held-out reach over the last
+                   primary_window iterations), as everywhere else. Covers amendment 14's units and the
+                   default-setting A3/A4 units of every registered cell in REG (source "registered default").
 
   python -m dsp.paper1_a14     (once, from a clean tree, after every unit, E5 agent and the E7 benchmark)
 """
@@ -105,6 +109,16 @@ def registered(key: str) -> dict[str, dict[int, float]]:
     m, D, arms, seeds = REG[key]
     r = manifest_reach(m, D, arms, seeds)
     return {a: {s: v for s, (v, _) in r[a].items()} for a in arms}
+
+
+def registered_rows(key: str) -> dict[tuple[int, str], dict[int, dict]]:
+    """{(D, arm): {seed: row}} for a REG cell's default-setting units (E7). manifest_reach first checks every
+    unit byte for byte against its manifest and as a clean L = 2 experiment unit."""
+    m, D, arms, seeds = REG[key]
+    manifest_reach(m, D, arms, seeds)
+    folder = (ROOT / m).parent
+    return {(D, a): {s: json.loads(report.unit_path(folder, D, s, a).read_text())["row"] for s in seeds}
+            for a in arms}
 
 
 def new_units(config: str, registered_rec: dict) -> tuple[dict, dict, dict]:
@@ -249,7 +263,8 @@ def e6() -> tuple[dict, dict]:
         inst = {int(i["seed_index"]): i for i in json.loads((ROOT / A13_T5_INSTANCES[R]).read_text())["instances"]
                 if int(i["target_diameter"]) == D}
         delta = {s: r[A4][s][0] - r[A3][s][0] for s in range(120)}
-        rows = [{"ball": s, "delta": delta[s], **{c: inst[s]["covariates"][c] for c in covs}} for s in range(120)]
+        rows = [{"region": R, "d": D, "ball": s, "reach_A3": r[A3][s][0], "reach_A4": r[A4][s][0],
+                 "delta": delta[s], **{c: inst[s]["covariates"][c] for c in covs}} for s in range(120)]
         res = {"n": 120, "mean_delta": mean_ci(delta.values())}
         for c in covs:
             x = [row[c] for row in rows]
@@ -260,8 +275,9 @@ def e6() -> tuple[dict, dict]:
                       "quartile_means": {int(b) + 1: mean_ci([y[i] for i in range(len(y)) if bins[i] == b]) for b in range(4)},
                       "quartile_edges": [float(v) for v in q]}
         per_cell[cell] = res
-        pooled.setdefault(D, []).extend([{**row, "region": R} for row in rows])
-    out = {"cells": per_cell, "pooled": {}}
+        pooled.setdefault(D, []).extend(rows)
+    out = {"cells": per_cell, "pooled": {},
+           "balls": [row for D in sorted(pooled) for row in pooled[D]]}       # one row per ball (E6 figure, paper)
     for D, rows in pooled.items():
         strata = [0 if row["region"] == "NY" else 1 for row in rows]
         out["pooled"][f"d{D}"] = {c: _spearman_boot([row[c] for row in rows], [row["delta"] for row in rows], strata)
@@ -269,21 +285,31 @@ def e6() -> tuple[dict, dict]:
     return out, pooled
 
 
-def e7(new_rows: dict, cost: dict) -> dict:
-    """Per (config cell, arm): means over units of wall time, A* calls, stored transitions, route cost ratio."""
+def _mean_or_none(v: list) -> float | None:
+    return float(np.mean(v)) if v else None
+
+
+def e7(rows: dict, cost: dict, reach: dict, defaults: frozenset | set = frozenset()) -> dict:
+    """Per (cell key, arm): means over units of wall time, A* calls, stored transitions, route cost ratio,
+    and the primary reach. rows and reach are {key: {(D, arm): {seed: row / primary reach}}}; keys in
+    `defaults` are registered default-setting units. A field a unit's row does not record (older rows
+    without a `demo` block) is left out of that mean; None when no unit records it."""
     out = {}
-    for key, by_cell in new_rows.items():
-        for (D, arm), rows in by_cell.items():
-            rr = list(rows.values())
-            demo = [r.get("demo") or {} for r in rr]
+    for key, by_cell in rows.items():
+        for (D, arm), units in by_cell.items():
+            rr = list(units.values())
+            demo = [r.get("demo") or {} for r in rr if "demo" in r]
             cr = [r["heldout_median_cost_ratio"] for r in rr if r.get("heldout_median_cost_ratio") is not None]
+            ts = [r["train_s"] for r in rr if r.get("train_s") is not None]
             out[f"{key}|d{D}|{arm}"] = {
-                "n": len(rr), "train_s": float(np.mean([r["train_s"] for r in rr])),
-                "astar_calls": float(np.mean([d.get("routes", 0) for d in demo])),
-                "stored_transitions": float(np.mean([d.get("final_expert_pool", d.get("kept_transitions", 0)) or 0 for d in demo])),
+                "n": len(rr), "source": "registered default" if key in defaults else "amendment 14",
+                "train_s": _mean_or_none(ts), "train_s_median": float(np.median(ts)) if ts else None,
+                "astar_calls": _mean_or_none([d.get("routes", 0) for d in demo]),
+                "stored_transitions": _mean_or_none([d.get("final_expert_pool", d.get("kept_transitions", 0)) or 0
+                                                     for d in demo]),
                 "median_route_cost_ratio": float(np.median(cr)) if cr else None,
-                "reach": float(np.mean([r["heldout_reach_rate"] for r in rr]))}
-    return {"units": out, "solvers": cost["cells"]}
+                "reach": float(np.mean([reach[key][(D, arm)][s] for s in units]))}
+    return {"units": out, "solvers": cost["cells"], "reach_metric": "primary (mean held-out reach, last primary_window iterations)"}
 
 
 # ---------------------------------------------------------------- figures and summary
@@ -310,11 +336,14 @@ def figures(doc: dict, e6_rows: dict) -> list[str]:
     names.append("a14_e6_dimacs_structure.png")
     u = doc["e7"]["units"]
     fig, axes = plt.subplots(1, 2, figsize=(9, 3.4), sharey=True)
-    for k, v in u.items():
-        axes[0].scatter(v["stored_transitions"], v["reach"], s=12)
-        axes[1].scatter(v["train_s"] / 60, v["reach"], s=12)
+    for src, mk in (("amendment 14", "o"), ("registered default", "s")):
+        vv = [v for v in u.values() if v.get("source", "amendment 14") == src]
+        a = [v for v in vv if v["stored_transitions"] is not None]
+        b = [v for v in vv if v["train_s"] is not None]
+        axes[0].scatter([v["stored_transitions"] for v in a], [v["reach"] for v in a], s=12, marker=mk, label=src)
+        axes[1].scatter([v["train_s"] / 60 for v in b], [v["reach"] for v in b], s=12, marker=mk, label=src)
     axes[0].set_xlabel("stored demonstration transitions"); axes[1].set_xlabel("training wall time (min)")
-    axes[0].set_ylabel("held-out reach (final evaluation)")
+    axes[0].set_ylabel("held-out reach (primary, last 10 iterations)"); axes[0].legend(frameon=False, fontsize=8)
     fig.tight_layout(); fig.savefig(FIG / "a14_e7_cost.png", dpi=150, bbox_inches="tight"); plt.close(fig)
     names.append("a14_e7_cost.png")
     return names
@@ -362,10 +391,13 @@ def run(registered_rec: dict, out_dir: pathlib.Path = OUT) -> dict:
         new[k], rows[k], checks[k] = new_units(c, registered_rec)
     cost = json.loads((ROOT / "results" / "paper1_e7" / "cost_bench.json").read_text())
     e6_doc, e6_rows = e6()
+    defaults = {f"default:{k}": registered_rows(k) for k in REG}
+    default_reach = {f"default:{k}": {(REG[k][1], a): v for a, v in reg[k].items()} for k in REG}
     doc = {"meta": {**_meta(registered_rec), "checks": checks, "configs": CONFIGS, "boot_seed": BOOT_SEED,
                     "margin_rule": "0.2 x earlier full-route reach of the cell, clamped to [0.05, 0.10]"},
            "e1": e1(new, reg), "e2": e2(new, reg), "e3": e3(new, rows, reg), "e4": e4(new, reg),
-           "e5": e5(registered_rec, reg), "e6": e6_doc, "e7": e7(rows, cost)}
+           "e5": e5(registered_rec, reg), "e6": e6_doc,
+           "e7": e7({**rows, **defaults}, cost, {**new, **default_reach}, defaults=set(defaults))}
     doc["meta"]["figures"] = figures(doc, e6_rows)
     out_dir.mkdir(parents=True, exist_ok=True)
     return _write(out_dir, doc, summary)
