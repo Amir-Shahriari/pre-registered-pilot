@@ -208,9 +208,8 @@ def test_new_arms_only_in_the_paper1_design():
     ok["arms"] = list(arms.PAPER1_ARMS) + ["A3_goal_adjacent", "A4_full_route", "A5_matched_count"]
     ok["required_arms"] = list(ok["arms"])
     arms.check_config(ok)
-    bad = copy.deepcopy(ok); bad["arms"] = bad["arms"] + ["B3_jsrl"]; bad["required_arms"] = list(bad["arms"])
-    with pytest.raises(ValueError):
-        arms.check_config(bad)
+    b3 = copy.deepcopy(ok); b3["arms"] = b3["arms"] + ["B3_jsrl"]; b3["required_arms"] = list(b3["arms"])
+    arms.check_config(b3)                       # amendment 14 (E3): B arms allowed in the paper1 design
     bad = copy.deepcopy(ok); bad["train"]["demo_labels"] = "mc"
     with pytest.raises(ValueError):
         arms.check_config(bad)

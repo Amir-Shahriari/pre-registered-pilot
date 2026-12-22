@@ -1,0 +1,1893 @@
+{
+ "mode": "smoke",
+ "row": {
+  "arm": "A3_goal_adjacent",
+  "seed": 1200,
+  "target_diameter": 16,
+  "diameter": 16,
+  "n_nodes": 71,
+  "family": "F3",
+  "n_layers": 2,
+  "heldout_reach_rate": 0.0,
+  "heldout_n": 40,
+  "heldout_median_cost_ratio": null,
+  "trained_query_reach_final_state": false,
+  "trained_query_reach_eval_state": false,
+  "final_state_digest": "cf6313ff901865f4637df287b8dcd1197f43c10d9917a812fe72b8684225505b",
+  "eval_state_digest": "bb9743754fcf0d05f851736dbe56ce97aebeb11c8fc1d49a312d70b1769aa53a",
+  "eval_state_redraws": 0,
+  "heldout": [
+   {
+    "start": "Node_6",
+    "goal": "Node_61",
+    "steps": 5,
+    "cost": null,
+    "dijkstra_cost": 193.65903461805206,
+    "dijkstra_hops": 9,
+    "solvable": true,
+    "reach_300": false,
+    "cost_ratio_300": null,
+    "reach_1000": false,
+    "cost_ratio_1000": null
+   },
+   {
+    "start": "Node_7",
+    "goal": "Node_61",
+    "steps": 2,
+    "cost": null,
+    "dijkstra_cost": 164.86177538894833,
+    "dijkstra_hops": 9,
+    "solvable": true,
+    "reach_300": false,
+    "cost_ratio_300": null,
+    "reach_1000": false,
+    "cost_ratio_1000": null
+   },
+   {
+    "start": "Node_8",
+    "goal": "Node_61",
+    "steps": 2,
+    "cost": null,
+    "dijkstra_cost": 353.31067578151743,
+    "dijkstra_hops": 19,
+    "solvable": true,
+    "reach_300": false,
+    "cost_ratio_300": null,
+    "reach_1000": false,
+    "cost_ratio_1000": null
+   },
+   {
+    "start": "Node_9",
+    "goal": "Node_61",
+    "steps": 2,
+    "cost": null,
+    "dijkstra_cost": 185.23564558100466,
+    "dijkstra_hops": 10,
+    "solvable": true,
+    "reach_300": false,
+    "cost_ratio_300": null,
+    "reach_1000": false,
+    "cost_ratio_1000": null
+   },
+   {
+    "start": "Node_11",
+    "goal": "Node_61",
+    "steps": 2,
+    "cost": null,
+    "dijkstra_cost": 234.7563921606935,
+    "dijkstra_hops": 12,
+    "solvable": true,
+    "reach_300": false,
+    "cost_ratio_300": null,
+    "reach_1000": false,
+    "cost_ratio_1000": null
+   },
+   {
+    "start": "Node_12",
+    "goal": "Node_61",
+    "steps": 5,
+    "cost": null,
+    "dijkstra_cost": 291.44806483890386,
+    "dijkstra_hops": 15,
+    "solvable": true,
+    "reach_300": false,
+    "cost_ratio_300": null,
+    "reach_1000": false,
+    "cost_ratio_1000": null
+   },
+   {
+    "start": "Node_13",
+    "goal": "Node_61",
+    "steps": 2,
+    "cost": null,
+    "dijkstra_cost": 294.33869280771233,
+    "dijkstra_hops": 14,
+    "solvable": true,
+    "reach_300": false,
+    "cost_ratio_300": null,
+    "reach_1000": false,
+    "cost_ratio_1000": null
+   },
+   {
+    "start": "Node_14",
+    "goal": "Node_61",
+    "steps": 1,
+    "cost": null,
+    "dijkstra_cost": 269.1201746755427,
+    "dijkstra_hops": 13,
+    "solvable": true,
+    "reach_300": false,
+    "cost_ratio_300": null,
+    "reach_1000": false,
+    "cost_ratio_1000": null
+   },
+   {
+    "start": "Node_15",
+    "goal": "Node_61",
+    "steps": 4,
+    "cost": null,
+    "dijkstra_cost": 275.5298584682652,
+    "dijkstra_hops": 14,
+    "solvable": true,
+    "reach_300": false,
+    "cost_ratio_300": null,
+    "reach_1000": false,
+    "cost_ratio_1000": null
+   },
+   {
+    "start": "Node_16",
+    "goal": "Node_61",
+    "steps": 6,
+    "cost": null,
+    "dijkstra_cost": 370.81731446448816,
+    "dijkstra_hops": 18,
+    "solvable": true,
+    "reach_300": false,
+    "cost_ratio_300": null,
+    "reach_1000": false,
+    "cost_ratio_1000": null
+   },
+   {
+    "start": "Node_18",
+    "goal": "Node_61",
+    "steps": 2,
+    "cost": null,
+    "dijkstra_cost": 314.0722908992832,
+    "dijkstra_hops": 16,
+    "solvable": true,
+    "reach_300": false,
+    "cost_ratio_300": null,
+    "reach_1000": false,
+    "cost_ratio_1000": null
+   },
+   {
+    "start": "Node_19",
+    "goal": "Node_61",
+    "steps": 5,
+    "cost": null,
+    "dijkstra_cost": 379.0485125146694,
+    "dijkstra_hops": 19,
+    "solvable": true,
+    "reach_300": false,
+    "cost_ratio_300": null,
+    "reach_1000": false,
+    "cost_ratio_1000": null
+   },
+   {
+    "start": "Node_20",
+    "goal": "Node_61",
+    "steps": 5,
+    "cost": null,
+    "dijkstra_cost": 379.3172644383763,
+    "dijkstra_hops": 19,
+    "solvable": true,
+    "reach_300": false,
+    "cost_ratio_300": null,
+    "reach_1000": false,
+    "cost_ratio_1000": null
+   },
+   {
+    "start": "Node_22",
+    "goal": "Node_61",
+    "steps": 7,
+    "cost": null,
+    "dijkstra_cost": 166.66693793499212,
+    "dijkstra_hops": 8,
+    "solvable": true,
+    "reach_300": false,
+    "cost_ratio_300": null,
+    "reach_1000": false,
+    "cost_ratio_1000": null
+   },
+   {
+    "start": "Node_23",
+    "goal": "Node_61",
+    "steps": 4,
+    "cost": null,
+    "dijkstra_cost": 340.05303420056873,
+    "dijkstra_hops": 18,
+    "solvable": true,
+    "reach_300": false,
+    "cost_ratio_300": null,
+    "reach_1000": false,
+    "cost_ratio_1000": null
+   },
+   {
+    "start": "Node_24",
+    "goal": "Node_61",
+    "steps": 3,
+    "cost": null,
+    "dijkstra_cost": 408.4017411524275,
+    "dijkstra_hops": 21,
+    "solvable": true,
+    "reach_300": false,
+    "cost_ratio_300": null,
+    "reach_1000": false,
+    "cost_ratio_1000": null
+   },
+   {
+    "start": "Node_25",
+    "goal": "Node_61",
+    "steps": 3,
+    "cost": null,
+    "dijkstra_cost": 408.7076507427286,
+    "dijkstra_hops": 20,
+    "solvable": true,
+    "reach_300": false,
+    "cost_ratio_300": null,
+    "reach_1000": false,
+    "cost_ratio_1000": null
+   },
+   {
+    "start": "Node_26",
+    "goal": "Node_61",
+    "steps": 2,
+    "cost": null,
+    "dijkstra_cost": 391.9701371476529,
+    "dijkstra_hops": 20,
+    "solvable": true,
+    "reach_300": false,
+    "cost_ratio_300": null,
+    "reach_1000": false,
+    "cost_ratio_1000": null
+   },
+   {
+    "start": "Node_27",
+    "goal": "Node_61",
+    "steps": 1,
+    "cost": null,
+    "dijkstra_cost": 368.09928470612925,
+    "dijkstra_hops": 19,
+    "solvable": true,
+    "reach_300": false,
+    "cost_ratio_300": null,
+    "reach_1000": false,
+    "cost_ratio_1000": null
+   },
+   {
+    "start": "Node_28",
+    "goal": "Node_61",
+    "steps": 9,
+    "cost": null,
+    "dijkstra_cost": 388.10936738596484,
+    "dijkstra_hops": 20,
+    "solvable": true,
+    "reach_300": false,
+    "cost_ratio_300": null,
+    "reach_1000": false,
+    "cost_ratio_1000": null
+   },
+   {
+    "start": "Node_29",
+    "goal": "Node_61",
+    "steps": 6,
+    "cost": null,
+    "dijkstra_cost": 364.2935931860202,
+    "dijkstra_hops": 20,
+    "solvable": true,
+    "reach_300": false,
+    "cost_ratio_300": null,
+    "reach_1000": false,
+    "cost_ratio_1000": null
+   },
+   {
+    "start": "Node_31",
+    "goal": "Node_61",
+    "steps": 7,
+    "cost": null,
+    "dijkstra_cost": 370.7756883829064,
+    "dijkstra_hops": 21,
+    "solvable": true,
+    "reach_300": false,
+    "cost_ratio_300": null,
+    "reach_1000": false,
+    "cost_ratio_1000": null
+   },
+   {
+    "start": "Node_35",
+    "goal": "Node_61",
+    "steps": 1,
+    "cost": null,
+    "dijkstra_cost": 172.20739953843608,
+    "dijkstra_hops": 8,
+    "solvable": true,
+    "reach_300": false,
+    "cost_ratio_300": null,
+    "reach_1000": false,
+    "cost_ratio_1000": null
+   },
+   {
+    "start": "Node_36",
+    "goal": "Node_61",
+    "steps": 1,
+    "cost": null,
+    "dijkstra_cost": 190.42478669295653,
+    "dijkstra_hops": 9,
+    "solvable": true,
+    "reach_300": false,
+    "cost_ratio_300": null,
+    "reach_1000": false,
+    "cost_ratio_1000": null
+   },
+   {
+    "start": "Node_37",
+    "goal": "Node_61",
+    "steps": 1,
+    "cost": null,
+    "dijkstra_cost": 183.32559811453277,
+    "dijkstra_hops": 8,
+    "solvable": true,
+    "reach_300": false,
+    "cost_ratio_300": null,
+    "reach_1000": false,
+    "cost_ratio_1000": null
+   },
+   {
+    "start": "Node_39",
+    "goal": "Node_61",
+    "steps": 3,
+    "cost": null,
+    "dijkstra_cost": 202.18815101374253,
+    "dijkstra_hops": 9,
+    "solvable": true,
+    "reach_300": false,
+    "cost_ratio_300": null,
+    "reach_1000": false,
+    "cost_ratio_1000": null
+   },
+   {
+    "start": "Node_41",
+    "goal": "Node_61",
+    "steps": 4,
+    "cost": null,
+    "dijkstra_cost": 165.27365149169052,
+    "dijkstra_hops": 8,
+    "solvable": true,
+    "reach_300": false,
+    "cost_ratio_300": null,
+    "reach_1000": false,
+    "cost_ratio_1000": null
+   },
+   {
+    "start": "Node_42",
+    "goal": "Node_61",
+    "steps": 3,
+    "cost": null,
+    "dijkstra_cost": 201.03945678045957,
+    "dijkstra_hops": 10,
+    "solvable": true,
+    "reach_300": false,
+    "cost_ratio_300": null,
+    "reach_1000": false,
+    "cost_ratio_1000": null
+   },
+   {
+    "start": "Node_43",
+    "goal": "Node_61",
+    "steps": 3,
+    "cost": null,
+    "dijkstra_cost": 202.55908105397071,
+    "dijkstra_hops": 9,
+    "solvable": true,
+    "reach_300": false,
+    "cost_ratio_300": null,
+    "reach_1000": false,
+    "cost_ratio_1000": null
+   },
+   {
+    "start": "Node_44",
+    "goal": "Node_61",
+    "steps": 9,
+    "cost": null,
+    "dijkstra_cost": 183.0167279581467,
+    "dijkstra_hops": 8,
+    "solvable": true,
+    "reach_300": false,
+    "cost_ratio_300": null,
+    "reach_1000": false,
+    "cost_ratio_1000": null
+   },
+   {
+    "start": "Node_45",
+    "goal": "Node_61",
+    "steps": 1,
+    "cost": null,
+    "dijkstra_cost": 305.51342470516084,
+    "dijkstra_hops": 15,
+    "solvable": true,
+    "reach_300": false,
+    "cost_ratio_300": null,
+    "reach_1000": false,
+    "cost_ratio_1000": null
+   },
+   {
+    "start": "Node_46",
+    "goal": "Node_61",
+    "steps": 3,
+    "cost": null,
+    "dijkstra_cost": 372.3596517709331,
+    "dijkstra_hops": 20,
+    "solvable": true,
+    "reach_300": false,
+    "cost_ratio_300": null,
+    "reach_1000": false,
+    "cost_ratio_1000": null
+   },
+   {
+    "start": "Node_48",
+    "goal": "Node_61",
+    "steps": 6,
+    "cost": null,
+    "dijkstra_cost": 203.2027346971595,
+    "dijkstra_hops": 9,
+    "solvable": true,
+    "reach_300": false,
+    "cost_ratio_300": null,
+    "reach_1000": false,
+    "cost_ratio_1000": null
+   },
+   {
+    "start": "Node_54",
+    "goal": "Node_61",
+    "steps": 2,
+    "cost": null,
+    "dijkstra_cost": 169.03554386954357,
+    "dijkstra_hops": 9,
+    "solvable": true,
+    "reach_300": false,
+    "cost_ratio_300": null,
+    "reach_1000": false,
+    "cost_ratio_1000": null
+   },
+   {
+    "start": "Node_55",
+    "goal": "Node_61",
+    "steps": 1,
+    "cost": null,
+    "dijkstra_cost": 155.060073894483,
+    "dijkstra_hops": 8,
+    "solvable": true,
+    "reach_300": false,
+    "cost_ratio_300": null,
+    "reach_1000": false,
+    "cost_ratio_1000": null
+   },
+   {
+    "start": "Node_59",
+    "goal": "Node_61",
+    "steps": 4,
+    "cost": null,
+    "dijkstra_cost": 165.96354862043253,
+    "dijkstra_hops": 8,
+    "solvable": true,
+    "reach_300": false,
+    "cost_ratio_300": null,
+    "reach_1000": false,
+    "cost_ratio_1000": null
+   },
+   {
+    "start": "Node_66",
+    "goal": "Node_61",
+    "steps": 5,
+    "cost": null,
+    "dijkstra_cost": 232.34410254806983,
+    "dijkstra_hops": 12,
+    "solvable": true,
+    "reach_300": false,
+    "cost_ratio_300": null,
+    "reach_1000": false,
+    "cost_ratio_1000": null
+   },
+   {
+    "start": "Node_68",
+    "goal": "Node_61",
+    "steps": 1,
+    "cost": null,
+    "dijkstra_cost": 331.00273809639873,
+    "dijkstra_hops": 17,
+    "solvable": true,
+    "reach_300": false,
+    "cost_ratio_300": null,
+    "reach_1000": false,
+    "cost_ratio_1000": null
+   },
+   {
+    "start": "Node_69",
+    "goal": "Node_61",
+    "steps": 2,
+    "cost": null,
+    "dijkstra_cost": 341.2821606558337,
+    "dijkstra_hops": 17,
+    "solvable": true,
+    "reach_300": false,
+    "cost_ratio_300": null,
+    "reach_1000": false,
+    "cost_ratio_1000": null
+   },
+   {
+    "start": "Node_71",
+    "goal": "Node_61",
+    "steps": 5,
+    "cost": null,
+    "dijkstra_cost": 187.3703193023504,
+    "dijkstra_hops": 8,
+    "solvable": true,
+    "reach_300": false,
+    "cost_ratio_300": null,
+    "reach_1000": false,
+    "cost_ratio_1000": null
+   }
+  ],
+  "trained_final": {
+   "start": "Node_30",
+   "goal": "Node_61",
+   "steps": 2,
+   "cost": null,
+   "dijkstra_cost": 348.0315136010722,
+   "dijkstra_hops": 18,
+   "solvable": true,
+   "reach_300": false,
+   "cost_ratio_300": null,
+   "reach_1000": false,
+   "cost_ratio_1000": null
+  },
+  "trained_eval": {
+   "start": "Node_30",
+   "goal": "Node_61",
+   "steps": 0,
+   "cost": null,
+   "dijkstra_cost": null,
+   "dijkstra_hops": null,
+   "solvable": false,
+   "reach_300": false,
+   "cost_ratio_300": null,
+   "reach_1000": false,
+   "cost_ratio_1000": null
+  },
+  "steps_to_first_success": null,
+  "train_reach_episodes": "00000000000000000000",
+  "train_reach_by_iteration": [
+   0.0,
+   0.0
+  ],
+  "demo": {
+   "expert_ratio": 0.1,
+   "expert_fill": true,
+   "routes": 4,
+   "routes_reaching_goal": 4,
+   "route_transitions": 75,
+   "kept_transitions": 4,
+   "kept_preseed": 3,
+   "kept_refresh": 1,
+   "expert_sampled": 24,
+   "batches_sampled": 4,
+   "preseed_routes": 3,
+   "preseed_states": 3,
+   "final_expert_pool": 4
+  },
+  "grad_steps_total": 4,
+  "train_s": 0.09749740001279861,
+  "checkpoint_eval_s": 0.056983300019055605,
+  "iter_train_s": [
+   0.034464600030332804,
+   0.0973738000029698
+  ],
+  "curve": [
+   {
+    "iterations": 1,
+    "heldout_reach_rate": 0.025,
+    "heldout_median_cost_ratio": 1.581631369286705,
+    "trained_query_reach_final_state": false,
+    "trained_query_reach_eval_state": false,
+    "eval_state_digest": "cf6313ff901865f4637df287b8dcd1197f43c10d9917a812fe72b8684225505b",
+    "eval_state_redraws": 0,
+    "heldout_starts": [
+     "Node_6",
+     "Node_7",
+     "Node_8",
+     "Node_9",
+     "Node_11",
+     "Node_12",
+     "Node_13",
+     "Node_14",
+     "Node_16",
+     "Node_18",
+     "Node_19",
+     "Node_20",
+     "Node_22",
+     "Node_23",
+     "Node_24",
+     "Node_25",
+     "Node_26",
+     "Node_27",
+     "Node_28",
+     "Node_29",
+     "Node_31",
+     "Node_35",
+     "Node_36",
+     "Node_39",
+     "Node_41",
+     "Node_42",
+     "Node_43",
+     "Node_44",
+     "Node_45",
+     "Node_46",
+     "Node_47",
+     "Node_48",
+     "Node_54",
+     "Node_55",
+     "Node_59",
+     "Node_66",
+     "Node_67",
+     "Node_68",
+     "Node_69",
+     "Node_71"
+    ],
+    "reach_300": "1000000000000000000000000000000000000000",
+    "reach_1000": "1000000000000000000000000000000000000000",
+    "steps": [
+     13,
+     2,
+     2,
+     12,
+     9,
+     6,
+     2,
+     8,
+     8,
+     2,
+     5,
+     9,
+     14,
+     2,
+     3,
+     10,
+     2,
+     1,
+     13,
+     1,
+     2,
+     1,
+     3,
+     3,
+     3,
+     4,
+     3,
+     3,
+     1,
+     3,
+     12,
+     11,
+     2,
+     1,
+     3,
+     12,
+     2,
+     3,
+     9,
+     2
+    ],
+    "cost": [
+     310.3278567884619,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "dijkstra_cost": [
+     196.20744935554464,
+     222.68184446883842,
+     322.2376049949178,
+     191.3782317216576,
+     232.93852576920082,
+     290.1298744663742,
+     294.11007365863827,
+     267.66007891389427,
+     325.58283758522805,
+     310.4525615632167,
+     317.07249297240924,
+     244.77820191671998,
+     171.79055223867942,
+     309.7521769639974,
+     272.3324997218547,
+     216.31208447923214,
+     253.8253490959526,
+     284.6742612484999,
+     304.87921375256553,
+     333.3342206046468,
+     339.73332270952835,
+     161.7368163397081,
+     181.7814978064058,
+     190.85328274223838,
+     158.129736679774,
+     192.66260435203776,
+     206.31325952801427,
+     193.13560635800425,
+     305.00230028514375,
+     343.9577305997623,
+     334.79969666734996,
+     209.50900915979224,
+     226.67570081494068,
+     212.6648061774596,
+     168.52825396897597,
+     219.00314663352268,
+     203.88163735332583,
+     319.483451807698,
+     333.6057329642513,
+     192.83111342514252
+    ]
+   },
+   {
+    "iterations": 2,
+    "heldout_reach_rate": 0.0,
+    "heldout_median_cost_ratio": null,
+    "trained_query_reach_final_state": false,
+    "trained_query_reach_eval_state": false,
+    "eval_state_digest": "bb9743754fcf0d05f851736dbe56ce97aebeb11c8fc1d49a312d70b1769aa53a",
+    "eval_state_redraws": 0,
+    "heldout_starts": [
+     "Node_6",
+     "Node_7",
+     "Node_8",
+     "Node_9",
+     "Node_11",
+     "Node_12",
+     "Node_13",
+     "Node_14",
+     "Node_15",
+     "Node_16",
+     "Node_18",
+     "Node_19",
+     "Node_20",
+     "Node_22",
+     "Node_23",
+     "Node_24",
+     "Node_25",
+     "Node_26",
+     "Node_27",
+     "Node_28",
+     "Node_29",
+     "Node_31",
+     "Node_35",
+     "Node_36",
+     "Node_37",
+     "Node_39",
+     "Node_41",
+     "Node_42",
+     "Node_43",
+     "Node_44",
+     "Node_45",
+     "Node_46",
+     "Node_48",
+     "Node_54",
+     "Node_55",
+     "Node_59",
+     "Node_66",
+     "Node_68",
+     "Node_69",
+     "Node_71"
+    ],
+    "reach_300": "0000000000000000000000000000000000000000",
+    "reach_1000": "0000000000000000000000000000000000000000",
+    "steps": [
+     5,
+     2,
+     2,
+     2,
+     2,
+     5,
+     2,
+     1,
+     4,
+     6,
+     2,
+     5,
+     5,
+     7,
+     4,
+     3,
+     3,
+     2,
+     1,
+     9,
+     6,
+     7,
+     1,
+     1,
+     1,
+     3,
+     4,
+     3,
+     3,
+     9,
+     1,
+     3,
+     6,
+     2,
+     1,
+     4,
+     5,
+     1,
+     2,
+     5
+    ],
+    "cost": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "dijkstra_cost": [
+     193.65903461805206,
+     164.86177538894833,
+     353.31067578151743,
+     185.23564558100466,
+     234.7563921606935,
+     291.44806483890386,
+     294.33869280771233,
+     269.1201746755427,
+     275.5298584682652,
+     370.81731446448816,
+     314.0722908992832,
+     379.0485125146694,
+     379.3172644383763,
+     166.66693793499212,
+     340.05303420056873,
+     408.4017411524275,
+     408.7076507427286,
+     391.9701371476529,
+     368.09928470612925,
+     388.10936738596484,
+     364.2935931860202,
+     370.7756883829064,
+     172.20739953843608,
+     190.42478669295653,
+     183.32559811453277,
+     202.18815101374253,
+     165.27365149169052,
+     201.03945678045957,
+     202.55908105397071,
+     183.0167279581467,
+     305.51342470516084,
+     372.3596517709331,
+     203.2027346971595,
+     169.03554386954357,
+     155.060073894483,
+     165.96354862043253,
+     232.34410254806983,
+     331.00273809639873,
+     341.2821606558337,
+     187.3703193023504
+    ]
+   }
+  ],
+  "device_used": "cpu"
+ },
+ "instance": {
+  "family": "F3",
+  "target_diameter": 16,
+  "geonameid": "8348101",
+  "attempt": 0,
+  "centre": 8234,
+  "R": 8,
+  "diameter": 16,
+  "graph": {
+   "coords": [
+    [
+     1.4636910660808955,
+     0.8436298121200773
+    ],
+    [
+     1.4880266422472925,
+     0.8299532392846963
+    ],
+    [
+     1.9543763866379922,
+     1.7300298449606264
+    ],
+    [
+     1.9286526026797925,
+     1.7438532071401611
+    ],
+    [
+     1.658820237424145,
+     1.883850398044598
+    ],
+    [
+     1.8830430566548044,
+     0.4408880842615725
+    ],
+    [
+     1.8777796101940922,
+     0.6392550091248068
+    ],
+    [
+     0.3247525496417256,
+     1.2922914406156958
+    ],
+    [
+     1.436635693077931,
+     0.013229913833929218
+    ],
+    [
+     1.4652260632159972,
+     0.013198458975304712
+    ],
+    [
+     1.2520103477593905,
+     0.0037745831208717312
+    ],
+    [
+     0.5919825495357136,
+     0.5455551771687897
+    ],
+    [
+     0.41362301219525227,
+     0.1726012010936574
+    ],
+    [
+     1.2491102097293234,
+     0.18912548719351063
+    ],
+    [
+     1.0538992557517217,
+     0.5535510024100319
+    ],
+    [
+     0.5894724517612812,
+     0.9209395653746015
+    ],
+    [
+     1.2690546875336266,
+     0.9309002708283345
+    ],
+    [
+     0.40903269972402034,
+     0.907986454303208
+    ],
+    [
+     0.589906528819991,
+     0.7311933689568392
+    ],
+    [
+     0.9501883905674643,
+     0.9300321167111589
+    ],
+    [
+     1.134434180583489,
+     0.9330224253378538
+    ],
+    [
+     1.3746654262213058,
+     0.7057128359117073
+    ],
+    [
+     0.390161881118073,
+     1.0862432391033234
+    ],
+    [
+     1.1559534983447706,
+     1.215942109065208
+    ],
+    [
+     1.0354792901295233,
+     0.9326093181859922
+    ],
+    [
+     1.0290037830893093,
+     1.1114134175382824
+    ],
+    [
+     0.5416421926678706,
+     1.098711945341744
+    ],
+    [
+     0.9517821034400811,
+     1.2939291902902894
+    ],
+    [
+     0.314267596532533,
+     1.52313026525685
+    ],
+    [
+     0.6267296841395927,
+     1.5198715418314817
+    ],
+    [
+     0.3133595995932369,
+     1.7086636075161512
+    ],
+    [
+     0.7275446052749817,
+     1.8948826657059656
+    ],
+    [
+     1.0779789990623092,
+     1.902098410436915
+    ],
+    [
+     1.0136601027093568,
+     1.67797414976406
+    ],
+    [
+     1.252582826199124,
+     1.5711219926281215
+    ],
+    [
+     1.3840159074040284,
+     1.5134484595566182
+    ],
+    [
+     1.4825136539024468,
+     1.4276521852549824
+    ],
+    [
+     1.5404912506150101,
+     1.282949347395249
+    ],
+    [
+     1.3640294897873713,
+     1.2891774095415627
+    ],
+    [
+     1.183126302822521,
+     1.601582878402073
+    ],
+    [
+     1.2358740049243284,
+     1.717018018151962
+    ],
+    [
+     1.6120594435477695,
+     1.699942223519956
+    ],
+    [
+     1.7861998357571172,
+     1.5981836566034946
+    ],
+    [
+     1.6431808813665063,
+     1.311321630507318
+    ],
+    [
+     0.4111003324771014,
+     0.6025492852807233
+    ],
+    [
+     0.016794797890346765,
+     1.2853378197124763
+    ],
+    [
+     0.0,
+     0.6584634432211602
+    ],
+    [
+     1.0577870763647157,
+     0.931279826130606
+    ],
+    [
+     1.7387281620599844,
+     2.046455244843967
+    ],
+    [
+     1.0779223803155156,
+     1.9211139213956843
+    ],
+    [
+     1.6655515773202905,
+     1.9012155773849335
+    ],
+    [
+     1.940404138124681,
+     1.7661526054139325
+    ],
+    [
+     1.9662663234637825,
+     1.7522139087488688
+    ],
+    [
+     2.366764271356783,
+     0.3282125841692728
+    ],
+    [
+     1.8826572103804906,
+     0.4554600720927753
+    ],
+    [
+     1.4557392776428506,
+     0.448422571564604
+    ],
+    [
+     1.4275494327134157,
+     0.44790042090010995
+    ],
+    [
+     1.4279185030629344,
+     0.4313740378092912
+    ],
+    [
+     1.4560831841048105,
+     0.4323155865985435
+    ],
+    [
+     1.4032453114063754,
+     0.8857373838067512
+    ],
+    [
+     2.171821732178832,
+     2.3773477830258556
+    ],
+    [
+     2.1578180288062856,
+     2.2272997160717902
+    ],
+    [
+     2.1990930952158516,
+     2.318902557404016
+    ],
+    [
+     1.4937199717855159,
+     0.8424513033907759
+    ],
+    [
+     1.4697387870341976,
+     0.8563858060719555
+    ],
+    [
+     1.4365140676218242,
+     0.0
+    ],
+    [
+     1.377152457098779,
+     0.006154667476189747
+    ],
+    [
+     0.4087852548306083,
+     0.9242108707457632
+    ],
+    [
+     0.47992985565777674,
+     0.9200168895020862
+    ],
+    [
+     2.1946013413038887,
+     2.326434947718035
+    ],
+    [
+     1.1182286370579149,
+     0.9338318637177585
+    ]
+   ],
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     56
+    ],
+    [
+     0,
+     59
+    ],
+    [
+     0,
+     64
+    ],
+    [
+     1,
+     55
+    ],
+    [
+     1,
+     63
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     52
+    ],
+    [
+     2,
+     63
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     51
+    ],
+    [
+     3,
+     64
+    ],
+    [
+     4,
+     32
+    ],
+    [
+     4,
+     50
+    ],
+    [
+     5,
+     54
+    ],
+    [
+     5,
+     58
+    ],
+    [
+     6,
+     54
+    ],
+    [
+     7,
+     22
+    ],
+    [
+     7,
+     28
+    ],
+    [
+     7,
+     45
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     8,
+     57
+    ],
+    [
+     8,
+     65
+    ],
+    [
+     8,
+     66
+    ],
+    [
+     9,
+     58
+    ],
+    [
+     10,
+     13
+    ],
+    [
+     10,
+     66
+    ],
+    [
+     11,
+     14
+    ],
+    [
+     11,
+     18
+    ],
+    [
+     12,
+     13
+    ],
+    [
+     12,
+     44
+    ],
+    [
+     13,
+     14
+    ],
+    [
+     15,
+     18
+    ],
+    [
+     15,
+     19
+    ],
+    [
+     15,
+     68
+    ],
+    [
+     16,
+     20
+    ],
+    [
+     16,
+     37
+    ],
+    [
+     16,
+     59
+    ],
+    [
+     17,
+     44
+    ],
+    [
+     17,
+     67
+    ],
+    [
+     17,
+     68
+    ],
+    [
+     18,
+     19
+    ],
+    [
+     19,
+     24
+    ],
+    [
+     20,
+     21
+    ],
+    [
+     20,
+     70
+    ],
+    [
+     22,
+     26
+    ],
+    [
+     22,
+     67
+    ],
+    [
+     23,
+     25
+    ],
+    [
+     24,
+     25
+    ],
+    [
+     24,
+     47
+    ],
+    [
+     25,
+     26
+    ],
+    [
+     26,
+     27
+    ],
+    [
+     28,
+     29
+    ],
+    [
+     28,
+     30
+    ],
+    [
+     31,
+     32
+    ],
+    [
+     32,
+     33
+    ],
+    [
+     32,
+     49
+    ],
+    [
+     33,
+     39
+    ],
+    [
+     34,
+     35
+    ],
+    [
+     34,
+     38
+    ],
+    [
+     34,
+     39
+    ],
+    [
+     35,
+     36
+    ],
+    [
+     35,
+     41
+    ],
+    [
+     36,
+     37
+    ],
+    [
+     36,
+     42
+    ],
+    [
+     37,
+     43
+    ],
+    [
+     39,
+     40
+    ],
+    [
+     44,
+     46
+    ],
+    [
+     47,
+     70
+    ],
+    [
+     48,
+     50
+    ],
+    [
+     49,
+     50
+    ],
+    [
+     50,
+     51
+    ],
+    [
+     51,
+     52
+    ],
+    [
+     51,
+     61
+    ],
+    [
+     52,
+     62
+    ],
+    [
+     53,
+     54
+    ],
+    [
+     54,
+     55
+    ],
+    [
+     55,
+     56
+    ],
+    [
+     55,
+     58
+    ],
+    [
+     56,
+     57
+    ],
+    [
+     57,
+     58
+    ],
+    [
+     59,
+     64
+    ],
+    [
+     60,
+     61
+    ],
+    [
+     60,
+     69
+    ],
+    [
+     61,
+     69
+    ],
+    [
+     62,
+     69
+    ],
+    [
+     63,
+     64
+    ],
+    [
+     65,
+     66
+    ],
+    [
+     67,
+     68
+    ]
+   ]
+  },
+  "base_node_index": [
+   291,
+   293,
+   351,
+   352,
+   353,
+   921,
+   922,
+   1107,
+   1119,
+   1120,
+   1124,
+   1125,
+   1126,
+   1127,
+   1128,
+   1129,
+   1130,
+   1131,
+   1132,
+   1133,
+   1134,
+   1135,
+   1136,
+   1137,
+   1138,
+   1139,
+   1140,
+   1141,
+   1142,
+   1143,
+   1144,
+   1146,
+   1148,
+   1149,
+   1151,
+   1152,
+   1153,
+   1154,
+   1155,
+   1156,
+   1157,
+   1158,
+   1159,
+   1160,
+   1163,
+   1165,
+   1166,
+   3996,
+   4131,
+   4135,
+   4143,
+   4147,
+   4148,
+   4461,
+   5911,
+   5966,
+   5967,
+   5968,
+   5969,
+   6564,
+   6640,
+   7106,
+   7107,
+   7108,
+   7109,
+   7110,
+   7112,
+   7255,
+   7256,
+   8183,
+   8234
+  ],
+  "weight_seed": 1507154404,
+  "master_seed": 20261125,
+  "n_nodes": 71,
+  "n_edges": 89,
+  "mean_degree": 2.507042253521127,
+  "start": "Node_30",
+  "goal": "Node_61",
+  "query_hops": 16,
+  "eval_feasibility": {
+   "band_candidates_base": 43,
+   "state_counts": [
+    41,
+    42,
+    41,
+    38,
+    41,
+    41,
+    35,
+    26,
+    0,
+    40,
+    40,
+    15,
+    42,
+    38,
+    41,
+    41,
+    36,
+    42,
+    36,
+    43
+   ],
+   "share_states_ok": 0.6,
+   "ok": true
+  },
+  "seed_index": 1200,
+  "calibration": {
+   "cost_scale": 14.550012531203565,
+   "E_Cstar_norm": 6.959999999999999,
+   "goal_bonus": 34.8,
+   "beta": 5.0,
+   "n_paths": 25,
+   "rng_seed": 7
+  },
+  "instance_index": 0
+ },
+ "config_sha256": "19007e4f3315b4cc0d40d4e19af4db906a71d005eb345485788ab45ee18020b6",
+ "config_overrides": {
+  "instances_file": "results/stage_b_f3_bench/instances.json",
+  "places.direction": "backward",
+  "seeds": [
+   0
+  ],
+  "train.n_iterations": 2,
+  "train.episodes_per_iteration": 10
+ },
+ "config": {
+  "name": "demo_signal_pilot_paper1_e4_r010_f3",
+  "family": "F3",
+  "results_dir": "paper1_e4_r010_f3",
+  "places": {
+   "gazetteer": "geonames_cities5000",
+   "country": "AU",
+   "feature_class": "P",
+   "min_population": 5000,
+   "order_seed": 20261125,
+   "direction": "backward",
+   "min_separation_km": 20.0,
+   "bbox_half_m": 5000,
+   "max_places_tried": 400
+  },
+  "weights": {
+   "max_distance": 30.0,
+   "max_time": 15.0,
+   "deactivate_prob": 0.075,
+   "node_deactivate_prob": 0.025
+  },
+  "diameters": [
+   16
+  ],
+  "instances": {
+   "master_seed": 20261125,
+   "max_attempts": 20,
+   "eval_check_states": 20,
+   "eval_min_share": 0.6
+  },
+  "seeds": {
+   "first": 0,
+   "n": 60
+  },
+  "arms": [
+   "A3_goal_adjacent",
+   "A4_full_route"
+  ],
+  "model": {
+   "n_layers": 2
+  },
+  "train": {
+   "n_iterations": 2,
+   "episodes_per_iteration": 10,
+   "grad_steps_per_episode": 4,
+   "batch_size": 64,
+   "hidden_dim": 64,
+   "lr": 0.0001,
+   "gamma": 0.99,
+   "target_update_interval": 100,
+   "epsilon_start": 0.4,
+   "epsilon_end": 0.05,
+   "epsilon_decay_iterations": 10,
+   "expert_ratio": 0.1,
+   "expert_fill": true,
+   "pre_seed_n_states": 3,
+   "pre_seed_k_paths": 3,
+   "oracle_pool": "classical_only",
+   "her_k": 4,
+   "n_pretrain": 1000
+  },
+  "reward": {
+   "mask_visited": true,
+   "beta": 5.0,
+   "calib_paths": 25,
+   "calib_rng_seed": 7
+  },
+  "eval": {
+   "budgets": [
+    300,
+    1000
+   ],
+   "primary_budget": 300,
+   "n_heldout_starts": 40,
+   "heldout_band": [
+    0.5,
+    1.0
+   ],
+   "max_eval_redraws": 20,
+   "checkpoint_every": 1,
+   "primary_window": 10
+  },
+  "device": "cpu",
+  "runtime": {
+   "threads_per_run": 1,
+   "workers": 31
+  },
+  "profiles": {
+   "smoke": {
+    "instances_file": "results/stage_b_f3_bench/instances.json",
+    "place_direction": "backward",
+    "seed_indices": [
+     0
+    ],
+    "n_iterations": 2,
+    "episodes_per_iteration": 10
+   },
+   "dev": {
+    "instances_file": "results/stage_b_f3_bench/instances.json",
+    "place_direction": "backward",
+    "seed_indices": [
+     0,
+     1
+    ]
+   }
+  },
+  "instances_file": "results/stage_b_f3_bench/instances.json",
+  "train_seed_offsets": [
+   1200
+  ],
+  "design": "paper1",
+  "required_arms": [
+   "A3_goal_adjacent",
+   "A4_full_route"
+  ],
+  "save": {
+   "final_weights": true
+  }
+ },
+ "prereg": null,
+ "stack": {
+  "git_commit": "af0f49ffb1660c908d563829bef28ff05a7b56d7",
+  "git_dirty": true,
+  "python": "3.11.15",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "packages": {
+   "torch": "2.11.0+cu128",
+   "torch_geometric": "2.8.0.post1",
+   "numpy": "2.4.6",
+   "scipy": "1.17.1",
+   "networkx": "3.6.1"
+  },
+  "env_lock_sha256": "2afcdd3e48c14ddda9842b65d58beb47f0c54829f9b3ef15b15cb6c6671a2694",
+  "qwarm_source": "src\\qwarm",
+  "device": "cpu",
+  "torch": "2.11.0+cu128",
+  "torch_cuda_build": "12.8",
+  "device_name": "cpu (AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD)",
+  "seeds": [
+   1200
+  ],
+  "torch_threads": 1,
+  "torch_interop_threads": 1,
+  "thread_env": {
+   "OMP_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1"
+  }
+ },
+ "wall_s": 1.164637804031372,
+ "finished_utc": "2026-12-10T08:40:30Z",
+ "weights_file": "s1200_A3_goal_adjacent.pt",
+ "weights_sha256": "7cddccb3d66dcd1a56297e78c9301fb918b36b4df30ca67573d976273e205465"
+}

@@ -126,7 +126,11 @@ class FastGNNDQN(GNNDQN):
             if self.n_layers != 2 or self.hidden_dim != self.base_hidden_dim:
                 self._rebuild_networks(node_in_dim, lr, seed)
             return
-        cls = {"sage_shared": SharedSAGEEncoder, "gin": GINEncoder}[kind]
+        if kind == "gin_matched":       # amendment 14: GIN at the parameter-matched width
+            from dsp.encoders import matched_width
+            self.hidden_dim = matched_width("gin", node_in_dim, self.base_hidden_dim, self.n_layers,
+                                            self.goal_relative)
+        cls = {"sage_shared": SharedSAGEEncoder, "gin": GINEncoder, "gin_matched": GINEncoder}[kind]
         self._rebuild_networks(node_in_dim, lr, seed,
                                make_encoder=lambda: cls(node_in_dim, self.hidden_dim, self.n_layers))
 

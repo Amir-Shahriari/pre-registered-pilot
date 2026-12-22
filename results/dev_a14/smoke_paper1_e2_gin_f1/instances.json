@@ -1,0 +1,46 @@
+{
+ "instances": [
+  {
+   "seed_index": 0,
+   "target_diameter": 32,
+   "grid_seed": 716914468,
+   "attempt": 2,
+   "grid_seeds_tried": [
+    {
+     "grid_seed": 997770607,
+     "n_chords": 4,
+     "diameter": 33
+    },
+    {
+     "grid_seed": 595260195,
+     "n_chords": 4,
+     "diameter": 30
+    },
+    {
+     "grid_seed": 716914468,
+     "n_chords": 8,
+     "diameter": 32
+    }
+   ],
+   "n_chords": 8,
+   "diameter": 32,
+   "n_nodes": 625,
+   "n_edges": 1208,
+   "mean_degree": 3.8656,
+   "start": "Node_601",
+   "goal": "Node_299",
+   "query_hops": 32,
+   "master_seed": 99991122,
+   "calibration": {
+    "cost_scale": 9.422101993584262,
+    "E_Cstar_norm": 16.919999999999998,
+    "goal_bonus": 84.6,
+    "beta": 5.0,
+    "n_paths": 25,
+    "rng_seed": 7
+   }
+  }
+ ],
+ "git_commit": "af0f49ffb1660c908d563829bef28ff05a7b56d7",
+ "git_dirty": true
+}

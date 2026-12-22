@@ -1,0 +1,29 @@
+# Amendment 14 (prereg/amendments/2026-12-11_paper1_exploratory.md), E7 solver timing, EXPLORATORY.
+# dsp/cost_bench.py: Dijkstra and A* (the repository's ClassicalDijkstra and ClassicalAStar, A* = the
+# demonstration oracle) per query and re-solve after one perturbation, on the first 20 registered
+# instances of each cell with 40 held-out starts each; agent inference per query where a saved
+# default-setting A4 agent exists. No D* Lite (none in the repository). Single thread, idle machine.
+
+name: demo_signal_pilot_paper1_e7_cost
+results_dir: paper1_e7
+n_instances: 20
+n_starts: 40
+band: [0.5, 1.0]
+cells:
+  F1_d32:  {config: configs/stage_a.yaml, instances: results/stage_a/instances.json, diameter: 32}
+  F2_d16:  {config: configs/stage_b_f2.yaml, instances: results/stage_b_f2/instances.json, diameter: 16}
+  F2_d32:  {config: configs/stage_b_f2.yaml, instances: results/followup_depth_f2/instances.json, diameter: 32,
+            agent_unit: results/followup_embed_f2_L2/units/d32/s120_A4_full_route.pt}
+  F3_d16:  {config: configs/stage_b_f3.yaml, instances: results/stage_b_f3/instances.json, diameter: 16}
+  F3_d24:  {config: configs/paper1_roads_d24.yaml, instances: results/paper1_roads_d24/instances.json, diameter: 24,
+            agent_unit: results/paper1_roads_d24/units/d24/s0_A4_full_route.pt}
+  F3_d32:  {config: configs/stage_b_f3.yaml, instances: results/stage_b_f3/instances.json, diameter: 32,
+            agent_unit: results/paper1_t12_f3_s2/units/d32/s300_A4_full_route.pt}
+  NY_d16:  {config: configs/paper1_dimacs_ny.yaml, instances: results/paper1_dimacs_ny/instances.json, diameter: 16,
+            agent_unit: results/paper1_dimacs_ny/units/d16/s0_A4_full_route.pt}
+  NY_d32:  {config: configs/paper1_dimacs_ny.yaml, instances: results/paper1_dimacs_ny/instances.json, diameter: 32,
+            agent_unit: results/paper1_dimacs_ny/units/d32/s0_A4_full_route.pt}
+  BAY_d16: {config: configs/paper1_dimacs_bay.yaml, instances: results/paper1_dimacs_bay/instances.json, diameter: 16,
+            agent_unit: results/paper1_dimacs_bay/units/d16/s0_A4_full_route.pt}
+  BAY_d32: {config: configs/paper1_dimacs_bay.yaml, instances: results/paper1_dimacs_bay/instances.json, diameter: 32,
+            agent_unit: results/paper1_dimacs_bay/units/d32/s0_A4_full_route.pt}

@@ -10,6 +10,9 @@ FastGNNDQN(encoder=...) selects one of:
   agent is the default agent (no rebuild).
 - "sage_shared": SharedSAGEEncoder, one SAGEConv + LayerNorm applied n_layers times.
 - "gin": GINEncoder, GINConv layers in the SAGE encoder's LayerNorm/ReLU/dropout pattern.
+- "gin_matched" (amendment 14): GINEncoder at the width `matched_width("gin", ...)` picks, so the
+  agent's parameter count is closest to the default 2-layer SAGE agent's at hidden_dim (the same
+  rule as "sage_narrow").
 
 Width rule for "sage_narrow": over integer widths w >= 1, the w minimising
 |count(w, L) - count(hidden_dim, 2)|, ties to the smaller w (count is strictly increasing in w,
@@ -31,7 +34,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-ENCODERS = ("sage", "sage_narrow", "sage_shared", "gin")
+ENCODERS = ("sage", "sage_narrow", "sage_shared", "gin", "gin_matched")
 
 
 # ---------------------------------------------------------------- parameter counts (closed form)
@@ -51,7 +54,7 @@ def encoder_param_count(kind: str, node_in_dim: int, w: int, n_layers: int) -> i
         return _sage_conv(node_in_dim, w) + (L - 1) * _sage_conv(w, w) + L * 2 * w
     if kind == "sage_shared":
         return (node_in_dim * w + w) + _sage_conv(w, w) + 2 * w
-    if kind == "gin":     # MLP Linear(i, w) -> ReLU -> Linear(w, w), plus LayerNorm, per layer
+    if kind in ("gin", "gin_matched"):     # MLP Linear(i, w) -> ReLU -> Linear(w, w), plus LayerNorm, per layer
         return ((node_in_dim * w + w) + (w * w + w) + 2 * w) + (L - 1) * ((w * w + w) + (w * w + w) + 2 * w)
     raise ValueError(kind)
 
@@ -75,13 +78,27 @@ def narrow_width(node_in_dim: int, hidden_dim: int, n_layers: int, goal_relative
     return best
 
 
+def matched_width(kind: str, node_in_dim: int, hidden_dim: int, n_layers: int,
+                  goal_relative: bool = False) -> int:
+    """The width at which a `kind` agent of n_layers layers is closest in parameter count to the
+    default 2-layer SAGE agent at hidden_dim (ties to the smaller width)."""
+    target = agent_param_count("sage", node_in_dim, hidden_dim, 2, goal_relative)["total"]
+    best, best_gap = 1, None
+    for w in range(1, 4 * max(hidden_dim, 1) + 9):
+        gap = abs(agent_param_count(kind, node_in_dim, w, n_layers, goal_relative)["total"] - target)
+        if best_gap is None or gap < best_gap:
+            best, best_gap = w, gap
+    return best
+
+
 def width_table(node_in_dim: int = 4, hidden_dim: int = 64, layers=(2, 4, 8),
                 goal_relative: bool = False) -> list[dict]:
     """Width and parameter counts per encoder kind and depth (closed form, no modules built)."""
     rows = []
     for L in layers:
         for kind in ENCODERS:
-            w = narrow_width(node_in_dim, hidden_dim, L, goal_relative) if kind == "sage_narrow" else hidden_dim
+            w = (narrow_width(node_in_dim, hidden_dim, L, goal_relative) if kind == "sage_narrow" else
+                 matched_width("gin", node_in_dim, hidden_dim, L, goal_relative) if kind == "gin_matched" else hidden_dim)
             rows.append({"kind": kind, "n_layers": L, "width": w,
                          **agent_param_count(kind, node_in_dim, w, L, goal_relative)})
     return rows
