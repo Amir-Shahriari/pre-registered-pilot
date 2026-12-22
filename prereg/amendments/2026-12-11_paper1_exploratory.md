@@ -141,8 +141,13 @@ widens only for paper1 configs.
 
 ## 3a. Checks after the merge (filled in before registration)
 
-- Full test suite: (to be filled in).
-- Reproduction check, six registered units: (to be filled in).
+- Full test suite (2026-12-22, merged tree `64f1052`): 561 passed, 6 skipped, 1 xfailed, 1 failed. The
+  failure is `tests_thesis/test_batch_infer.py::test_batch_infer_gpu2_1000q_under_100ms`, the GPU latency
+  threshold that fails only under machine load (as in amendment 13 §3a; six reproduction runs were using
+  the CPU at the time).
+- Reproduction check, six registered units (2026-12-22, `64f1052`): stage B F2 d32 seed 0 A3 and A4,
+  amendment 8 F2 L = 4 d32 seed 0 A3 and A4, stage B F3 d32 seed 0 A4 and A5, each rerun at its own
+  stored config and instance with one thread: rows identical apart from timing fields, all six.
 - Amendment 13's units accepted under this registration: (to be filled in).
 - E5 target overlap check: (to be filled in from the targets files).
 
