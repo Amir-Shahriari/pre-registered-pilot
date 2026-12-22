@@ -22,6 +22,9 @@
 # Amendment 13 (prereg/amendments/2026-12-10_paper1_confirmatory.md) extends it again: dsp/arms.py, dsp/demos.py,
 # dsp/fastdqn.py, dsp/instances.py, dsp/run.py and dsp/families.py change only behind paper1 settings (four
 # registered units and two stage B F3 units rerun identical); the rest are new files.
+# Amendment 14 (prereg/amendments/2026-12-11_paper1_exploratory.md) extends it again: dsp/arms.py,
+# dsp/encoders.py and dsp/fastdqn.py change only for paper1 configs or a new encoder kind (six
+# registered units rerun identical); the rest are new files. A second entry accepts amendment 13's units.
 - commit: c82d53b
   sha256sums_sha256: 280a250a31e71c0382117817c191f2d63125d5f2f1d9f3196950dff1ca37a689
   configs:
@@ -126,3 +129,77 @@
     - results/paper1_roads_d24/instances.json         # added: amendment 13 F3 d24 instances on stage B's places (topology only)
     - results/paper1_dimacs_ny/instances.json         # added: amendment 13 DIMACS NY instances (topology only)
     - results/paper1_dimacs_bay/instances.json        # added: amendment 13 DIMACS BAY instances (topology only)
+    - configs/paper1_e2_gin_f1.yaml                   # added: amendment 14 design
+    - configs/paper1_e2_gin_f2.yaml                   # added: amendment 14 design
+    - configs/paper1_e2_gin_f3.yaml                   # added: amendment 14 design
+    - configs/paper1_e3_base_f2.yaml                  # added: amendment 14 design
+    - configs/paper1_e3_base_f3.yaml                  # added: amendment 14 design
+    - configs/paper1_e4_r010_f2.yaml                  # added: amendment 14 design
+    - configs/paper1_e4_r010_f3.yaml                  # added: amendment 14 design
+    - configs/paper1_e4_r050_f2.yaml                  # added: amendment 14 design
+    - configs/paper1_e4_r050_f3.yaml                  # added: amendment 14 design
+    - configs/paper1_e5_transfer.yaml                 # added: amendment 14 design
+    - configs/paper1_e7_cost.yaml                     # added: amendment 14 design
+    - configs/paper1_narrow_L4.yaml                   # added: amendment 14 design
+    - configs/paper1_narrow_L8.yaml                   # added: amendment 14 design
+    - dsp/cost_bench.py                               # added: amendment 14, E7 cost benchmark (timing only)
+    - dsp/paper1_a14.py                               # added: amendment 14 analysis
+    - dsp/transfer_eval.py                            # added: amendment 14, E5 zero-shot transfer (inference only)
+    - prereg/amendments/2026-12-11_paper1_exploratory.md  # added: amendment 14
+    - results/followup_embed_f2_L2/units.sha256       # added: manifest of amendment 10's F2 L2 units, read by amendment 14 (E5 sources, E7 defaults)
+    - results/paper1_dimacs_bay/units.sha256          # added: manifest of amendment 13's units (bb23e7d), read by amendment 14
+    - results/paper1_dimacs_ny/units.sha256           # added: manifest of amendment 13's units (bb23e7d), read by amendment 14
+    - results/paper1_e2_gin_f1/instances.json         # added: amendment 14 instances (topology only)
+    - results/paper1_e2_gin_f2/instances.json         # added: amendment 14 instances (topology only)
+    - results/paper1_e3_base_f2/instances.json        # added: amendment 14 instances (topology only)
+    - results/paper1_e4_r010_f2/instances.json        # added: amendment 14 instances (topology only)
+    - results/paper1_e5/targets_F2.json               # added: amendment 14, E5 targets (never trained)
+    - results/paper1_e5/targets_F3.json               # added: amendment 14, E5 targets on the 60 held-out places (never trained)
+    - results/paper1_roads_d24/units.sha256           # added: manifest of amendment 13's units (bb23e7d), read by amendment 14
+    - results/paper1_t12_f2/units.sha256              # added: manifest of amendment 13's units (bb23e7d), read by amendment 14
+    - results/paper1_t12_f3_s1/units.sha256           # added: manifest of amendment 13's units (bb23e7d), read by amendment 14
+    - results/paper1_t12_f3_s2/units.sha256           # added: manifest of amendment 13's units (bb23e7d), read by amendment 14
+- commit: af0f49f
+  sha256sums_sha256: 947d75b92860aa2c8b913e46f9fa030000d6f7b3368ae4b1982be49cdd8e1d6f
+  configs:
+    - configs/paper1_t12_f2.yaml
+    - configs/paper1_t12_f3_s1.yaml
+    - configs/paper1_t12_f3_s2.yaml
+    - configs/paper1_roads_d24.yaml
+    - configs/paper1_dimacs_ny.yaml
+    - configs/paper1_dimacs_bay.yaml
+  changed:
+    - configs/paper1_e2_gin_f1.yaml                   # added: amendment 14 design
+    - configs/paper1_e2_gin_f2.yaml                   # added: amendment 14 design
+    - configs/paper1_e2_gin_f3.yaml                   # added: amendment 14 design
+    - configs/paper1_e3_base_f2.yaml                  # added: amendment 14 design
+    - configs/paper1_e3_base_f3.yaml                  # added: amendment 14 design
+    - configs/paper1_e4_r010_f2.yaml                  # added: amendment 14 design
+    - configs/paper1_e4_r010_f3.yaml                  # added: amendment 14 design
+    - configs/paper1_e4_r050_f2.yaml                  # added: amendment 14 design
+    - configs/paper1_e4_r050_f3.yaml                  # added: amendment 14 design
+    - configs/paper1_e5_transfer.yaml                 # added: amendment 14 design
+    - configs/paper1_e7_cost.yaml                     # added: amendment 14 design
+    - configs/paper1_narrow_L4.yaml                   # added: amendment 14 design
+    - configs/paper1_narrow_L8.yaml                   # added: amendment 14 design
+    - dsp/arms.py                                     # amendment 14: arms B1-B3 also allowed in paper1 configs (earlier designs unchanged; six registered units rerun identical)
+    - dsp/cost_bench.py                               # added: amendment 14, E7 cost benchmark (timing only)
+    - dsp/encoders.py                                 # amendment 14: new encoder kind gin_matched (used only when a config names it)
+    - dsp/fastdqn.py                                  # amendment 14: passes matched_width to the encoder (only for gin_matched)
+    - dsp/paper1_a14.py                               # added: amendment 14 analysis
+    - dsp/transfer_eval.py                            # added: amendment 14, E5 zero-shot transfer (inference only)
+    - prereg/accepted_prior.yaml                      # amendment 14: this extension
+    - prereg/amendments/2026-12-11_paper1_exploratory.md  # added: amendment 14
+    - results/followup_embed_f2_L2/units.sha256       # added: manifest of amendment 10's F2 L2 units, read by amendment 14 (E5 sources, E7 defaults)
+    - results/paper1_dimacs_bay/units.sha256          # added: manifest of amendment 13's units (bb23e7d), read by amendment 14
+    - results/paper1_dimacs_ny/units.sha256           # added: manifest of amendment 13's units (bb23e7d), read by amendment 14
+    - results/paper1_e2_gin_f1/instances.json         # added: amendment 14 instances (topology only)
+    - results/paper1_e2_gin_f2/instances.json         # added: amendment 14 instances (topology only)
+    - results/paper1_e3_base_f2/instances.json        # added: amendment 14 instances (topology only)
+    - results/paper1_e4_r010_f2/instances.json        # added: amendment 14 instances (topology only)
+    - results/paper1_e5/targets_F2.json               # added: amendment 14, E5 targets (never trained)
+    - results/paper1_e5/targets_F3.json               # added: amendment 14, E5 targets on the 60 held-out places (never trained)
+    - results/paper1_roads_d24/units.sha256           # added: manifest of amendment 13's units (bb23e7d), read by amendment 14
+    - results/paper1_t12_f2/units.sha256              # added: manifest of amendment 13's units (bb23e7d), read by amendment 14
+    - results/paper1_t12_f3_s1/units.sha256           # added: manifest of amendment 13's units (bb23e7d), read by amendment 14
+    - results/paper1_t12_f3_s2/units.sha256           # added: manifest of amendment 13's units (bb23e7d), read by amendment 14

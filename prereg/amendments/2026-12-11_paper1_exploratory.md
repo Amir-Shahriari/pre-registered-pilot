@@ -148,8 +148,11 @@ widens only for paper1 configs.
 - Reproduction check, six registered units (2026-12-22, `64f1052`): stage B F2 d32 seed 0 A3 and A4,
   amendment 8 F2 L = 4 d32 seed 0 A3 and A4, stage B F3 d32 seed 0 A4 and A5, each rerun at its own
   stored config and instance with one thread: rows identical apart from timing fields, all six.
-- Amendment 13's units accepted under this registration: (to be filled in).
-- E5 target overlap check: (to be filled in from the targets files).
+- Amendment 13's units accepted under this registration: all 2,580 (`dsp.report.check_units` with the
+  new `accepted_prior.yaml` entry for `af0f49f`; F2 600, F3 seed 1 240, F3 seed 2 420, d24 360, NY 480,
+  BAY 480). Both accepted-prior entries satisfy diff == changed (c82d53b: 123 files; af0f49f: 34).
+- E5 target overlap check (`python -m dsp.transfer_eval targets`, 2026-12-22): F3, no overlap with 290
+  trained instances in 4 files; F2, no overlap with 610 instances in 7 files. 60 targets per family.
 
 ## 4. Analyses (descriptive; `dsp/paper1_a14.py`)
 
