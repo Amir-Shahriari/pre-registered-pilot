@@ -1,0 +1,12 @@
+keep-awake: system sleep blocked while the command runs
+F1_d32: 20 instances, 4s
+F2_d16: 20 instances, 1s
+F2_d32: 20 instances, 6s
+F3_d16: 20 instances, 1s
+F3_d24: 20 instances, 1s
+F3_d32: 20 instances, 3s
+NY_d16: 20 instances, 1s
+NY_d32: 20 instances, 3s
+BAY_d16: 20 instances, 1s
+BAY_d32: 20 instances, 3s
+-> results/paper1_e7/cost_bench.json

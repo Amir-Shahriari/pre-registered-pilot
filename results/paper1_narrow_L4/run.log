@@ -1,0 +1,400 @@
+keep-awake: system sleep blocked while the command runs
+240 units | 31 workers | device cpu | 1 thread(s) per run | commit 6ca6bc4 | experiment
+[   1148s] 1/240 d32 s11 A3_goal_adjacent  train 1122s
+[   1289s] 2/240 d32 s11 A4_full_route     train 1258s
+[   1334s] 3/240 d32 s3 A3_goal_adjacent  train 1302s
+[   1370s] 4/240 d32 s9 A3_goal_adjacent  train 1329s
+[   1374s] 5/240 d32 s12 A3_goal_adjacent  train 1337s
+[   1389s] 6/240 d32 s4 A3_goal_adjacent  train 1346s
+[   1395s] 7/240 d32 s13 A3_goal_adjacent  train 1356s
+[   1421s] 8/240 d32 s5 A3_goal_adjacent  train 1385s
+[   1432s] 9/240 d32 s2 A3_goal_adjacent  train 1394s
+[   1436s] 10/240 d32 s1 A3_goal_adjacent  train 1399s
+[   1437s] 11/240 d32 s3 A4_full_route     train 1399s
+[   1438s] 12/240 d32 s6 A3_goal_adjacent  train 1400s
+[   1463s] 13/240 d32 s6 A4_full_route     train 1424s
+[   1466s] 14/240 d32 s12 A4_full_route     train 1427s
+[   1496s] 15/240 d32 s0 A3_goal_adjacent  train 1460s
+[   1509s] 16/240 d32 s13 A4_full_route     train 1465s
+[   1518s] 17/240 d32 s2 A4_full_route     train 1474s
+[   1527s] 18/240 d32 s5 A4_full_route     train 1483s
+[   1533s] 19/240 d32 s1 A4_full_route     train 1491s
+[   1552s] 20/240 d32 s7 A3_goal_adjacent  train 1506s
+[   1554s] 21/240 d32 s4 A4_full_route     train 1508s
+[   1568s] 22/240 d32 s9 A4_full_route     train 1524s
+[   1585s] 23/240 d32 s15 A3_goal_adjacent  train 1539s
+[   1589s] 24/240 d32 s0 A4_full_route     train 1544s
+[   1594s] 25/240 d32 s10 A3_goal_adjacent  train 1542s
+[   1599s] 26/240 d32 s8 A3_goal_adjacent  train 1553s
+[   1602s] 27/240 d32 s7 A4_full_route     train 1556s
+[   1626s] 28/240 d32 s8 A4_full_route     train 1580s
+[   1643s] 29/240 d32 s14 A3_goal_adjacent  train 1591s
+[   1649s] 30/240 d32 s10 A4_full_route     train 1596s
+[   1706s] 31/240 d32 s14 A4_full_route     train 1651s
+[   2717s] 32/240 d32 s16 A3_goal_adjacent  train 1398s
+[   2791s] 33/240 d32 s15 A4_full_route     train 1605s
+[   2801s] 34/240 d32 s21 A3_goal_adjacent  train 1333s
+[   2850s] 35/240 d32 s23 A3_goal_adjacent  train 1317s
+[   2860s] 36/240 d32 s22 A3_goal_adjacent  train 1370s
+[   2869s] 37/240 d32 s16 A4_full_route     train 1501s
+[   2874s] 38/240 d32 s19 A3_goal_adjacent  train 1425s
+[   2895s] 39/240 d32 s27 A3_goal_adjacent  train 1283s
+[   2908s] 40/240 d32 s24 A3_goal_adjacent  train 1352s
+[   2916s] 41/240 d32 s23 A4_full_route     train 1372s
+[   2920s] 42/240 d32 s17 A3_goal_adjacent  train 1516s
+[   2951s] 43/240 d32 s22 A4_full_route     train 1427s
+[   2974s] 44/240 d32 s18 A3_goal_adjacent  train 1544s
+[   2977s] 45/240 d32 s26 A3_goal_adjacent  train 1382s
+[   2980s] 46/240 d32 s20 A3_goal_adjacent  train 1508s
+[   2983s] 47/240 d32 s29 A3_goal_adjacent  train 1330s
+[   2986s] 48/240 d32 s19 A4_full_route     train 1520s
+[   2991s] 49/240 d32 s25 A3_goal_adjacent  train 1409s
+[   2994s] 50/240 d32 s17 A4_full_route     train 1582s
+[   3013s] 51/240 d32 s20 A4_full_route     train 1539s
+[   3015s] 52/240 d32 s30 A3_goal_adjacent  train 1334s
+[   3017s] 53/240 d32 s24 A4_full_route     train 1447s
+[   3021s] 54/240 d32 s27 A4_full_route     train 1399s
+[   3032s] 55/240 d32 s21 A4_full_route     train 1532s
+[   3040s] 56/240 d32 s18 A4_full_route     train 1602s
+[   3048s] 57/240 d32 s26 A4_full_route     train 1433s
+[   3060s] 58/240 d32 s28 A3_goal_adjacent  train 1427s
+[   3073s] 59/240 d32 s25 A4_full_route     train 1486s
+[   3105s] 60/240 d32 s29 A4_full_route     train 1431s
+[   3222s] 61/240 d32 s28 A4_full_route     train 1581s
+[   3286s] 62/240 d32 s30 A4_full_route     train 1542s
+[   4056s] 63/240 d32 s36 A3_goal_adjacent  train 1114s
+[   4156s] 64/240 d32 s31 A3_goal_adjacent  train 1408s
+[   4230s] 65/240 d32 s38 A3_goal_adjacent  train 1230s
+[   4232s] 66/240 d32 s33 A3_goal_adjacent  train 1341s
+[   4239s] 67/240 d32 s35 A3_goal_adjacent  train 1304s
+[   4301s] 68/240 d32 s38 A4_full_route     train 1293s
+[   4339s] 69/240 d32 s31 A4_full_route     train 1515s
+[   4359s] 70/240 d32 s35 A4_full_route     train 1412s
+[   4362s] 71/240 d32 s44 A3_goal_adjacent  train 1280s
+[   4389s] 72/240 d32 s36 A4_full_route     train 1411s
+[   4395s] 73/240 d32 s32 A3_goal_adjacent  train 1552s
+[   4403s] 74/240 d32 s43 A3_goal_adjacent  train 1339s
+[   4433s] 75/240 d32 s40 A3_goal_adjacent  train 1412s
+[   4442s] 76/240 d32 s33 A4_full_route     train 1534s
+[   4448s] 77/240 d32 s39 A3_goal_adjacent  train 1428s
+[   4469s] 78/240 d32 s37 A3_goal_adjacent  train 1462s
+[   4486s] 79/240 d32 s44 A4_full_route     train 1384s
+[   4500s] 80/240 d32 s34 A3_goal_adjacent  train 1583s
+[   4507s] 81/240 d32 s41 A3_goal_adjacent  train 1463s
+[   4513s] 82/240 d32 s37 A4_full_route     train 1501s
+[   4529s] 83/240 d32 s40 A4_full_route     train 1488s
+[   4545s] 84/240 d32 s32 A4_full_route     train 1648s
+[   4554s] 85/240 d32 s43 A4_full_route     train 1473s
+[   4575s] 86/240 d32 s41 A4_full_route     train 1522s
+[   4579s] 87/240 d32 s39 A4_full_route     train 1550s
+[   4603s] 88/240 d32 s34 A4_full_route     train 1660s
+[   4656s] 89/240 d32 s42 A3_goal_adjacent  train 1594s
+[   4706s] 90/240 d32 s42 A4_full_route     train 1630s
+[   4724s] 91/240 d32 s45 A3_goal_adjacent  train 1579s
+[   4777s] 92/240 d32 s46 A3_goal_adjacent  train 1454s
+[   4866s] 93/240 d32 s45 A4_full_route     train 1602s
+[   5550s] 94/240 d32 s48 A3_goal_adjacent  train 1291s
+[   5649s] 95/240 d32 s48 A4_full_route     train 1380s
+[   5693s] 96/240 d32 s46 A4_full_route     train 1595s
+[   5704s] 97/240 d32 s52 A3_goal_adjacent  train 1280s
+[   5706s] 98/240 d32 s47 A3_goal_adjacent  train 1512s
+[   5806s] 99/240 d32 s52 A4_full_route     train 1347s
+[   5827s] 100/240 d32 s53 A3_goal_adjacent  train 1358s
+[   5839s] 101/240 d32 s50 A3_goal_adjacent  train 1445s
+[   5856s] 102/240 d32 s47 A4_full_route     train 1586s
+[   5870s] 103/240 d32 s49 A3_goal_adjacent  train 1531s
+[   5872s] 104/240 d32 s51 A3_goal_adjacent  train 1449s
+[   5876s] 105/240 d32 s55 A3_goal_adjacent  train 1351s
+[   5887s] 106/240 d32 s56 A3_goal_adjacent  train 1338s
+[   5899s] 107/240 d32 s53 A4_full_route     train 1422s
+[   5904s] 108/240 d32 s55 A4_full_route     train 1369s
+[   5954s] 109/240 d32 s51 A4_full_route     train 1521s
+[   5956s] 110/240 d32 s49 A4_full_route     train 1576s
+[   5966s] 111/240 d32 s50 A4_full_route     train 1565s
+[   5975s] 112/240 d32 s59 A3_goal_adjacent  train 1341s
+[   6027s] 113/240 d32 s54 A3_goal_adjacent  train 1524s
+[   6060s] 114/240 d32 s57 A3_goal_adjacent  train 1480s
+[   6075s] 115/240 d32 s54 A4_full_route     train 1552s
+[   6149s] 116/240 d32 s56 A4_full_route     train 1578s
+[   6158s] 117/240 d32 s58 A3_goal_adjacent  train 1543s
+[   6161s] 118/240 d32 s57 A4_full_route     train 1569s
+[   6188s] 119/240 d32 s59 A4_full_route     train 1496s
+[   6221s] 120/240 d32 s58 A4_full_route     train 1600s
+[   6313s] 121/240 d32 s60 A3_goal_adjacent  train 1565s
+[   6346s] 122/240 d32 s61 A3_goal_adjacent  train 1529s
+[   6447s] 123/240 d32 s60 A4_full_route     train 1675s
+[   6556s] 124/240 d32 s61 A4_full_route     train 1645s
+[   7142s] 125/240 d32 s68 A3_goal_adjacent  train 1226s
+[   7154s] 126/240 d32 s64 A3_goal_adjacent  train 1408s
+[   7166s] 127/240 d32 s62 A3_goal_adjacent  train 1569s
+[   7194s] 128/240 d32 s63 A3_goal_adjacent  train 1460s
+[   7252s] 129/240 d32 s65 A3_goal_adjacent  train 1386s
+[   7261s] 130/240 d32 s63 A4_full_route     train 1515s
+[   7292s] 131/240 d32 s68 A4_full_route     train 1358s
+[   7308s] 132/240 d32 s66 A3_goal_adjacent  train 1412s
+[   7314s] 133/240 d32 s62 A4_full_route     train 1616s
+[   7337s] 134/240 d32 s64 A4_full_route     train 1488s
+[   7361s] 135/240 d32 s67 A3_goal_adjacent  train 1443s
+[   7396s] 136/240 d32 s65 A4_full_route     train 1515s
+[   7424s] 137/240 d32 s66 A4_full_route     train 1510s
+[   7453s] 138/240 d32 s70 A3_goal_adjacent  train 1457s
+[   7470s] 139/240 d32 s69 A3_goal_adjacent  train 1514s
+[   7503s] 140/240 d32 s72 A3_goal_adjacent  train 1402s
+[   7515s] 141/240 d32 s70 A4_full_route     train 1506s
+[   7556s] 142/240 d32 s67 A4_full_route     train 1626s
+[   7568s] 143/240 d32 s72 A4_full_route     train 1452s
+[   7608s] 144/240 d32 s71 A3_goal_adjacent  train 1580s
+[   7637s] 145/240 d32 s73 A3_goal_adjacent  train 1446s
+[   7662s] 146/240 d32 s74 A3_goal_adjacent  train 1461s
+[   7706s] 147/240 d32 s69 A4_full_route     train 1696s
+[   7713s] 148/240 d32 s71 A4_full_route     train 1634s
+[   7726s] 149/240 d32 s73 A4_full_route     train 1527s
+[   7791s] 150/240 d32 s74 A4_full_route     train 1557s
+[   7838s] 151/240 d32 s75 A3_goal_adjacent  train 1571s
+[   7852s] 152/240 d32 s76 A3_goal_adjacent  train 1463s
+[   7982s] 153/240 d32 s76 A4_full_route     train 1489s
+[   7985s] 154/240 d32 s75 A4_full_route     train 1624s
+[   8039s] 155/240 d32 s77 A3_goal_adjacent  train 1442s
+[   8538s] 156/240 d32 s82 A3_goal_adjacent  train 1181s
+[   8554s] 157/240 d32 s78 A3_goal_adjacent  train 1367s
+[   8643s] 158/240 d32 s83 A3_goal_adjacent  train 1224s
+[   8647s] 159/240 d32 s81 A3_goal_adjacent  train 1313s
+[   8672s] 160/240 d32 s79 A3_goal_adjacent  train 1442s
+[   8705s] 161/240 d32 s77 A4_full_route     train 1526s
+[   8733s] 162/240 d32 s81 A4_full_route     train 1390s
+[   8743s] 163/240 d32 s82 A4_full_route     train 1357s
+[   8769s] 164/240 d32 s78 A4_full_route     train 1562s
+[   8773s] 165/240 d32 s79 A4_full_route     train 1484s
+[   8806s] 166/240 d32 s88 A3_goal_adjacent  train 1119s
+[   8811s] 167/240 d32 s85 A3_goal_adjacent  train 1278s
+[   8817s] 168/240 d32 s83 A4_full_route     train 1367s
+[   8848s] 169/240 d32 s84 A3_goal_adjacent  train 1362s
+[   8870s] 170/240 d32 s80 A3_goal_adjacent  train 1566s
+[   8956s] 171/240 d32 s85 A4_full_route     train 1408s
+[   8969s] 172/240 d32 s80 A4_full_route     train 1632s
+[   9013s] 173/240 d32 s84 A4_full_route     train 1508s
+[   9067s] 174/240 d32 s87 A3_goal_adjacent  train 1423s
+[   9108s] 175/240 d32 s90 A3_goal_adjacent  train 1291s
+[   9113s] 176/240 d32 s86 A3_goal_adjacent  train 1518s
+[   9119s] 177/240 d32 s88 A4_full_route     train 1383s
+[   9154s] 178/240 d32 s89 A3_goal_adjacent  train 1411s
+[   9170s] 179/240 d32 s87 A4_full_route     train 1493s
+[   9178s] 180/240 d32 s86 A4_full_route     train 1570s
+[   9308s] 181/240 d32 s90 A4_full_route     train 1439s
+[   9326s] 182/240 d32 s89 A4_full_route     train 1560s
+[   9386s] 183/240 d32 s91 A3_goal_adjacent  train 1497s
+[   9390s] 184/240 d32 s92 A3_goal_adjacent  train 1376s
+[   9517s] 185/240 d32 s92 A4_full_route     train 1447s
+[   9643s] 186/240 d32 s91 A4_full_route     train 1618s
+[   9721s] 187/240 d32 s93 A3_goal_adjacent  train 1161s
+[   9908s] 188/240 d32 s93 A4_full_route     train 1329s
+[  10171s] 189/240 d32 s97 A3_goal_adjacent  train 1371s
+[  10213s] 190/240 d32 s94 A3_goal_adjacent  train 1531s
+[  10220s] 191/240 d32 s99 A3_goal_adjacent  train 1373s
+[  10223s] 192/240 d32 s96 A3_goal_adjacent  train 1456s
+[  10237s] 193/240 d32 s95 A3_goal_adjacent  train 1528s
+[  10249s] 194/240 d32 s98 A3_goal_adjacent  train 1413s
+[  10270s] 195/240 d32 s100 A3_goal_adjacent  train 1372s
+[  10274s] 196/240 d32 s97 A4_full_route     train 1467s
+[  10286s] 197/240 d32 s94 A4_full_route     train 1599s
+[  10311s] 198/240 d32 s96 A4_full_route     train 1533s
+[  10329s] 199/240 d32 s98 A4_full_route     train 1485s
+[  10332s] 200/240 d32 s95 A4_full_route     train 1588s
+[  10349s] 201/240 d32 s99 A4_full_route     train 1467s
+[  10362s] 202/240 d32 s103 A3_goal_adjacent  train 1226s
+[  10446s] 203/240 d32 s105 A3_goal_adjacent  train 1241s
+[  10454s] 204/240 d32 s101 A3_goal_adjacent  train 1452s
+[  10469s] 205/240 d32 s102 A3_goal_adjacent  train 1371s
+[  10474s] 206/240 d32 s100 A4_full_route     train 1485s
+[  10551s] 207/240 d32 s101 A4_full_route     train 1503s
+[  10591s] 208/240 d32 s102 A4_full_route     train 1451s
+[  10591s] 209/240 d32 s103 A4_full_route     train 1442s
+[  10681s] 210/240 d32 s106 A3_goal_adjacent  train 1331s
+[  10734s] 211/240 d32 s104 A3_goal_adjacent  train 1544s
+[  10767s] 212/240 d32 s104 A4_full_route     train 1561s
+[  10795s] 213/240 d32 s107 A3_goal_adjacent  train 1375s
+[  10814s] 214/240 d32 s106 A4_full_route     train 1400s
+[  10830s] 215/240 d32 s105 A4_full_route     train 1489s
+[  10947s] 216/240 d32 s107 A4_full_route     train 1399s
+[  11046s] 217/240 d32 s108 A3_goal_adjacent  train 1373s
+[  11198s] 218/240 d32 s108 A4_full_route     train 1442s
+[  11315s] 219/240 d32 s113 A3_goal_adjacent  train 1025s
+forrtl: error (200): program aborting due to window-CLOSE event
+Image              PC                Routine            Line        Source             
+KERNELBASE.dll     00007FFA9A967A2D  Unknown               Unknown  Unknown
+KERNEL32.DLL       00007FFA9C7FDDA7  Unknown               Unknown  Unknown
+ntdll.dll          00007FFA9D739C6C  Unknown               Unknown  Unknown
+forrtl: error (200): program aborting due to window-CLOSE event
+Image              PC                Routine            Line        Source             
+KERNELBASE.dll     00007FFA9A967A2D  Unknown               Unknown  Unknown
+KERNEL32.DLL       00007FFA9C7FDDA7  Unknown               Unknown  Unknown
+ntdll.dll          00007FFA9D739C6C  Unknown               Unknown  Unknown
+forrtl: error (200): program aborting due to window-CLOSE event
+Image              PC                Routine            Line        Source             
+KERNELBASE.dll     00007FFA9A967A2D  Unknown               Unknown  Unknown
+KERNEL32.DLL       00007FFA9C7FDDA7  Unknown               Unknown  Unknown
+ntdll.dll          00007FFA9D739C6C  Unknown               Unknown  Unknown
+forrtl: error (200): program aborting due to window-CLOSE event
+Image              PC                Routine            Line        Source             
+KERNELBASE.dll     00007FFA9A967A2D  Unknown               Unknown  Unknown
+KERNEL32.DLL       00007FFA9C7FDDA7  Unknown               Unknown  Unknown
+ntdll.dll          00007FFA9D739C6C  Unknown               Unknown  Unknown
+forrtl: error (200): program aborting due to window-CLOSE event
+Image              PC                Routine            Line        Source             
+KERNELBASE.dll     00007FFA9A967A2D  Unknown               Unknown  Unknown
+KERNEL32.DLL       00007FFA9C7FDDA7  Unknown               Unknown  Unknown
+ntdll.dll          00007FFA9D739C6C  Unknown               Unknown  Unknown
+forrtl: error (200): program aborting due to window-CLOSE event
+Image              PC                Routine            Line        Source             
+KERNELBASE.dll     00007FFA9A967A2D  Unknown               Unknown  Unknown
+KERNEL32.DLL       00007FFA9C7FDDA7  Unknown               Unknown  Unknown
+ntdll.dll          00007FFA9D739C6C  Unknown               Unknown  Unknown
+forrtl: error (200): program aborting due to window-CLOSE event
+Image              PC                Routine            Line        Source             
+KERNELBASE.dll     00007FFA9A967A2D  Unknown               Unknown  Unknown
+KERNEL32.DLL       00007FFA9C7FDDA7  Unknown               Unknown  Unknown
+ntdll.dll          00007FFA9D739C6C  Unknown               Unknown  Unknown
+forrtl: error (200): program aborting due to window-CLOSE event
+Image              PC                Routine            Line        Source             
+KERNELBASE.dll     00007FFA9A967A2D  Unknown               Unknown  Unknown
+KERNEL32.DLL       00007FFA9C7FDDA7  Unknown               Unknown  Unknown
+ntdll.dll          00007FFA9D739C6C  Unknown               Unknown  Unknown
+forrtl: error (200): program aborting due to window-CLOSE event
+Image              PC                Routine            Line        Source             
+KERNELBASE.dll     00007FFA9A967A2D  Unknown               Unknown  Unknown
+KERNEL32.DLL       00007FFA9C7FDDA7  Unknown               Unknown  Unknown
+ntdll.dll          00007FFA9D739C6C  Unknown               Unknown  Unknown
+forrtl: error (200): program aborting due to window-CLOSE event
+Image              PC                Routine            Line        Source             
+KERNELBASE.dll     00007FFA9A967A2D  Unknown               Unknown  Unknown
+KERNEL32.DLL       00007FFA9C7FDDA7  Unknown               Unknown  Unknown
+ntdll.dll          00007FFA9D739C6C  Unknown               Unknown  Unknown
+forrtl: error (200): program aborting due to window-CLOSE event
+Image              PC                Routine            Line        Source             
+KERNELBASE.dll     00007FFA9A967A2D  Unknown               Unknown  Unknown
+KERNEL32.DLL       00007FFA9C7FDDA7  Unknown               Unknown  Unknown
+ntdll.dll          00007FFA9D739C6C  Unknown               Unknown  Unknown
+forrtl: error (200): program aborting due to window-CLOSE event
+Image              PC                Routine            Line        Source             
+KERNELBASE.dll     00007FFA9A967A2D  Unknown               Unknown  Unknown
+KERNEL32.DLL       00007FFA9C7FDDA7  Unknown               Unknown  Unknown
+ntdll.dll          00007FFA9D739C6C  Unknown               Unknown  Unknown
+forrtl: error (200): program aborting due to window-CLOSE event
+Image              PC                Routine            Line        Source             
+KERNELBASE.dll     00007FFA9A967A2D  Unknown               Unknown  Unknown
+KERNEL32.DLL       00007FFA9C7FDDA7  Unknown               Unknown  Unknown
+ntdll.dll          00007FFA9D739C6C  Unknown               Unknown  Unknown
+forrtl: error (200): program aborting due to window-CLOSE event
+Image              PC                Routine            Line        Source             
+KERNELBASE.dll     00007FFA9A967A2D  Unknown               Unknown  Unknown
+KERNEL32.DLL       00007FFA9C7FDDA7  Unknown               Unknown  Unknown
+ntdll.dll          00007FFA9D739C6C  Unknown               Unknown  Unknown
+forrtl: error (200): program aborting due to window-CLOSE event
+Image              PC                Routine            Line        Source             
+KERNELBASE.dll     00007FFA9A967A2D  Unknown               Unknown  Unknown
+KERNEL32.DLL       00007FFA9C7FDDA7  Unknown               Unknown  Unknown
+ntdll.dll          00007FFA9D739C6C  Unknown               Unknown  Unknown
+forrtl: error (200): program aborting due to window-CLOSE event
+Image              PC                Routine            Line        Source             
+KERNELBASE.dll     00007FFA9A967A2D  Unknown               Unknown  Unknown
+KERNEL32.DLL       00007FFA9C7FDDA7  Unknown               Unknown  Unknown
+ntdll.dll          00007FFA9D739C6C  Unknown               Unknown  Unknown
+forrtl: error (200): program aborting due to window-CLOSE event
+Image              PC                Routine            Line        Source             
+KERNELBASE.dll     00007FFA9A967A2D  Unknown               Unknown  Unknown
+KERNEL32.DLL       00007FFA9C7FDDA7  Unknown               Unknown  Unknown
+ntdll.dll          00007FFA9D739C6C  Unknown               Unknown  Unknown
+forrtl: error (200): program aborting due to window-CLOSE event
+Image              PC                Routine            Line        Source             
+KERNELBASE.dll     00007FFA9A967A2D  Unknown               Unknown  Unknown
+KERNEL32.DLL       00007FFA9C7FDDA7  Unknown               Unknown  Unknown
+ntdll.dll          00007FFA9D739C6C  Unknown               Unknown  Unknown
+forrtl: error (200): program aborting due to window-CLOSE event
+Image              PC                Routine            Line        Source             
+KERNELBASE.dll     00007FFA9A967A2D  Unknown               Unknown  Unknown
+KERNEL32.DLL       00007FFA9C7FDDA7  Unknown               Unknown  Unknown
+ntdll.dll          00007FFA9D739C6C  Unknown               Unknown  Unknown
+[  11365s] 220/240 d32 s109 A3_goal_adjacent  train 1420s
+forrtl: error (200): program aborting due to window-CLOSE event
+Image              PC                Routine            Line        Source             
+KERNELBASE.dll     00007FFA9A967A2D  Unknown               Unknown  Unknown
+KERNEL32.DLL       00007FFA9C7FDDA7  Unknown               Unknown  Unknown
+ntdll.dll          00007FFA9D739C6C  Unknown               Unknown  Unknown
+forrtl: error (200): program aborting due to window-CLOSE event
+Image              PC                Routine            Line        Source             
+KERNELBASE.dll     00007FFA9A967A2D  Unknown               Unknown  Unknown
+KERNEL32.DLL       00007FFA9C7FDDA7  Unknown               Unknown  Unknown
+ntdll.dll          00007FFA9D739C6C  Unknown               Unknown  Unknown
+forrtl: error (200): program aborting due to window-CLOSE event
+Image              PC                Routine            Line        Source             
+KERNELBASE.dll     00007FFA9A967A2D  Unknown               Unknown  Unknown
+KERNEL32.DLL       00007FFA9C7FDDA7  Unknown               Unknown  Unknown
+ntdll.dll          00007FFA9D739C6C  Unknown               Unknown  Unknown
+forrtl: error (200): program aborting due to window-CLOSE event
+Image              PC                Routine            Line        Source             
+KERNELBASE.dll     00007FFA9A967A2D  Unknown               Unknown  Unknown
+KERNEL32.DLL       00007FFA9C7FDDA7  Unknown               Unknown  Unknown
+ntdll.dll          00007FFA9D739C6C  Unknown               Unknown  Unknown
+forrtl: error (200): program aborting due to window-CLOSE event
+Image              PC                Routine            Line        Source             
+KERNELBASE.dll     00007FFA9A967A2D  Unknown               Unknown  Unknown
+KERNEL32.DLL       00007FFA9C7FDDA7  Unknown               Unknown  Unknown
+ntdll.dll          00007FFA9D739C6C  Unknown               Unknown  Unknown
+[  11380s] 221/240 d32 s113 A4_full_route     train 1074s
+forrtl: error (200): program aborting due to window-CLOSE event
+Image              PC                Routine            Line        Source             
+KERNELBASE.dll     00007FFA9A967A2D  Unknown               Unknown  Unknown
+KERNEL32.DLL       00007FFA9C7FDDA7  Unknown               Unknown  Unknown
+ntdll.dll          00007FFA9D739C6C  Unknown               Unknown  Unknown
+forrtl: error (200): program aborting due to window-CLOSE event
+Image              PC                Routine            Line        Source             
+KERNELBASE.dll     00007FFA9A967A2D  Unknown               Unknown  Unknown
+KERNEL32.DLL       00007FFA9C7FDDA7  Unknown               Unknown  Unknown
+ntdll.dll          00007FFA9D739C6C  Unknown               Unknown  Unknown
+forrtl: error (200): program aborting due to window-CLOSE event
+Image              PC                Routine            Line        Source             
+KERNELBASE.dll     00007FFA9A967A2D  Unknown               Unknown  Unknown
+KERNEL32.DLL       00007FFA9C7FDDA7  Unknown               Unknown  Unknown
+ntdll.dll          00007FFA9D739C6C  Unknown               Unknown  Unknown
+forrtl: error (200): program aborting due to window-CLOSE event
+Image              PC                Routine            Line        Source             
+KERNELBASE.dll     00007FFA9A967A2D  Unknown               Unknown  Unknown
+KERNEL32.DLL       00007FFA9C7FDDA7  Unknown               Unknown  Unknown
+ntdll.dll          00007FFA9D739C6C  Unknown               Unknown  Unknown
+forrtl: error (200): program aborting due to window-CLOSE event
+Image              PC                Routine            Line        Source             
+KERNELBASE.dll     00007FFA9A967A2D  Unknown               Unknown  Unknown
+KERNEL32.DLL       00007FFA9C7FDDA7  Unknown               Unknown  Unknown
+ntdll.dll          00007FFA9D739C6C  Unknown               Unknown  Unknown
+forrtl: error (200): program aborting due to window-CLOSE event
+Image              PC                Routine            Line        Source             
+KERNELBASE.dll     00007FFA9A967A2D  Unknown               Unknown  Unknown
+KERNEL32.DLL       00007FFA9C7FDDA7  Unknown               Unknown  Unknown
+ntdll.dll          00007FFA9D739C6C  Unknown               Unknown  Unknown
+forrtl: error (200): program aborting due to window-CLOSE event
+Image              PC                Routine            Line        Source             
+KERNELBASE.dll     00007FFA9A967A2D  Unknown               Unknown  Unknown
+KERNEL32.DLL       00007FFA9C7FDDA7  Unknown               Unknown  Unknown
+ntdll.dll          00007FFA9D739C6C  Unknown               Unknown  Unknown
+keep-awake: system sleep blocked while the command runs
+19 units | 31 workers | device cpu | 1 thread(s) per run | commit 6ca6bc4 | experiment
+[    781s] 1/19 d32 s117 A3_goal_adjacent  train 759s
+[    815s] 2/19 d32 s117 A4_full_route     train 791s
+[    825s] 3/19 d32 s115 A3_goal_adjacent  train 801s
+[    838s] 4/19 d32 s119 A3_goal_adjacent  train 814s
+[    854s] 5/19 d32 s119 A4_full_route     train 829s
+[    855s] 6/19 d32 s116 A3_goal_adjacent  train 827s
+[    867s] 7/19 d32 s110 A3_goal_adjacent  train 841s
+[    872s] 8/19 d32 s116 A4_full_route     train 845s
+[    873s] 9/19 d32 s115 A4_full_route     train 847s
+[    885s] 10/19 d32 s112 A3_goal_adjacent  train 858s
+[    906s] 11/19 d32 s110 A4_full_route     train 879s
+[    916s] 12/19 d32 s112 A4_full_route     train 886s
+[    922s] 13/19 d32 s111 A3_goal_adjacent  train 894s
+[    962s] 14/19 d32 s111 A4_full_route     train 933s
+[    997s] 15/19 d32 s114 A3_goal_adjacent  train 963s
+[   1020s] 16/19 d32 s118 A3_goal_adjacent  train 984s
+[   1024s] 17/19 d32 s114 A4_full_route     train 988s
+[   1028s] 18/19 d32 s109 A4_full_route     train 993s
+[   1071s] 19/19 d32 s118 A4_full_route     train 1032s
+finished 19 units in 1071s
