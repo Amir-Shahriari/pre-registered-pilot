@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "dsp\paper1_a14.py", line 422, in <module>
+    main()
+  File "dsp\paper1_a14.py", line 417, in main
+    doc = run(registered_rec)
+          ^^^^^^^^^^^^^^^^^^^
+  File "dsp\paper1_a14.py", line 403, in run
+    return _write(out_dir, doc, summary)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "dsp\followup.py", line 603, in _write
+    (folder / "analysis_summary.md").write_bytes(summary(doc).encode("utf-8"))
+                                                 ^^^^^^^^^^^^
+  File "dsp\paper1_a14.py", line 362, in summary
+    f"{e['full_width_slope_a8']['mean']:.3f} [{e['full_width_slope_a8']['ci'][0]:.3f}, {e['full_width_slope_a8']['ci'][1]:.3f}]"]
+                                               ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+KeyError: 'ci'
