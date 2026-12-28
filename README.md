@@ -4,9 +4,6 @@ Do solver demonstrations replayed into a GraphSAGE-DQN router supply a
 goal-reaching signal, which goal-adjacent transitions alone can provide, or route knowledge,
 which needs full routes? And does the answer change as graph diameter grows at fixed node count?
 
-Private, local-only until a private GitHub remote is supplied. Synthetic graphs and public data
-only.
-
 ## Status
 
 | Milestone | Status |
