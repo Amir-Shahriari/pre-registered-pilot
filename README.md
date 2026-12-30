@@ -60,7 +60,7 @@ which needs full routes? And does the answer change as graph diameter grows at f
     (`python -m dsp.route_analysis`).
   - `depth_followup.py`: amendment 8's depth analysis (`python -m dsp.depth_followup`); instances
     from `scripts/depth_instances.py`.
-- `configs/stage_a.yaml`: the stage A design (60 iterations, CPU, 31 workers), plus the dev,
+- `configs/stage_a.yaml`: the stage A design (100 iterations, CPU, 31 workers), plus the dev,
   smoke and bench profiles (dev instances only).
 - `prereg/`: the pre-registration (`pilot.md`, `pilot.yaml`, `amendments/`, `SHA256SUMS`).
 - `scripts/dev_curves.py`, `scripts/power_table.py`, `scripts/benchmark_summary.py`,
